@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import Icon from "react-native-vector-icons/MaterialIcons";
 import { SvgUri } from "react-native-svg";
 import { DimensionHelper } from "../helpers/DimensionHelper";
-import { Styles, CachedData, Colors, Typography, ProviderAuthHelper, ProviderSettingsHelper, AnnouncementsHelper } from "../helpers";
+import { Styles, CachedData, Colors, Typography, ProviderAuthHelper, ProviderSettingsHelper, ProviderSyncHelper, AnnouncementsHelper } from "../helpers";
 import { MenuHeader } from "../components";
-import { getProvider, FREEPLAY_PROVIDER_IDS, getAvailableProviders } from "../providers";
+import { getProvider, getFreePlayProviders } from "../providers";
 import { isLocked } from "../branding";
 import { ProviderInfo } from "../interfaces";
 
@@ -17,18 +17,20 @@ type Props = {
   providerId: string;
 };
 
-type RowKey = "library" | "autoDownload" | "announcements" | "announcementsUpdate" | "disconnect";
+type RowKey = "library" | "autoDownload" | "announcements" | "announcementsUpdate" | "customUpdate" | "disconnect" | "removeCustom";
 
 export const ProviderSettingsScreen = (props: Props) => {
   const { t } = useTranslation();
   const provider = getProvider(props.providerId);
-  const providerInfo: ProviderInfo | undefined = getAvailableProviders(FREEPLAY_PROVIDER_IDS).find(p => p.id === props.providerId);
+  const providerInfo: ProviderInfo | undefined = getFreePlayProviders().find(p => p.id === props.providerId);
+  const customProvider = ProviderSyncHelper.getCustomProvider(props.providerId);
 
   const [libraryEnabled, setLibraryEnabled] = useState<boolean>(true);
   const [autoDownloadEnabled, setAutoDownloadEnabled] = useState<boolean>(false);
   const [focusedRow, setFocusedRow] = useState<RowKey | null>(null);
   const [announcements, setAnnouncements] = useState(CachedData.announcements?.providerId === props.providerId ? CachedData.announcements : null);
   const [updateStatus, setUpdateStatus] = useState<"checking" | "updated" | "failed" | null>(null);
+  const [customUpdateStatus, setCustomUpdateStatus] = useState<"checking" | "updated" | "failed" | null>(null);
 
   const supportsAutoDownload = !!provider?.getCurrentPlan;
 
@@ -80,6 +82,32 @@ export const ProviderSettingsScreen = (props: Props) => {
     const ok = await AnnouncementsHelper.sync();
     if (CachedData.announcements?.providerId === props.providerId) setAnnouncements(CachedData.announcements);
     setUpdateStatus(ok ? "updated" : "failed");
+  };
+
+  const checkCustomUpdate = async () => {
+    if (customUpdateStatus === "checking") return;
+    setCustomUpdateStatus("checking");
+    try {
+      await ProviderSyncHelper.refreshCustomProvider(props.providerId);
+      setCustomUpdateStatus("updated");
+    } catch {
+      setCustomUpdateStatus("failed");
+    }
+  };
+
+  const handleRemoveCustom = async () => {
+    if (CachedData.announcements?.providerId === props.providerId) await AnnouncementsHelper.clear();
+    await ProviderAuthHelper.clearAuth(props.providerId);
+    await ProviderAuthHelper.setConnectionState(props.providerId, false);
+    await ProviderSettingsHelper.clearSettings(props.providerId);
+    if (CachedData.providerId === props.providerId) {
+      await ProviderSettingsHelper.setAutoDownloadEnabled(props.providerId, false);
+    }
+    CachedData.connectedProviders = CachedData.connectedProviders.filter(id => id !== props.providerId);
+    CachedData.clearFocusMemory(`contentBrowser_${props.providerId}`);
+    if (CachedData.activeProvider === props.providerId) CachedData.activeProvider = null;
+    await ProviderSyncHelper.removeCustomProvider(props.providerId);
+    props.navigateTo(isLocked ? "splash" : "providers");
   };
 
   const handleDisconnect = async () => {
@@ -215,7 +243,42 @@ export const ProviderSettingsScreen = (props: Props) => {
           false,
           "refresh"
         )}
+        {customProvider && renderToggleRow(
+          "customUpdate",
+          t("providerSettings.updateCustom.label"),
+          customUpdateStatus
+            ? t(`providerSettings.updateCustom.${customUpdateStatus}`)
+            : customProvider.url,
+          true,
+          checkCustomUpdate,
+          false,
+          "refresh"
+        )}
         {renderDisconnectRow()}
+        {customProvider && (
+          <TouchableHighlight
+            testID="provider-settings-remove-custom"
+            underlayColor={Colors.pressedBackground}
+            onPress={handleRemoveCustom}
+            onFocus={() => setFocusedRow("removeCustom")}
+            onBlur={() => setFocusedRow(prev => (prev === "removeCustom" ? null : prev))}
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: DimensionHelper.wp("1.5%"),
+              marginTop: DimensionHelper.hp("1.5%"),
+              borderRadius: 8,
+              borderWidth: 2,
+              borderColor: focusedRow === "removeCustom" ? Colors.primary : Colors.borderAccent,
+              backgroundColor: Colors.backgroundCard
+            }}>
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <Icon name="delete-outline" size={DimensionHelper.wp("2.5%")} color={Colors.error} />
+              <Text style={{ color: Colors.error, fontSize: Typography.titleLarge, marginLeft: DimensionHelper.wp("1%") }}>{t("providerSettings.removeCustom")}</Text>
+            </View>
+          </TouchableHighlight>
+        )}
       </View>
     </View>
   );

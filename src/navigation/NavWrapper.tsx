@@ -124,6 +124,7 @@ export const NavWrapper = (props: Props) => {
       case "schedulePairing":
       case "downloads":
       case "providers":
+      case "addProvider":
       case "providerSettings":
         highlightedItem = "settings";
         break;
