@@ -1,4 +1,19 @@
 {
+  "addProvider": {
+    "adding": "Adding...",
+    "cancel": "Cancel",
+    "description": "Enter the HTTPS URL of a custom provider .json config file. FreePlay will save it so it remains available even offline.",
+    "header": "Add Provider",
+    "loadFailed": "Could not load the provider config from that URL.",
+    "remove": "Remove",
+    "removeConfirmMessage": "This will disconnect and remove the custom provider from this device.",
+    "removeConfirmTitle": "Remove {{name}}?",
+    "savedHeading": "Added Custom Providers",
+    "submit": "Add Provider",
+    "title": "Add a Custom Content Provider",
+    "urlLabel": "Provider Config JSON URL",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Coming Soon",
     "connected": "Connected",
@@ -173,13 +188,23 @@
     "library": {
       "description": "Show this provider's content library in the menu",
       "label": "Browse Library"
+    },
+    "removeCustom": "Remove Custom Provider",
+    "updateCustom": {
+      "checking": "Checking for config updates…",
+      "failed": "Could not refresh provider config. Check your connection and URL.",
+      "label": "Update Provider Config",
+      "updated": "Provider config updated"
     }
   },
   "providers": {
+    "addProvider": "Add Provider",
+    "addProviderSub": "From .json URL",
     "comingSoonAlert": {
       "message": "Message",
       "title": "Coming Soon"
     },
+    "custom": "Custom",
     "errorAlert": {
       "providerNotFound": "Provider Not Found",
       "title": "Error"

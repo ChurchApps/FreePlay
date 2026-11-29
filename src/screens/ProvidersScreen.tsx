@@ -13,10 +13,14 @@ import Icon from "react-native-vector-icons/MaterialIcons";
 import LinearGradient from "react-native-linear-gradient";
 import { SvgUri } from "react-native-svg";
 import { DimensionHelper } from "../helpers/DimensionHelper";
-import { Styles, CachedData, ProviderAuthHelper, ProviderSettingsHelper, Colors, Typography, PlanSync, ScheduleSync } from "../helpers";
+import { Styles, CachedData, ProviderAuthHelper, ProviderSettingsHelper, ProviderSyncHelper, Colors, Typography, PlanSync, ScheduleSync } from "../helpers";
 import { MenuHeader, SkeletonCard } from "../components";
-import { getProvider, getAvailableProviders, FREEPLAY_PROVIDER_IDS } from "../providers";
+import { getProvider, getFreePlayProviders, onProvidersChanged } from "../providers";
+import { isLocked } from "../branding";
 import { ProviderInfo } from "../interfaces";
+
+const ADD_PROVIDER_CARD_ID = "__add_provider__";
+type GridItem = ProviderInfo | { id: typeof ADD_PROVIDER_CARD_ID; isAddCard: true };
 
 type Props = {
   navigateTo(page: string, data?: any): void;
@@ -49,13 +53,13 @@ export const ProvidersScreen = (props: Props) => {
   };
 
   const loadProviders = () => {
-    const availableProviders = getAvailableProviders(FREEPLAY_PROVIDER_IDS);
+    const availableProviders = getFreePlayProviders();
     setProviders(availableProviders);
   };
 
   const checkConnections = async () => {
     const connected: string[] = [];
-    const availableProviders = getAvailableProviders(FREEPLAY_PROVIDER_IDS);
+    const availableProviders = getFreePlayProviders();
     for (const providerInfo of availableProviders) {
       if (providerInfo.implemented) {
         const isConnected = await ProviderAuthHelper.isConnected(providerInfo.id);
@@ -124,12 +128,80 @@ export const ProvidersScreen = (props: Props) => {
     }
   };
 
-  const getProviderCard = (data: { item: ProviderInfo; index: number }) => {
-    const providerInfo = data.item;
-    const isConnected = connectedProviders.includes(providerInfo.id);
+  const getProviderCard = (data: { item: GridItem; index: number }) => {
     const savedIndex = CachedData.lastFocusedIndex[screenKey];
     const shouldFocus = !props.sidebarExpanded && !initialFocusSet.current
       && (savedIndex !== undefined ? data.index === savedIndex : data.index === 0);
+
+    if ("isAddCard" in data.item) {
+      const isFocused = focusedItemId === ADD_PROVIDER_CARD_ID;
+      return (
+        <TouchableHighlight
+          testID={`providers-card-add-custom${isFocused ? "-focused" : ""}`}
+          style={{
+            ...styles.item,
+            ...(isFocused ? { transform: [{ scale: 1.03 }] } : {})
+          }}
+          underlayColor={Colors.pressedBackground}
+          onPress={() => { CachedData.lastFocusedIndex[screenKey] = data.index; props.navigateTo("addProvider"); }}
+          onFocus={() => { initialFocusSet.current = true; focusedIndexRef.current = data.index; setFocusedItemId(ADD_PROVIDER_CARD_ID); }}
+          onBlur={() => { setFocusedItemId(prev => prev === ADD_PROVIDER_CARD_ID ? null : prev); }}
+          hasTVPreferredFocus={shouldFocus}>
+          <View style={{ width: "100%" }}>
+            <LinearGradient
+              colors={["#261926", "#160e16"]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={{
+                height: DimensionHelper.hp("28%"),
+                width: "100%",
+                borderRadius: 8,
+                justifyContent: "center",
+                alignItems: "center",
+                borderWidth: 2,
+                borderStyle: "dashed",
+                borderColor: isFocused ? Colors.primary : Colors.borderAccent
+              }}>
+              <View
+                style={{
+                  backgroundColor: "rgba(233, 30, 99, 0.14)",
+                  borderRadius: 40,
+                  padding: DimensionHelper.wp("1.8%"),
+                  marginBottom: DimensionHelper.hp("1%")
+                }}>
+                <Icon
+                  name="add"
+                  size={DimensionHelper.wp("4.5%")}
+                  color={Colors.primary}
+                />
+              </View>
+              <Text
+                style={{
+                  color: Colors.textPrimary,
+                  fontSize: DimensionHelper.wp("1.5%"),
+                  textAlign: "center",
+                  paddingHorizontal: 12
+                }}
+                numberOfLines={2}>
+                {t("providers.addProvider")}
+              </Text>
+              <Text
+                style={{
+                  color: Colors.textDimmed,
+                  fontSize: Typography.labelSmall,
+                  marginTop: DimensionHelper.hp("0.5%")
+                }}>
+                {t("providers.addProviderSub")}
+              </Text>
+            </LinearGradient>
+          </View>
+        </TouchableHighlight>
+      );
+    }
+
+    const providerInfo = data.item;
+    const isConnected = connectedProviders.includes(providerInfo.id);
+    const isCustom = ProviderSyncHelper.isCustomProvider(providerInfo.id);
     const logo = providerInfo.logos?.dark;
     const isFocused = focusedItemId === providerInfo.id;
 
@@ -237,6 +309,16 @@ export const ProvidersScreen = (props: Props) => {
                 </Text>
               </View>
             )}
+            {!isConnected && isCustom && (
+              <Text
+                style={{
+                  color: Colors.primaryLight,
+                  fontSize: Typography.labelSmall,
+                  marginTop: DimensionHelper.hp("0.5%")
+                }}>
+                {t("providers.custom")}
+              </Text>
+            )}
             {!providerInfo.implemented && (
               <Text
                 style={{
@@ -272,17 +354,20 @@ export const ProvidersScreen = (props: Props) => {
       );
     }
 
-    const savedIndex = CachedData.lastFocusedIndex[screenKey];
+    const gridItems: GridItem[] = isLocked
+      ? providers
+      : [...providers, { id: ADD_PROVIDER_CARD_ID, isAddCard: true }];
+    const savedIndex = CachedData.savedFocusIndex(screenKey, gridItems.length);
     const initialRow = savedIndex !== undefined ? Math.floor(savedIndex / 3) : undefined;
 
     return (
       <View style={styles.list}>
         <FlatList
-          data={providers}
+          data={gridItems}
           numColumns={3}
           renderItem={getProviderCard}
           keyExtractor={item => item.id}
-          extraData={[connectedProviders, focusedItemId]}
+          extraData={[connectedProviders, focusedItemId, providers]}
           initialScrollIndex={initialRow}
           getItemLayout={(_data, idx) => ({
             length: DimensionHelper.hp("35%"),
@@ -303,8 +388,15 @@ export const ProvidersScreen = (props: Props) => {
     initialFocusSet.current = false;
     loadProviders();
     checkConnections();
+    const unsubscribe = onProvidersChanged(() => {
+      loadProviders();
+      checkConnections();
+    });
     const backHandler = BackHandler.addEventListener("hardwareBackPress", handleBack);
-    return () => backHandler.remove();
+    return () => {
+      unsubscribe();
+      backHandler.remove();
+    };
   };
 
   useEffect(init, []);

@@ -3,8 +3,8 @@ import React, { useRef, useEffect, useState } from "react";
 import { View, Text, Animated, Easing } from "react-native";
 import { useTranslation } from "react-i18next";
 import { CachedData, Styles, Colors, Typography, PlanSync, ScheduleSync } from "../helpers";
-import { ProviderAuthHelper, ProviderSettingsHelper, AnnouncementsHelper } from "../helpers";
-import { getAvailableProviders, FREEPLAY_PROVIDER_IDS, getProvider } from "../providers";
+import { ProviderAuthHelper, ProviderSettingsHelper, ProviderSyncHelper, AnnouncementsHelper } from "../helpers";
+import { getFreePlayProviders, getProvider } from "../providers";
 import { isLocked, lockedProviderId } from "../branding";
 import SoundPlayer from "react-native-sound-player";
 import { FreePlayLogo } from "../components";
@@ -24,6 +24,8 @@ export const SplashScreen = (props: Props) => {
     CachedData.providerId = await CachedData.getAsyncStorage("providerId");
     CachedData.pairingData = await CachedData.getAsyncStorage("pairingData");
     CachedData.currentPlan = await CachedData.getAsyncStorage("currentPlan");
+    // Hydrate cached remote manifests and saved custom providers before checking connections (offline-first).
+    await ProviderSyncHelper.hydrateAll();
     await ProviderSettingsHelper.loadAll();
     await AnnouncementsHelper.load();
     await ScheduleSync.load();
@@ -33,7 +35,7 @@ export const SplashScreen = (props: Props) => {
     }
 
     const connectedProviders: string[] = [];
-    for (const providerInfo of getAvailableProviders(FREEPLAY_PROVIDER_IDS)) {
+    for (const providerInfo of getFreePlayProviders()) {
       if (providerInfo.implemented) {
         const isConnected = await ProviderAuthHelper.isConnected(providerInfo.id);
         if (isConnected) {
@@ -130,6 +132,7 @@ export const SplashScreen = (props: Props) => {
       if (ScheduleSync.isScheduled()) ScheduleSync.sync();
       else PlanSync.syncCurrentPlan();
       AnnouncementsHelper.sync();
+      ProviderSyncHelper.syncRemote();
     });
 
     return () => { clearTimeout(dotTimer); clearTimeout(connectingTimer); };

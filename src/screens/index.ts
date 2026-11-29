@@ -9,6 +9,7 @@ export { ProviderFormLoginScreen } from "./ProviderFormLoginScreen";
 export { ProviderOAuthScreen } from "./ProviderOAuthScreen";
 export { ProviderDiscoveryScreen } from "./ProviderDiscoveryScreen";
 export { ProvidersScreen } from "./ProvidersScreen";
+export { AddProviderScreen } from "./AddProviderScreen";
 export { ProviderSettingsScreen } from "./ProviderSettingsScreen";
 export { ProviderDownloadScreen } from "./ProviderDownloadScreen";
 export { DownloadsScreen } from "./DownloadsScreen";
