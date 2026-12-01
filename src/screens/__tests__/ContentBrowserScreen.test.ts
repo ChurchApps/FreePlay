@@ -45,7 +45,7 @@ jest.mock("../../helpers", () => {
   };
 });
 jest.mock("../../components", () => ({ MenuHeader: "MenuHeader", SkeletonCard: "SkeletonCard", EmptyState: "EmptyState" }));
-jest.mock("../../providers", () => ({ getProvider: () => ({ name: "Test Provider", logos: { dark: "" } }) }));
+jest.mock("../../providers", () => ({ getProvider: () => ({ name: "Test Provider", logos: { dark: "" }, requiresAuth: true, authTypes: ["device_flow"] }) }));
 
 import React from "react";
 import { ContentBrowserScreen } from "../ContentBrowserScreen";
@@ -57,10 +57,17 @@ function findType(node: any, type: string): any {
   return findType(node.props?.children, type);
 }
 
-function render(state: any[]) {
+function render(state: any[], navigateTo: (page: string, data?: any) => void = () => {}) {
   mockState = state;
   (React as any).__resetCalls();
-  return ContentBrowserScreen({ navigateTo: () => {}, sidebarState: () => {}, providerId: "test" }) as any;
+  return ContentBrowserScreen({ navigateTo, sidebarState: () => {}, providerId: "test" }) as any;
+}
+
+function findText(node: any, text: string): boolean {
+  if (node === text) return true;
+  if (!node || typeof node !== "object") return false;
+  if (Array.isArray(node)) return node.some(n => findText(n, text));
+  return Object.values(node.props || {}).some(v => findText(v, text));
 }
 
 describe("ContentBrowserScreen list on Android TV", () => {
@@ -75,5 +82,24 @@ describe("ContentBrowserScreen list on Android TV", () => {
     const list = findType(render([items, false]), "FlatList");
     expect(list.props.data).toBe(items);
     expect(list.props.removeClippedSubviews).toBe(false);
+  });
+});
+
+describe("ContentBrowserScreen after the server refuses the pairing", () => {
+  // useState order: items, loading, fetching, focusedItemId, connectionExpired
+  const expiredState = [[], false, false, null, true];
+
+  it("says the connection expired instead of showing an empty library", () => {
+    const tree = render(expiredState);
+    expect(findText(tree, "contentBrowser.connectionExpired")).toBe(true);
+    expect(findText(tree, "contentBrowser.noContent")).toBe(false);
+  });
+
+  it("offers a button that starts pairing again", () => {
+    const navigateTo = jest.fn();
+    const button = findType(render(expiredState, navigateTo), "TouchableHighlight");
+    expect(findText(button, "contentBrowser.pairAgain")).toBe(true);
+    button.props.onPress();
+    expect(navigateTo).toHaveBeenCalledWith("providerDeviceAuth", { providerId: "test" });
   });
 });

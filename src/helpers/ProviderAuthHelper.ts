@@ -1,8 +1,36 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ContentProviderAuthData, getProvider, TokenHelper } from "@churchapps/content-providers";
+import { ContentProviderAuthData, ContentProviderConfig, getProvider, toAuthData } from "@churchapps/content-providers";
 import { readOAuthRelayError, refreshRelayToken, usesServerTokenExchange } from "./OAuthRelay";
 
-const tokenHelper = new TokenHelper();
+// OAuth errors that mean this refresh token will never work again, so retrying is pointless.
+const REFUSED_ERRORS = ["invalid_grant", "invalid_client", "unauthorized_client"];
+
+type DeviceRefresh = { auth: ContentProviderAuthData | null; refused: boolean };
+
+async function refreshOnDevice(config: ContentProviderConfig & { tokenUrl?: string; tokenEncoding?: "form" | "json" }, auth: ContentProviderAuthData): Promise<DeviceRefresh> {
+  if (!auth.refresh_token) return { auth: null, refused: false };
+  const fields: Record<string, string> = { grant_type: "refresh_token", refresh_token: auth.refresh_token, client_id: config.clientId };
+  if (config.clientSecret) fields.client_secret = config.clientSecret;
+  const isJson = config.tokenEncoding === "json";
+  try {
+    const response = await fetch(config.tokenUrl || `${config.oauthBase}/token`, {
+      method: "POST",
+      headers: { "Content-Type": isJson ? "application/json" : "application/x-www-form-urlencoded" },
+      body: isJson ? JSON.stringify(fields) : new URLSearchParams(fields).toString()
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok) {
+      const refused = (response.status === 400 || response.status === 401) && REFUSED_ERRORS.includes(data?.error);
+      console.warn(`[ProviderAuthHelper] Token refresh failed: ${response.status} ${data?.error || response.statusText}`);
+      return { auth: null, refused };
+    }
+    if (!data?.access_token) return { auth: null, refused: false };
+    const planTypeId = (auth as ContentProviderAuthData & { planTypeId?: string }).planTypeId;
+    return { auth: toAuthData(data, { refreshToken: auth.refresh_token, scope: auth.scope, planTypeId }), refused: false };
+  } catch {
+    return { auth: null, refused: false };
+  }
+}
 
 const AUTH_KEY_PREFIX = "provider_auth_";
 
@@ -105,14 +133,19 @@ export class ProviderAuthHelper {
     if (!auth) return null;
     if (!authIsExpired(auth)) return auth;
 
-    const newAuth = usesServerTokenExchange(providerId) ? await this.refreshViaRelay(providerId, auth) : await tokenHelper.refreshToken(provider.config, auth);
-    if (newAuth) {
-      await this.setAuth(providerId, newAuth);
-      return newAuth;
+    const result: DeviceRefresh = usesServerTokenExchange(providerId) ? { auth: await this.refreshViaRelay(providerId, auth), refused: false } : await refreshOnDevice(provider.config, auth);
+    if (result.auth) {
+      await this.setAuth(providerId, result.auth);
+      return result.auth;
     }
 
     const latest = await this.getAuth(providerId);
     if (latest && latest.refresh_token !== auth.refresh_token && !authIsExpired(latest)) return latest;
+    // The server refused this pairing for good: forget it so the screens ask to pair again instead of showing nothing.
+    if (result.refused) {
+      await this.clearAuth(providerId);
+      await this.setConnectionState(providerId, false);
+    }
     return null;
   }
 
