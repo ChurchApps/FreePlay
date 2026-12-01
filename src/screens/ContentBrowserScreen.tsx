@@ -51,6 +51,7 @@ export const ContentBrowserScreen = (props: Props) => {
   const [loading, setLoading] = React.useState(true);
   const [fetching, setFetching] = React.useState(false);
   const [focusedItemId, setFocusedItemId] = React.useState<string | null>(null);
+  const [connectionExpired, setConnectionExpired] = React.useState(false);
   const initialFocusSet = React.useRef(false);
   const focusedIndexRef = React.useRef<number>(0);
   const listRef = React.useRef<FlatList>(null);
@@ -78,6 +79,18 @@ export const ContentBrowserScreen = (props: Props) => {
     }
   };
 
+  // ProviderAuthHelper forgets the stored auth only when the server refused the renewal for good.
+  const pairingLost = async (auth: unknown) => !!provider?.requiresAuth && !auth && !(await ProviderAuthHelper.getAuth(props.providerId));
+
+  const pairAgain = () => {
+    const authTypes = provider?.authTypes || [];
+    const providerId = props.providerId;
+    if (authTypes.includes("device_flow")) props.navigateTo("providerDeviceAuth", { providerId });
+    else if (authTypes.includes("oauth_pkce")) props.navigateTo("providerOAuth", { providerId });
+    else if (authTypes.includes("form_login")) props.navigateTo("providerFormLogin", { providerId });
+    else props.navigateTo("providers");
+  };
+
   const loadData = async () => {
     if (!provider) {
       console.error(`Provider ${props.providerId} not found`);
@@ -95,6 +108,11 @@ export const ContentBrowserScreen = (props: Props) => {
 
     const auth = await ProviderAuthHelper.refreshIfNeeded(props.providerId);
     if (version !== requestVersionRef.current) return;
+    if (await pairingLost(auth)) {
+      setConnectionExpired(true);
+      setLoading(false);
+      return;
+    }
 
     const data = await provider.browse(currentFolder?.path ?? null, auth);
     if (version !== requestVersionRef.current) return;
@@ -126,6 +144,10 @@ export const ContentBrowserScreen = (props: Props) => {
 
       const auth = await ProviderAuthHelper.refreshIfNeeded(props.providerId);
       if (version !== requestVersionRef.current) return;
+      if (await pairingLost(auth)) {
+        setConnectionExpired(true);
+        return;
+      }
 
       if (folder.isLeaf) {
         console.log(`[ContentBrowser] handleSelectFolder: leaf folder "${folder.title}" path=${folder.path}`);
@@ -455,6 +477,23 @@ export const ContentBrowserScreen = (props: Props) => {
               </View>
             )}
           />
+        </View>
+      );
+    }
+
+    if (connectionExpired) {
+      return (
+        <View style={{ flex: 1 }}>
+          <EmptyState icon="link-off" message={t("contentBrowser.connectionExpired", { name: provider?.name })} subMessage={t("contentBrowser.connectionExpiredHelp")} />
+          <View style={{ alignItems: "center", paddingBottom: DimensionHelper.hp("8%") }}>
+            <TouchableHighlight
+              onPress={pairAgain}
+              underlayColor={Colors.pressedBackground}
+              hasTVPreferredFocus={true}
+              style={{ backgroundColor: Colors.primary, paddingVertical: DimensionHelper.hp("2%"), paddingHorizontal: DimensionHelper.wp("5%"), borderRadius: 8 }}>
+              <Text style={{ color: Colors.textPrimary, fontSize: DimensionHelper.wp("2%"), fontWeight: "600" }}>{t("contentBrowser.pairAgain")}</Text>
+            </TouchableHighlight>
+          </View>
         </View>
       );
     }

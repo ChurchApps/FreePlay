@@ -24,9 +24,12 @@
       "image": "Image",
       "video": "Video"
     },
+    "connectionExpired": "Your {{name}} connection has expired",
+    "connectionExpiredHelp": "Pair this TV again to keep showing its content.",
     "header": "Browse Content",
     "loadingContent": "Loading content...",
     "noContent": "No content available",
+    "pairAgain": "Pair Again",
     "pickAnnouncements": "Choose the Announcements Folder",
     "tryDifferentFolder": "Try Different Folder"
   },

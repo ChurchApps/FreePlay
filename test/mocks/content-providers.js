@@ -16,6 +16,19 @@ module.exports = {
     expires_in: 315360000,
     scope: "freeshow"
   })),
+  // Same mapping the package does, so stored auth matches what the device would keep.
+  toAuthData: jest.fn((data, fallbacks = {}) => {
+    const planTypeId = data.plan_type_id || fallbacks.planTypeId;
+    return {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token || fallbacks.refreshToken || "",
+      token_type: data.token_type || "Bearer",
+      created_at: Math.floor(Date.now() / 1000),
+      expires_in: data.expires_in,
+      scope: data.scope || fallbacks.scope || "",
+      ...(planTypeId ? { planTypeId } : {})
+    };
+  }),
   registerProvider: jest.fn(),
   unregisterProvider: jest.fn(() => true),
   registerProviderFromConfig: jest.fn(),

@@ -1,11 +1,20 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getProvider, __tokenHelperMock } from "@churchapps/content-providers";
+import { getProvider } from "@churchapps/content-providers";
 import { ApiHelper } from "../ApiHelper";
 import { ProviderAuthHelper, authIsExpired } from "../ProviderAuthHelper";
 
 jest.mock("../ApiHelper", () => ({ ApiHelper: { post: jest.fn() } }));
 
-const tokenHelper = __tokenHelperMock as { isAuthValid: jest.Mock; refreshToken: jest.Mock };
+const realFetch = global.fetch;
+const fetchMock = jest.fn();
+
+// The token endpoint answers with `auth`, or a network failure when null.
+function mockDeviceRefresh(auth: any) {
+  fetchMock.mockImplementation(async () => {
+    if (!auth) throw new Error("Network request failed");
+    return { ok: true, status: 200, statusText: "", json: async () => auth };
+  });
+}
 
 const nowSec = () => Math.floor(Date.now() / 1000);
 
@@ -28,8 +37,11 @@ function expiredAuth(extra: Record<string, unknown> = {}) {
 beforeEach(async () => {
   jest.clearAllMocks();
   await AsyncStorage.clear();
-  tokenHelper.refreshToken.mockResolvedValue(null);
+  global.fetch = fetchMock as any;
+  mockDeviceRefresh(null);
 });
+
+afterAll(() => { global.fetch = realFetch; });
 
 describe("authIsExpired", () => {
   it("treats a freshly issued 10s token as valid", () => {
@@ -102,15 +114,15 @@ describe("isConnected", () => {
     (getProvider as jest.Mock).mockReturnValue({ requiresAuth: true, config: {} });
     const next = liveAuth({ access_token: "new" });
     await ProviderAuthHelper.setAuth("p1", expiredAuth());
-    tokenHelper.refreshToken.mockResolvedValue(next);
+    mockDeviceRefresh(next);
     expect(await ProviderAuthHelper.isConnected("p1")).toBe(true);
-    expect(tokenHelper.refreshToken).toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalled();
   });
 
   it("expired token, no connection flag, failed refresh is disconnected", async () => {
     (getProvider as jest.Mock).mockReturnValue({ requiresAuth: true, config: {} });
     await ProviderAuthHelper.setAuth("p1", expiredAuth());
-    tokenHelper.refreshToken.mockResolvedValue(null);
+    mockDeviceRefresh(null);
     expect(await ProviderAuthHelper.isConnected("p1")).toBe(false);
   });
 });
@@ -128,14 +140,14 @@ describe("refreshIfNeeded", () => {
     const auth = liveAuth();
     await ProviderAuthHelper.setAuth("p1", auth);
     expect(await ProviderAuthHelper.refreshIfNeeded("p1")).toEqual(auth);
-    expect(tokenHelper.refreshToken).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("refreshes an expired token and persists the new auth", async () => {
     const newAuth = liveAuth({ access_token: "new" });
     (getProvider as jest.Mock).mockReturnValue({ config: {} });
     await ProviderAuthHelper.setAuth("p1", expiredAuth());
-    tokenHelper.refreshToken.mockResolvedValue(newAuth);
+    mockDeviceRefresh(newAuth);
     expect(await ProviderAuthHelper.refreshIfNeeded("p1")).toEqual(newAuth);
     expect(await ProviderAuthHelper.getAuth("p1")).toEqual(newAuth);
   });
@@ -143,7 +155,7 @@ describe("refreshIfNeeded", () => {
   it("returns null when refresh fails", async () => {
     (getProvider as jest.Mock).mockReturnValue({ config: {} });
     await ProviderAuthHelper.setAuth("p1", expiredAuth());
-    tokenHelper.refreshToken.mockResolvedValue(null);
+    mockDeviceRefresh(null);
     expect(await ProviderAuthHelper.refreshIfNeeded("p1")).toBeNull();
   });
 
@@ -151,14 +163,14 @@ describe("refreshIfNeeded", () => {
     (getProvider as jest.Mock).mockReturnValue({ config: {} });
     await ProviderAuthHelper.setAuth("p1", expiredAuth());
     let resolveRefresh: (v: any) => void = () => {};
-    tokenHelper.refreshToken.mockReturnValue(new Promise((resolve) => { resolveRefresh = resolve; }));
+    fetchMock.mockReturnValue(new Promise((resolve) => { resolveRefresh = resolve; }));
     const a = ProviderAuthHelper.refreshIfNeeded("p1");
     const b = ProviderAuthHelper.refreshIfNeeded("p1");
     const next = liveAuth({ access_token: "new" });
-    resolveRefresh(next);
+    resolveRefresh({ ok: true, status: 200, statusText: "", json: async () => next });
     expect(await a).toEqual(next);
     expect(await b).toEqual(next);
-    expect(tokenHelper.refreshToken).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("leaves a live OneDrive token on the device", async () => {
@@ -167,7 +179,7 @@ describe("refreshIfNeeded", () => {
     await ProviderAuthHelper.setAuth("onedrive", auth);
     expect(await ProviderAuthHelper.refreshIfNeeded("onedrive")).toEqual(auth);
     expect(ApiHelper.post).not.toHaveBeenCalled();
-    expect(tokenHelper.refreshToken).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("refreshes OneDrive and Google Drive through the relay and stores the rotated refresh token", async () => {
@@ -188,19 +200,19 @@ describe("refreshIfNeeded", () => {
     }
     expect(ApiHelper.post).toHaveBeenCalledWith("/oauth/relay/refresh", { provider: "onedrive", refreshToken: "rt" }, "RelayApi");
     expect(ApiHelper.post).toHaveBeenCalledWith("/oauth/relay/refresh", { provider: "googledrive", refreshToken: "rt" }, "RelayApi");
-    expect(tokenHelper.refreshToken).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("refreshes Dropbox and Go Curriculum on the device", async () => {
     (getProvider as jest.Mock).mockReturnValue({ config: {} });
     const newAuth = liveAuth({ access_token: "device" });
-    tokenHelper.refreshToken.mockResolvedValue(newAuth);
+    mockDeviceRefresh(newAuth);
     for (const providerId of ["dropbox", "gocurriculum"]) {
       await ProviderAuthHelper.setAuth(providerId, expiredAuth());
       expect(await ProviderAuthHelper.refreshIfNeeded(providerId)).toEqual(newAuth);
     }
     expect(ApiHelper.post).not.toHaveBeenCalled();
-    expect(tokenHelper.refreshToken).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it("keeps the stored token when the relay rejects the refresh", async () => {
@@ -215,5 +227,47 @@ describe("refreshIfNeeded", () => {
     expect(await ProviderAuthHelper.getAuth("onedrive")).toEqual(auth);
     expect(spy).toHaveBeenCalledWith("Token refresh failed for onedrive:", "invalid_grant", "provider rejected the refresh");
     spy.mockRestore();
+  });
+});
+
+describe("a refused B1 renewal", () => {
+  const b1 = { requiresAuth: true, config: { clientId: "nsowldn58dk", oauthBase: "https://api.churchapps.org/membership/oauth", tokenEncoding: "json" } };
+  function respond(status: number, body: any) {
+    fetchMock.mockImplementation(async () => ({ ok: status < 400, status, statusText: "", json: async () => body }));
+  }
+
+  it("drops the dead pairing when the server refuses the refresh token", async () => {
+    (getProvider as jest.Mock).mockReturnValue(b1);
+    await ProviderAuthHelper.setAuth("b1church", expiredAuth());
+    await ProviderAuthHelper.setConnectionState("b1church", true);
+    respond(400, { error: "invalid_client" });
+    const spy = jest.spyOn(console, "warn").mockImplementation(() => {});
+    expect(await ProviderAuthHelper.refreshIfNeeded("b1church")).toBeNull();
+    expect(await ProviderAuthHelper.getAuth("b1church")).toBeNull();
+    expect(await ProviderAuthHelper.isConnected("b1church")).toBe(false);
+    spy.mockRestore();
+  });
+
+  it("keeps the pairing when the refresh fails for a network reason", async () => {
+    (getProvider as jest.Mock).mockReturnValue(b1);
+    const auth = expiredAuth();
+    await ProviderAuthHelper.setAuth("b1church", auth);
+    await ProviderAuthHelper.setConnectionState("b1church", true);
+    mockDeviceRefresh(null);
+    expect(await ProviderAuthHelper.refreshIfNeeded("b1church")).toBeNull();
+    expect(await ProviderAuthHelper.getAuth("b1church")).toEqual(auth);
+    expect(await ProviderAuthHelper.isConnected("b1church")).toBe(true);
+  });
+
+  it("stores the renewed token the server returns", async () => {
+    (getProvider as jest.Mock).mockReturnValue(b1);
+    await ProviderAuthHelper.setAuth("b1church", expiredAuth({ planTypeId: "pt1" }));
+    respond(200, { access_token: "new", refresh_token: "rotated", token_type: "Bearer", expires_in: 604800 });
+    const next = await ProviderAuthHelper.refreshIfNeeded("b1church");
+    expect(next).toMatchObject({ access_token: "new", refresh_token: "rotated", planTypeId: "pt1" });
+    expect(fetchMock).toHaveBeenCalledWith("https://api.churchapps.org/membership/oauth/token", expect.objectContaining({
+      method: "POST",
+      body: JSON.stringify({ grant_type: "refresh_token", refresh_token: "rt", client_id: "nsowldn58dk" })
+    }));
   });
 });
