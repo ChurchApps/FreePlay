@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "जोड़ा जा रहा है…",
+    "cancel": "रद्द करें",
+    "description": "कस्टम प्रदाता की .json कॉन्फ़िगरेशन फ़ाइल का HTTPS URL दर्ज करें। FreePlay इसे सहेज लेगा ताकि यह ऑफ़लाइन भी उपलब्ध रहे।",
+    "header": "प्रदाता जोड़ें",
+    "loadFailed": "उस URL से प्रदाता कॉन्फ़िगरेशन लोड नहीं हो सका।",
+    "remove": "हटाएँ",
+    "removeConfirmMessage": "यह कस्टम प्रदाता को डिस्कनेक्ट करके इस डिवाइस से हटा देगा।",
+    "removeConfirmTitle": "{{name}} हटाएँ?",
+    "savedHeading": "जोड़े गए कस्टम प्रदाता",
+    "submit": "प्रदाता जोड़ें",
+    "title": "कस्टम सामग्री प्रदाता जोड़ें",
+    "urlLabel": "प्रदाता कॉन्फ़िगरेशन JSON URL",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "जल्द आ रहा है",
     "connected": "कनेक्ट हो गया",
     "version": "संस्करण: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "आपका {{name}} कनेक्शन समाप्त हो गया है",
+    "connectionExpiredHelp": "इसकी सामग्री दिखाते रहने के लिए इस टीवी को फिर से पेयर करें।",
     "fileType": {
       "image": "छवि",
       "video": "वीडियो"
@@ -12,6 +29,7 @@
     "header": "सामग्री ब्राउज़ करें",
     "loadingContent": "सामग्री लोड हो रही है...",
     "noContent": "कोई सामग्री उपलब्ध नहीं है",
+    "pairAgain": "फिर से पेयर करें",
     "pickAnnouncements": "घोषणाओं का फ़ोल्डर चुनें",
     "tryDifferentFolder": "एक भिन्न फ़ोल्डर आज़माएं"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "मेनू में इस प्रदाता की सामग्री लाइब्रेरी दिखाएं",
       "label": "लाइब्रेरी ब्राउज़ करें"
+    },
+    "removeCustom": "कस्टम प्रदाता हटाएँ",
+    "updateCustom": {
+      "checking": "कॉन्फ़िगरेशन अपडेट की जाँच हो रही है…",
+      "failed": "प्रदाता कॉन्फ़िगरेशन रीफ़्रेश नहीं हो सका। अपना कनेक्शन और URL जाँचें।",
+      "label": "प्रदाता कॉन्फ़िगरेशन अपडेट करें",
+      "updated": "प्रदाता कॉन्फ़िगरेशन अपडेट हो गया"
     }
   },
   "providers": {
+    "addProvider": "प्रदाता जोड़ें",
+    "addProviderSub": ".json URL से",
     "comingSoonAlert": {
       "message": "{{name}} अभी उपलब्ध नहीं है।",
       "title": "जल्द आ रहा है"
     },
+    "custom": "कस्टम",
     "errorAlert": {
       "providerNotFound": "प्रदाता {{name}} नहीं मिला।",
       "title": "त्रुटि"

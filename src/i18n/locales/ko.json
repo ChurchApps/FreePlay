@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "추가 중…",
+    "cancel": "취소",
+    "description": "사용자 지정 제공자의 .json 구성 파일 HTTPS URL을 입력하세요. FreePlay가 이를 저장하여 오프라인에서도 사용할 수 있습니다.",
+    "header": "제공자 추가",
+    "loadFailed": "해당 URL에서 제공자 구성을 불러올 수 없습니다.",
+    "remove": "제거",
+    "removeConfirmMessage": "사용자 지정 제공자의 연결을 끊고 이 기기에서 제거합니다.",
+    "removeConfirmTitle": "{{name}}을(를) 제거할까요?",
+    "savedHeading": "추가된 사용자 지정 제공자",
+    "submit": "제공자 추가",
+    "title": "사용자 지정 콘텐츠 제공자 추가",
+    "urlLabel": "제공자 구성 JSON URL",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "출시 예정",
     "connected": "연결됨",
     "version": "버전: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "{{name}} 연결이 만료되었습니다",
+    "connectionExpiredHelp": "콘텐츠를 계속 표시하려면 이 TV를 다시 페어링하세요.",
     "fileType": {
       "image": "이미지",
       "video": "동영상"
@@ -12,6 +29,7 @@
     "header": "콘텐츠 찾아보기",
     "loadingContent": "콘텐츠 로드 중...",
     "noContent": "사용 가능한 콘텐츠가 없습니다",
+    "pairAgain": "다시 페어링",
     "pickAnnouncements": "공지 폴더 선택",
     "tryDifferentFolder": "다른 폴더를 시도하세요"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "메뉴에 이 제공업체의 콘텐츠 라이브러리 표시",
       "label": "라이브러리 찾아보기"
+    },
+    "removeCustom": "사용자 지정 제공자 제거",
+    "updateCustom": {
+      "checking": "구성 업데이트 확인 중…",
+      "failed": "제공자 구성을 새로 고칠 수 없습니다. 연결 상태와 URL을 확인하세요.",
+      "label": "제공자 구성 업데이트",
+      "updated": "제공자 구성이 업데이트되었습니다"
     }
   },
   "providers": {
+    "addProvider": "제공자 추가",
+    "addProviderSub": ".json URL에서",
     "comingSoonAlert": {
       "message": "{{name}}은(는) 아직 사용할 수 없습니다.",
       "title": "출시 예정"
     },
+    "custom": "사용자 지정",
     "errorAlert": {
       "providerNotFound": "공급자 {{name}}을(를) 찾을 수 없습니다.",
       "title": "오류"

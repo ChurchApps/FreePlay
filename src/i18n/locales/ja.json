@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "追加中…",
+    "cancel": "キャンセル",
+    "description": "カスタムプロバイダーの .json 設定ファイルの HTTPS URL を入力してください。FreePlay はこれを保存し、オフラインでも利用できるようにします。",
+    "header": "プロバイダーを追加",
+    "loadFailed": "その URL からプロバイダー設定を読み込めませんでした。",
+    "remove": "削除",
+    "removeConfirmMessage": "このカスタムプロバイダーを切断し、このデバイスから削除します。",
+    "removeConfirmTitle": "{{name}} を削除しますか？",
+    "savedHeading": "追加済みのカスタムプロバイダー",
+    "submit": "プロバイダーを追加",
+    "title": "カスタムコンテンツプロバイダーを追加",
+    "urlLabel": "プロバイダー設定 JSON の URL",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "近日公開",
     "connected": "接続済み",
     "version": "バージョン"
   },
   "contentBrowser": {
+    "connectionExpired": "{{name}} への接続の有効期限が切れました",
+    "connectionExpiredHelp": "コンテンツの表示を続けるには、このテレビを再度ペアリングしてください。",
     "fileType": {
       "image": "画像",
       "video": "動画"
@@ -12,6 +29,7 @@
     "header": "コンテンツを閲覧",
     "loadingContent": "コンテンツを読み込み中...",
     "noContent": "利用可能なコンテンツがありません",
+    "pairAgain": "再ペアリング",
     "pickAnnouncements": "お知らせフォルダーを選択",
     "tryDifferentFolder": "別のフォルダを試す"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "メニューにこのプロバイダーのコンテンツライブラリを表示",
       "label": "ライブラリを閲覧"
+    },
+    "removeCustom": "カスタムプロバイダーを削除",
+    "updateCustom": {
+      "checking": "設定の更新を確認中…",
+      "failed": "プロバイダー設定を更新できませんでした。接続と URL を確認してください。",
+      "label": "プロバイダー設定を更新",
+      "updated": "プロバイダー設定を更新しました"
     }
   },
   "providers": {
+    "addProvider": "プロバイダーを追加",
+    "addProviderSub": ".json URL から",
     "comingSoonAlert": {
       "message": "{{name}}はまだ利用できません。",
       "title": "近日公開"
     },
+    "custom": "カスタム",
     "errorAlert": {
       "providerNotFound": "プロバイダー{{name}}が見つかりません。",
       "title": "エラー"

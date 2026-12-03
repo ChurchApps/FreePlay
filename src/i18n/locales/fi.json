@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Lisätään…",
+    "cancel": "Peruuta",
+    "description": "Anna mukautetun palveluntarjoajan .json-määritystiedoston HTTPS-URL. FreePlay tallentaa sen, jotta se on käytettävissä myös ilman verkkoyhteyttä.",
+    "header": "Lisää palveluntarjoaja",
+    "loadFailed": "Palveluntarjoajan määritystä ei voitu ladata kyseisestä URL-osoitteesta.",
+    "remove": "Poista",
+    "removeConfirmMessage": "Tämä katkaisee yhteyden mukautettuun palveluntarjoajaan ja poistaa sen tältä laitteelta.",
+    "removeConfirmTitle": "Poistetaanko {{name}}?",
+    "savedHeading": "Lisätyt mukautetut palveluntarjoajat",
+    "submit": "Lisää palveluntarjoaja",
+    "title": "Lisää mukautettu sisällöntarjoaja",
+    "urlLabel": "Palveluntarjoajan JSON-määrityksen URL",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Tulossa pian",
     "connected": "Yhdistetty",
     "version": "Versio: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Yhteytesi palveluun {{name}} on vanhentunut",
+    "connectionExpiredHelp": "Muodosta pariliitos tähän televisioon uudelleen, jotta sen sisältöä voidaan edelleen näyttää.",
     "fileType": {
       "image": "Kuva",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Selaa sisältöä",
     "loadingContent": "Ladataan sisältöä...",
     "noContent": "Sisältöä ei ole saatavilla",
+    "pairAgain": "Muodosta pariliitos uudelleen",
     "pickAnnouncements": "Valitse tiedotteiden kansio",
     "tryDifferentFolder": "Kokeile eri kansiota"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Näytä tämän palveluntarjoajan sisältökirjasto valikossa",
       "label": "Selaa Kirjastoa"
+    },
+    "removeCustom": "Poista mukautettu palveluntarjoaja",
+    "updateCustom": {
+      "checking": "Tarkistetaan määrityspäivityksiä…",
+      "failed": "Palveluntarjoajan määritystä ei voitu päivittää. Tarkista yhteys ja URL-osoite.",
+      "label": "Päivitä palveluntarjoajan määritys",
+      "updated": "Palveluntarjoajan määritys päivitetty"
     }
   },
   "providers": {
+    "addProvider": "Lisää palveluntarjoaja",
+    "addProviderSub": ".json-URL-osoitteesta",
     "comingSoonAlert": {
       "message": "{{name}} ei ole vielä saatavilla.",
       "title": "Tulossa pian"
     },
+    "custom": "Mukautettu",
     "errorAlert": {
       "providerNotFound": "Tarjoajaa {{name}} ei löytynyt.",
       "title": "Virhe"

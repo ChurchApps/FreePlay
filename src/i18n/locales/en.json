@@ -20,12 +20,12 @@
     "version": "Version"
   },
   "contentBrowser": {
+    "connectionExpired": "Your {{name}} connection has expired",
+    "connectionExpiredHelp": "Pair this TV again to keep showing its content.",
     "fileType": {
       "image": "Image",
       "video": "Video"
     },
-    "connectionExpired": "Your {{name}} connection has expired",
-    "connectionExpiredHelp": "Pair this TV again to keep showing its content.",
     "header": "Browse Content",
     "loadingContent": "Loading content...",
     "noContent": "No content available",
@@ -248,15 +248,15 @@
   },
   "settings": {
     "calendar": {
+      "backToSchedule": "Back to schedule",
+      "changeMessage": "Pair this screen to a different calendar, or stop following a schedule. Downloaded files for this calendar are removed.",
+      "changeTitle": "Paired to {{group}}",
       "description": "Play what's scheduled for this screen at freeplay.church, with no one pressing Start",
       "label": "Pair to a calendar",
       "notPaired": "Not paired",
       "paired": "Paired",
-      "changeTitle": "Paired to {{group}}",
-      "changeMessage": "Pair this screen to a different calendar, or stop following a schedule. Downloaded files for this calendar are removed.",
-      "backToSchedule": "Back to schedule",
-      "unpair": "Unpair",
-      "repair": "Pair to a different calendar"
+      "repair": "Pair to a different calendar",
+      "unpair": "Unpair"
     },
     "downloads": {
       "description": "Play or delete content saved on this device",

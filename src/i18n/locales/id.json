@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Menambahkan…",
+    "cancel": "Batal",
+    "description": "Masukkan URL HTTPS file konfigurasi .json penyedia kustom. FreePlay akan menyimpannya agar tetap tersedia meski offline.",
+    "header": "Tambah Penyedia",
+    "loadFailed": "Tidak dapat memuat konfigurasi penyedia dari URL tersebut.",
+    "remove": "Hapus",
+    "removeConfirmMessage": "Ini akan memutuskan dan menghapus penyedia kustom dari perangkat ini.",
+    "removeConfirmTitle": "Hapus {{name}}?",
+    "savedHeading": "Penyedia Kustom yang Ditambahkan",
+    "submit": "Tambah Penyedia",
+    "title": "Tambahkan Penyedia Konten Kustom",
+    "urlLabel": "URL JSON Konfigurasi Penyedia",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Segera Hadir",
     "connected": "Terhubung",
     "version": "Versi: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Koneksi {{name}} Anda telah kedaluwarsa",
+    "connectionExpiredHelp": "Pasangkan TV ini lagi agar tetap dapat menampilkan kontennya.",
     "fileType": {
       "image": "Gambar",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Jelajahi Konten",
     "loadingContent": "Memuat konten...",
     "noContent": "Tidak ada konten yang tersedia",
+    "pairAgain": "Pasangkan Lagi",
     "pickAnnouncements": "Pilih Folder Pengumuman",
     "tryDifferentFolder": "Coba folder yang berbeda"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Tampilkan pustaka konten penyedia ini di menu",
       "label": "Jelajahi Pustaka"
+    },
+    "removeCustom": "Hapus Penyedia Kustom",
+    "updateCustom": {
+      "checking": "Memeriksa pembaruan konfigurasi…",
+      "failed": "Tidak dapat memperbarui konfigurasi penyedia. Periksa koneksi dan URL Anda.",
+      "label": "Perbarui Konfigurasi Penyedia",
+      "updated": "Konfigurasi penyedia diperbarui"
     }
   },
   "providers": {
+    "addProvider": "Tambah Penyedia",
+    "addProviderSub": "Dari URL .json",
     "comingSoonAlert": {
       "message": "{{name}} belum tersedia.",
       "title": "Segera Hadir"
     },
+    "custom": "Kustom",
     "errorAlert": {
       "providerNotFound": "Penyedia {{name}} tidak ditemukan.",
       "title": "Kesalahan"

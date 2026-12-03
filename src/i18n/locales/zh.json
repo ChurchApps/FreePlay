@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "正在添加…",
+    "cancel": "取消",
+    "description": "输入自定义提供商 .json 配置文件的 HTTPS URL。FreePlay 会保存该文件，即使离线也可使用。",
+    "header": "添加提供商",
+    "loadFailed": "无法从该 URL 加载提供商配置。",
+    "remove": "移除",
+    "removeConfirmMessage": "这将断开自定义提供商的连接并将其从此设备中移除。",
+    "removeConfirmTitle": "移除 {{name}}？",
+    "savedHeading": "已添加的自定义提供商",
+    "submit": "添加提供商",
+    "title": "添加自定义内容提供商",
+    "urlLabel": "提供商配置 JSON URL",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "即将推出",
     "connected": "已连接",
     "version": "版本"
   },
   "contentBrowser": {
+    "connectionExpired": "你的 {{name}} 连接已过期",
+    "connectionExpiredHelp": "请重新配对此电视，以继续显示其内容。",
     "fileType": {
       "image": "图像",
       "video": "视频"
@@ -12,6 +29,7 @@
     "header": "浏览内容",
     "loadingContent": "正在加载内容...",
     "noContent": "没有可用内容",
+    "pairAgain": "重新配对",
     "pickAnnouncements": "选择公告文件夹",
     "tryDifferentFolder": "尝试其他文件夹"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "在菜单中显示此提供商的内容库",
       "label": "浏览资料库"
+    },
+    "removeCustom": "移除自定义提供商",
+    "updateCustom": {
+      "checking": "正在检查配置更新…",
+      "failed": "无法刷新提供商配置。请检查网络连接和 URL。",
+      "label": "更新提供商配置",
+      "updated": "提供商配置已更新"
     }
   },
   "providers": {
+    "addProvider": "添加提供商",
+    "addProviderSub": "通过 .json URL",
     "comingSoonAlert": {
       "message": "{{name}}尚未可用。",
       "title": "即将推出"
     },
+    "custom": "自定义",
     "errorAlert": {
       "providerNotFound": "未找到提供商{{name}}。",
       "title": "错误"

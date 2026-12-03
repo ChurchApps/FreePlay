@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Hozzáadás…",
+    "cancel": "Mégse",
+    "description": "Adja meg egy egyéni szolgáltató .json konfigurációs fájljának HTTPS URL-címét. A FreePlay elmenti, így offline is elérhető marad.",
+    "header": "Szolgáltató hozzáadása",
+    "loadFailed": "Nem sikerült betölteni a szolgáltató konfigurációját erről az URL-címről.",
+    "remove": "Eltávolítás",
+    "removeConfirmMessage": "Ezzel leválasztja és eltávolítja az egyéni szolgáltatót erről az eszközről.",
+    "removeConfirmTitle": "Eltávolítja: {{name}}?",
+    "savedHeading": "Hozzáadott egyéni szolgáltatók",
+    "submit": "Szolgáltató hozzáadása",
+    "title": "Egyéni tartalomszolgáltató hozzáadása",
+    "urlLabel": "Szolgáltatói konfiguráció JSON URL-címe",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Hamarosan",
     "connected": "Kapcsolódva",
     "version": "Verzió: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "A(z) {{name}} kapcsolat lejárt",
+    "connectionExpiredHelp": "Párosítsa újra ezt a tévét, hogy továbbra is megjelenítse a tartalmát.",
     "fileType": {
       "image": "Kép",
       "video": "Videó"
@@ -12,6 +29,7 @@
     "header": "Tartalom böngészése",
     "loadingContent": "Tartalom betöltése...",
     "noContent": "Nincs elérhető tartalom",
+    "pairAgain": "Párosítás újra",
     "pickAnnouncements": "Hirdetések Mappájának Kiválasztása",
     "tryDifferentFolder": "Próbálja meg egy másik mappát"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Mutassa a szolgáltató tartalomkönyvtárát a menüben",
       "label": "Könyvtár Böngészése"
+    },
+    "removeCustom": "Egyéni szolgáltató eltávolítása",
+    "updateCustom": {
+      "checking": "Konfigurációs frissítések keresése…",
+      "failed": "Nem sikerült frissíteni a szolgáltató konfigurációját. Ellenőrizze a kapcsolatot és az URL-címet.",
+      "label": "Szolgáltatói konfiguráció frissítése",
+      "updated": "Szolgáltatói konfiguráció frissítve"
     }
   },
   "providers": {
+    "addProvider": "Szolgáltató hozzáadása",
+    "addProviderSub": ".json URL-címről",
     "comingSoonAlert": {
       "message": "{{name}} még nem érhető el.",
       "title": "Hamarosan"
     },
+    "custom": "Egyéni",
     "errorAlert": {
       "providerNotFound": "{{name}} szolgáltató nem található.",
       "title": "Hiba"

@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Toevoegen…",
+    "cancel": "Annuleren",
+    "description": "Voer de HTTPS-URL in van een .json-configuratiebestand van een aangepaste provider. FreePlay slaat het op zodat het ook offline beschikbaar blijft.",
+    "header": "Provider toevoegen",
+    "loadFailed": "Kan de providerconfiguratie niet laden vanaf die URL.",
+    "remove": "Verwijderen",
+    "removeConfirmMessage": "Hiermee wordt de aangepaste provider losgekoppeld en van dit apparaat verwijderd.",
+    "removeConfirmTitle": "{{name}} verwijderen?",
+    "savedHeading": "Toegevoegde aangepaste providers",
+    "submit": "Provider toevoegen",
+    "title": "Een aangepaste contentprovider toevoegen",
+    "urlLabel": "URL van de providerconfiguratie (JSON)",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Binnenkort beschikbaar",
     "connected": "Verbonden",
     "version": "Versie: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Je verbinding met {{name}} is verlopen",
+    "connectionExpiredHelp": "Koppel deze tv opnieuw om de inhoud te blijven tonen.",
     "fileType": {
       "image": "Afbeelding",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Inhoud doorzoeken",
     "loadingContent": "Inhoud laden...",
     "noContent": "Geen inhoud beschikbaar",
+    "pairAgain": "Opnieuw koppelen",
     "pickAnnouncements": "Kies de Map voor Mededelingen",
     "tryDifferentFolder": "Probeer een ander mapje"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Toon de inhoudsbibliotheek van deze provider in het menu",
       "label": "Bibliotheek Bekijken"
+    },
+    "removeCustom": "Aangepaste provider verwijderen",
+    "updateCustom": {
+      "checking": "Controleren op configuratie-updates…",
+      "failed": "Kan de providerconfiguratie niet vernieuwen. Controleer je verbinding en de URL.",
+      "label": "Providerconfiguratie bijwerken",
+      "updated": "Providerconfiguratie bijgewerkt"
     }
   },
   "providers": {
+    "addProvider": "Provider toevoegen",
+    "addProviderSub": "Via .json-URL",
     "comingSoonAlert": {
       "message": "{{name}} is nog niet beschikbaar.",
       "title": "Binnenkort beschikbaar"
     },
+    "custom": "Aangepast",
     "errorAlert": {
       "providerNotFound": "Aanbieder {{name}} niet gevonden.",
       "title": "Fout"

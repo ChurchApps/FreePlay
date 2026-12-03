@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Idinadagdag…",
+    "cancel": "Kanselahin",
+    "description": "Ilagay ang HTTPS URL ng .json config file ng custom provider. Ise-save ito ng FreePlay para magamit pa rin kahit offline.",
+    "header": "Magdagdag ng Provider",
+    "loadFailed": "Hindi ma-load ang provider config mula sa URL na iyon.",
+    "remove": "Alisin",
+    "removeConfirmMessage": "Ididiskonekta at aalisin nito ang custom provider sa device na ito.",
+    "removeConfirmTitle": "Alisin ang {{name}}?",
+    "savedHeading": "Mga Idinagdag na Custom Provider",
+    "submit": "Magdagdag ng Provider",
+    "title": "Magdagdag ng Custom na Content Provider",
+    "urlLabel": "JSON URL ng Provider Config",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Malapit Nang Dumating",
     "connected": "Nakakonekta",
     "version": "Bersyon: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Nag-expire na ang iyong koneksyon sa {{name}}",
+    "connectionExpiredHelp": "I-pair muli ang TV na ito para patuloy na maipakita ang nilalaman nito.",
     "fileType": {
       "image": "Larawan",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Mag-browse ng Nilalaman",
     "loadingContent": "Naglo-load ng nilalaman...",
     "noContent": "Walang available na nilalaman",
+    "pairAgain": "I-pair Muli",
     "pickAnnouncements": "Piliin ang Folder ng mga Anunsyo",
     "tryDifferentFolder": "Subukan ang ibang folder"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Ipakita ang library ng nilalaman ng provider na ito sa menu",
       "label": "Mag-browse ng Library"
+    },
+    "removeCustom": "Alisin ang Custom Provider",
+    "updateCustom": {
+      "checking": "Tinitingnan ang mga update sa config…",
+      "failed": "Hindi ma-refresh ang provider config. Tingnan ang iyong koneksyon at URL.",
+      "label": "I-update ang Provider Config",
+      "updated": "Na-update ang provider config"
     }
   },
   "providers": {
+    "addProvider": "Magdagdag ng Provider",
+    "addProviderSub": "Mula sa .json URL",
     "comingSoonAlert": {
       "message": "Hindi pa available ang {{name}}.",
       "title": "Malapit Nang Dumating"
     },
+    "custom": "Custom",
     "errorAlert": {
       "providerNotFound": "Hindi nahanap ang provider {{name}}.",
       "title": "Error"

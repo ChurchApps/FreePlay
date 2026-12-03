@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Agregando…",
+    "cancel": "Cancelar",
+    "description": "Introduce la URL HTTPS de un archivo de configuración .json de un proveedor personalizado. FreePlay lo guardará para que siga disponible incluso sin conexión.",
+    "header": "Agregar proveedor",
+    "loadFailed": "No se pudo cargar la configuración del proveedor desde esa URL.",
+    "remove": "Eliminar",
+    "removeConfirmMessage": "Esto desconectará y eliminará el proveedor personalizado de este dispositivo.",
+    "removeConfirmTitle": "¿Eliminar {{name}}?",
+    "savedHeading": "Proveedores personalizados agregados",
+    "submit": "Agregar proveedor",
+    "title": "Agregar un proveedor de contenido personalizado",
+    "urlLabel": "URL del JSON de configuración del proveedor",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Próximamente",
     "connected": "Conectado",
     "version": "Versión"
   },
   "contentBrowser": {
+    "connectionExpired": "Tu conexión con {{name}} ha caducado",
+    "connectionExpiredHelp": "Vuelve a vincular este televisor para seguir mostrando su contenido.",
     "fileType": {
       "image": "Imagen",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Explorar contenido",
     "loadingContent": "Cargando contenido...",
     "noContent": "No hay contenido disponible",
+    "pairAgain": "Vincular de nuevo",
     "pickAnnouncements": "Elegir la carpeta de anuncios",
     "tryDifferentFolder": "Intenta una carpeta diferente"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Mostrar la biblioteca de contenido de este proveedor en el menú",
       "label": "Explorar Biblioteca"
+    },
+    "removeCustom": "Eliminar proveedor personalizado",
+    "updateCustom": {
+      "checking": "Buscando actualizaciones de la configuración…",
+      "failed": "No se pudo actualizar la configuración del proveedor. Comprueba tu conexión y la URL.",
+      "label": "Actualizar configuración del proveedor",
+      "updated": "Configuración del proveedor actualizada"
     }
   },
   "providers": {
+    "addProvider": "Agregar proveedor",
+    "addProviderSub": "Desde una URL .json",
     "comingSoonAlert": {
       "message": "{{name}} aún no está disponible.",
       "title": "Próximamente"
     },
+    "custom": "Personalizado",
     "errorAlert": {
       "providerNotFound": "Proveedor {{name}} no encontrado.",
       "title": "Error"

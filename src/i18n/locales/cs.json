@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Přidávání…",
+    "cancel": "Zrušit",
+    "description": "Zadejte adresu HTTPS konfiguračního souboru .json vlastního poskytovatele. FreePlay jej uloží, aby byl dostupný i offline.",
+    "header": "Přidat poskytovatele",
+    "loadFailed": "Konfiguraci poskytovatele se z této adresy URL nepodařilo načíst.",
+    "remove": "Odebrat",
+    "removeConfirmMessage": "Tímto se vlastní poskytovatel odpojí a odebere z tohoto zařízení.",
+    "removeConfirmTitle": "Odebrat {{name}}?",
+    "savedHeading": "Přidaní vlastní poskytovatelé",
+    "submit": "Přidat poskytovatele",
+    "title": "Přidat vlastního poskytovatele obsahu",
+    "urlLabel": "URL konfiguračního souboru JSON poskytovatele",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Již brzy",
     "connected": "Připojeno",
     "version": "Verze: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Vaše připojení k {{name}} vypršelo",
+    "connectionExpiredHelp": "Spárujte tuto televizi znovu, aby se její obsah dál zobrazoval.",
     "fileType": {
       "image": "Obrázek",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Procházet obsah",
     "loadingContent": "Načítání obsahu...",
     "noContent": "Není k dispozici žádný obsah",
+    "pairAgain": "Spárovat znovu",
     "pickAnnouncements": "Vyberte složku oznámení",
     "tryDifferentFolder": "Zkuste jinou složku"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Zobrazit knihovnu obsahu tohoto poskytovatele v nabídce",
       "label": "Procházet Knihovnu"
+    },
+    "removeCustom": "Odebrat vlastního poskytovatele",
+    "updateCustom": {
+      "checking": "Hledání aktualizací konfigurace…",
+      "failed": "Konfiguraci poskytovatele se nepodařilo obnovit. Zkontrolujte připojení a adresu URL.",
+      "label": "Aktualizovat konfiguraci poskytovatele",
+      "updated": "Konfigurace poskytovatele aktualizována"
     }
   },
   "providers": {
+    "addProvider": "Přidat poskytovatele",
+    "addProviderSub": "Z adresy URL .json",
     "comingSoonAlert": {
       "message": "{{name}} ještě není k dispozici.",
       "title": "Již brzy"
     },
+    "custom": "Vlastní",
     "errorAlert": {
       "providerNotFound": "Poskytovatel {{name}} nebyl nalezen.",
       "title": "Chyba"

@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Pridáva sa…",
+    "cancel": "Zrušiť",
+    "description": "Zadajte adresu HTTPS konfiguračného súboru .json vlastného poskytovateľa. FreePlay ho uloží, aby bol dostupný aj offline.",
+    "header": "Pridať poskytovateľa",
+    "loadFailed": "Konfiguráciu poskytovateľa sa z tejto adresy URL nepodarilo načítať.",
+    "remove": "Odstrániť",
+    "removeConfirmMessage": "Týmto sa vlastný poskytovateľ odpojí a odstráni z tohto zariadenia.",
+    "removeConfirmTitle": "Odstrániť {{name}}?",
+    "savedHeading": "Pridaní vlastní poskytovatelia",
+    "submit": "Pridať poskytovateľa",
+    "title": "Pridať vlastného poskytovateľa obsahu",
+    "urlLabel": "URL konfiguračného súboru JSON poskytovateľa",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Už čoskoro",
     "connected": "Pripojené",
     "version": "Verzia: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Vaše pripojenie k {{name}} vypršalo",
+    "connectionExpiredHelp": "Spárujte tento televízor znova, aby sa jeho obsah naďalej zobrazoval.",
     "fileType": {
       "image": "Obrázok",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Prehliadať obsah",
     "loadingContent": "Načítavanie obsahu...",
     "noContent": "Nie je k dispozícii žiadny obsah",
+    "pairAgain": "Spárovať znova",
     "pickAnnouncements": "Vyberte Priečinok Oznámení",
     "tryDifferentFolder": "Skúste inú zložku"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Zobraziť knižnicu obsahu tohto poskytovateľa v ponuke",
       "label": "Prehľadávať Knižnicu"
+    },
+    "removeCustom": "Odstrániť vlastného poskytovateľa",
+    "updateCustom": {
+      "checking": "Hľadajú sa aktualizácie konfigurácie…",
+      "failed": "Konfiguráciu poskytovateľa sa nepodarilo obnoviť. Skontrolujte pripojenie a adresu URL.",
+      "label": "Aktualizovať konfiguráciu poskytovateľa",
+      "updated": "Konfigurácia poskytovateľa bola aktualizovaná"
     }
   },
   "providers": {
+    "addProvider": "Pridať poskytovateľa",
+    "addProviderSub": "Z adresy URL .json",
     "comingSoonAlert": {
       "message": "{{name}} ešte nie je k dispozícii.",
       "title": "Už čoskoro"
     },
+    "custom": "Vlastný",
     "errorAlert": {
       "providerNotFound": "Poskytovateľ {{name}} nebol nájdený.",
       "title": "Chyba"
