@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Додавање…",
+    "cancel": "Откажи",
+    "description": "Унесите HTTPS адресу .json конфигурационе датотеке прилагођеног добављача. FreePlay ће је сачувати да би била доступна и ван мреже.",
+    "header": "Додај добављача",
+    "loadFailed": "Није могуће учитати конфигурацију добављача са те адресе.",
+    "remove": "Уклони",
+    "removeConfirmMessage": "Ово ће прекинути везу са прилагођеним добављачем и уклонити га са овог уређаја.",
+    "removeConfirmTitle": "Уклонити {{name}}?",
+    "savedHeading": "Додати прилагођени добављачи",
+    "submit": "Додај добављача",
+    "title": "Додај прилагођеног добављача садржаја",
+    "urlLabel": "URL адреса JSON конфигурације добављача",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Ускоро",
     "connected": "Повезано",
     "version": "Верзија: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Ваша веза са {{name}} је истекла",
+    "connectionExpiredHelp": "Поново упарите овај телевизор да би наставио да приказује садржај.",
     "fileType": {
       "image": "Слика",
       "video": "Видео"
@@ -12,6 +29,7 @@
     "header": "Прегледај садржај",
     "loadingContent": "Учитавање садржаја...",
     "noContent": "Нема доступног садржаја",
+    "pairAgain": "Упари поново",
     "pickAnnouncements": "Изаберите Фасциклу са Обавештењима",
     "tryDifferentFolder": "Pokušajte drugačitu fasciklu"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Прикажи библиотеку садржаја овог добављача у менију",
       "label": "Прегледај Библиотеку"
+    },
+    "removeCustom": "Уклони прилагођеног добављача",
+    "updateCustom": {
+      "checking": "Провера ажурирања конфигурације…",
+      "failed": "Није могуће освежити конфигурацију добављача. Проверите везу и URL адресу.",
+      "label": "Ажурирај конфигурацију добављача",
+      "updated": "Конфигурација добављача је ажурирана"
     }
   },
   "providers": {
+    "addProvider": "Додај добављача",
+    "addProviderSub": "Са .json URL адресе",
     "comingSoonAlert": {
       "message": "{{name}} још увек није доступан.",
       "title": "Ускоро"
     },
+    "custom": "Прилагођено",
     "errorAlert": {
       "providerNotFound": "Добављач {{name}} није пронађен.",
       "title": "Грешка"

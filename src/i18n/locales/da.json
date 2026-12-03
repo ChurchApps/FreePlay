@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Tilføjer…",
+    "cancel": "Annuller",
+    "description": "Indtast HTTPS-URL'en til en .json-konfigurationsfil for en brugerdefineret udbyder. FreePlay gemmer den, så den også er tilgængelig offline.",
+    "header": "Tilføj udbyder",
+    "loadFailed": "Udbyderkonfigurationen kunne ikke indlæses fra den URL.",
+    "remove": "Fjern",
+    "removeConfirmMessage": "Dette afbryder forbindelsen til den brugerdefinerede udbyder og fjerner den fra denne enhed.",
+    "removeConfirmTitle": "Fjern {{name}}?",
+    "savedHeading": "Tilføjede brugerdefinerede udbydere",
+    "submit": "Tilføj udbyder",
+    "title": "Tilføj en brugerdefineret indholdsudbyder",
+    "urlLabel": "URL til udbyderens JSON-konfiguration",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Kommer snart",
     "connected": "Forbundet",
     "version": "Version: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Din forbindelse til {{name}} er udløbet",
+    "connectionExpiredHelp": "Par dette tv igen for fortsat at vise indholdet.",
     "fileType": {
       "image": "Billede",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Gennemse indhold",
     "loadingContent": "Indlæser indhold...",
     "noContent": "Intet indhold tilgængeligt",
+    "pairAgain": "Par igen",
     "pickAnnouncements": "Vælg mappen til meddelelser",
     "tryDifferentFolder": "Prøv en anden mappe"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Vis denne udbyders indholdsbibliotek i menuen",
       "label": "Gennemse Bibliotek"
+    },
+    "removeCustom": "Fjern brugerdefineret udbyder",
+    "updateCustom": {
+      "checking": "Søger efter konfigurationsopdateringer…",
+      "failed": "Udbyderkonfigurationen kunne ikke opdateres. Tjek din forbindelse og URL'en.",
+      "label": "Opdater udbyderkonfiguration",
+      "updated": "Udbyderkonfiguration opdateret"
     }
   },
   "providers": {
+    "addProvider": "Tilføj udbyder",
+    "addProviderSub": "Fra .json-URL",
     "comingSoonAlert": {
       "message": "{{name}} er endnu ikke tilgængelig.",
       "title": "Kommer snart"
     },
+    "custom": "Brugerdefineret",
     "errorAlert": {
       "providerNotFound": "Udbyder {{name}} blev ikke fundet.",
       "title": "Fejl"

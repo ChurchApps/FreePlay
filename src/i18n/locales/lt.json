@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Pridedama…",
+    "cancel": "Atšaukti",
+    "description": "Įveskite pasirinktinio teikėjo .json konfigūracijos failo HTTPS URL. FreePlay jį išsaugos, kad jis būtų pasiekiamas net neprisijungus.",
+    "header": "Pridėti teikėją",
+    "loadFailed": "Nepavyko įkelti teikėjo konfigūracijos iš šio URL.",
+    "remove": "Pašalinti",
+    "removeConfirmMessage": "Pasirinktinis teikėjas bus atjungtas ir pašalintas iš šio įrenginio.",
+    "removeConfirmTitle": "Pašalinti {{name}}?",
+    "savedHeading": "Pridėti pasirinktiniai teikėjai",
+    "submit": "Pridėti teikėją",
+    "title": "Pridėti pasirinktinį turinio teikėją",
+    "urlLabel": "Teikėjo konfigūracijos JSON URL",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Netrukus",
     "connected": "Prisijungta",
     "version": "Versija: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Jūsų ryšys su {{name}} nebegalioja",
+    "connectionExpiredHelp": "Iš naujo susiekite šį televizorių, kad jis toliau rodytų turinį.",
     "fileType": {
       "image": "Paveikslėlis",
       "video": "Vaizdo įrašas"
@@ -12,6 +29,7 @@
     "header": "Naršyti turinį",
     "loadingContent": "Kraunamas turinys...",
     "noContent": "Turinys neprieinamas",
+    "pairAgain": "Susieti iš naujo",
     "pickAnnouncements": "Pasirinkite Skelbimų Aplanką",
     "tryDifferentFolder": "Pabandykite kitą aplanką"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Rodyti šio teikėjo turinio biblioteką meniu",
       "label": "Naršyti Biblioteką"
+    },
+    "removeCustom": "Pašalinti pasirinktinį teikėją",
+    "updateCustom": {
+      "checking": "Tikrinami konfigūracijos atnaujinimai…",
+      "failed": "Nepavyko atnaujinti teikėjo konfigūracijos. Patikrinkite ryšį ir URL.",
+      "label": "Atnaujinti teikėjo konfigūraciją",
+      "updated": "Teikėjo konfigūracija atnaujinta"
     }
   },
   "providers": {
+    "addProvider": "Pridėti teikėją",
+    "addProviderSub": "Iš .json URL",
     "comingSoonAlert": {
       "message": "{{name}} dar neprieinamas.",
       "title": "Netrukus"
     },
+    "custom": "Pasirinktinis",
     "errorAlert": {
       "providerNotFound": "Tiekėjas {{name}} nerastas.",
       "title": "Klaida"

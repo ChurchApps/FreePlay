@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Đang thêm…",
+    "cancel": "Hủy",
+    "description": "Nhập URL HTTPS của tệp cấu hình .json của nhà cung cấp tùy chỉnh. FreePlay sẽ lưu tệp này để vẫn dùng được khi ngoại tuyến.",
+    "header": "Thêm nhà cung cấp",
+    "loadFailed": "Không thể tải cấu hình nhà cung cấp từ URL đó.",
+    "remove": "Xóa",
+    "removeConfirmMessage": "Thao tác này sẽ ngắt kết nối và xóa nhà cung cấp tùy chỉnh khỏi thiết bị này.",
+    "removeConfirmTitle": "Xóa {{name}}?",
+    "savedHeading": "Nhà cung cấp tùy chỉnh đã thêm",
+    "submit": "Thêm nhà cung cấp",
+    "title": "Thêm nhà cung cấp nội dung tùy chỉnh",
+    "urlLabel": "URL JSON cấu hình nhà cung cấp",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Sắp ra mắt",
     "connected": "Đã kết nối",
     "version": "Phiên bản: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Kết nối {{name}} của bạn đã hết hạn",
+    "connectionExpiredHelp": "Hãy ghép nối lại TV này để tiếp tục hiển thị nội dung.",
     "fileType": {
       "image": "Hình ảnh",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Duyệt nội dung",
     "loadingContent": "Đang tải nội dung...",
     "noContent": "Không có nội dung khả dụng",
+    "pairAgain": "Ghép nối lại",
     "pickAnnouncements": "Chọn Thư Mục Thông Báo",
     "tryDifferentFolder": "Hãy thử một thư mục khác"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Hiển thị thư viện nội dung của nhà cung cấp này trong menu",
       "label": "Duyệt Thư Viện"
+    },
+    "removeCustom": "Xóa nhà cung cấp tùy chỉnh",
+    "updateCustom": {
+      "checking": "Đang kiểm tra bản cập nhật cấu hình…",
+      "failed": "Không thể làm mới cấu hình nhà cung cấp. Hãy kiểm tra kết nối và URL.",
+      "label": "Cập nhật cấu hình nhà cung cấp",
+      "updated": "Đã cập nhật cấu hình nhà cung cấp"
     }
   },
   "providers": {
+    "addProvider": "Thêm nhà cung cấp",
+    "addProviderSub": "Từ URL .json",
     "comingSoonAlert": {
       "message": "{{name}} chưa khả dụng.",
       "title": "Sắp ra mắt"
     },
+    "custom": "Tùy chỉnh",
     "errorAlert": {
       "providerNotFound": "Không tìm thấy nhà cung cấp {{name}}.",
       "title": "Lỗi"

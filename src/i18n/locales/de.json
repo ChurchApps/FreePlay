@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Wird hinzugefügt…",
+    "cancel": "Abbrechen",
+    "description": "Gib die HTTPS-URL einer .json-Konfigurationsdatei für einen benutzerdefinierten Anbieter ein. FreePlay speichert sie, damit sie auch offline verfügbar bleibt.",
+    "header": "Anbieter hinzufügen",
+    "loadFailed": "Die Anbieterkonfiguration konnte nicht von dieser URL geladen werden.",
+    "remove": "Entfernen",
+    "removeConfirmMessage": "Dadurch wird der benutzerdefinierte Anbieter getrennt und von diesem Gerät entfernt.",
+    "removeConfirmTitle": "{{name}} entfernen?",
+    "savedHeading": "Hinzugefügte benutzerdefinierte Anbieter",
+    "submit": "Anbieter hinzufügen",
+    "title": "Benutzerdefinierten Inhaltsanbieter hinzufügen",
+    "urlLabel": "URL der Anbieterkonfiguration (JSON)",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Demnächst verfügbar",
     "connected": "Verbunden",
     "version": "Version"
   },
   "contentBrowser": {
+    "connectionExpired": "Deine Verbindung zu {{name}} ist abgelaufen",
+    "connectionExpiredHelp": "Kopple diesen Fernseher erneut, um die Inhalte weiterhin anzuzeigen.",
     "fileType": {
       "image": "Bild",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Inhalte durchsuchen",
     "loadingContent": "Inhalt wird geladen...",
     "noContent": "Keine Inhalte verfügbar",
+    "pairAgain": "Erneut koppeln",
     "pickAnnouncements": "Ankündigungsordner Auswählen",
     "tryDifferentFolder": "Versuchen Sie einen anderen Ordner"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Inhaltsbibliothek dieses Anbieters im Menü anzeigen",
       "label": "Bibliothek Durchsuchen"
+    },
+    "removeCustom": "Benutzerdefinierten Anbieter entfernen",
+    "updateCustom": {
+      "checking": "Suche nach Konfigurationsupdates…",
+      "failed": "Anbieterkonfiguration konnte nicht aktualisiert werden. Prüfe deine Verbindung und die URL.",
+      "label": "Anbieterkonfiguration aktualisieren",
+      "updated": "Anbieterkonfiguration aktualisiert"
     }
   },
   "providers": {
+    "addProvider": "Anbieter hinzufügen",
+    "addProviderSub": "Über .json-URL",
     "comingSoonAlert": {
       "message": "{{name}} ist noch nicht verfügbar.",
       "title": "Demnächst verfügbar"
     },
+    "custom": "Benutzerdefiniert",
     "errorAlert": {
       "providerNotFound": "Anbieter {{name}} nicht gefunden.",
       "title": "Fehler"

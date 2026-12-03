@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Legger til…",
+    "cancel": "Avbryt",
+    "description": "Skriv inn HTTPS-URL-en til en .json-konfigurasjonsfil for en egendefinert leverandør. FreePlay lagrer den slik at den er tilgjengelig også uten nett.",
+    "header": "Legg til leverandør",
+    "loadFailed": "Kunne ikke laste inn leverandørkonfigurasjonen fra den URL-en.",
+    "remove": "Fjern",
+    "removeConfirmMessage": "Dette kobler fra og fjerner den egendefinerte leverandøren fra denne enheten.",
+    "removeConfirmTitle": "Fjerne {{name}}?",
+    "savedHeading": "Egendefinerte leverandører som er lagt til",
+    "submit": "Legg til leverandør",
+    "title": "Legg til en egendefinert innholdsleverandør",
+    "urlLabel": "URL til leverandørens JSON-konfigurasjon",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Kommer snart",
     "connected": "Tilkoblet",
     "version": "Versjon: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Tilkoblingen til {{name}} er utløpt",
+    "connectionExpiredHelp": "Par denne TV-en på nytt for å fortsette å vise innholdet.",
     "fileType": {
       "image": "Bilde",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Bla gjennom innhold",
     "loadingContent": "Laster innhold...",
     "noContent": "Ingen innhold tilgjengelig",
+    "pairAgain": "Par på nytt",
     "pickAnnouncements": "Velg Mappen for Kunngjøringer",
     "tryDifferentFolder": "Prøv en annen mappe"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Vis denne leverandørens innholdsbibliotek i menyen",
       "label": "Bla i Biblioteket"
+    },
+    "removeCustom": "Fjern egendefinert leverandør",
+    "updateCustom": {
+      "checking": "Ser etter konfigurasjonsoppdateringer…",
+      "failed": "Kunne ikke oppdatere leverandørkonfigurasjonen. Sjekk tilkoblingen og URL-en.",
+      "label": "Oppdater leverandørkonfigurasjon",
+      "updated": "Leverandørkonfigurasjonen er oppdatert"
     }
   },
   "providers": {
+    "addProvider": "Legg til leverandør",
+    "addProviderSub": "Fra .json-URL",
     "comingSoonAlert": {
       "message": "{{name}} er ikke tilgjengelig ennå.",
       "title": "Kommer snart"
     },
+    "custom": "Egendefinert",
     "errorAlert": {
       "providerNotFound": "Leverandør {{name}} ikke funnet.",
       "title": "Feil"

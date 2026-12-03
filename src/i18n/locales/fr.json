@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Ajout…",
+    "cancel": "Annuler",
+    "description": "Saisissez l'URL HTTPS d'un fichier de configuration .json de fournisseur personnalisé. FreePlay l'enregistrera pour qu'il reste disponible même hors ligne.",
+    "header": "Ajouter un fournisseur",
+    "loadFailed": "Impossible de charger la configuration du fournisseur depuis cette URL.",
+    "remove": "Supprimer",
+    "removeConfirmMessage": "Le fournisseur personnalisé sera déconnecté et supprimé de cet appareil.",
+    "removeConfirmTitle": "Supprimer {{name}} ?",
+    "savedHeading": "Fournisseurs personnalisés ajoutés",
+    "submit": "Ajouter un fournisseur",
+    "title": "Ajouter un fournisseur de contenu personnalisé",
+    "urlLabel": "URL du JSON de configuration du fournisseur",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Bientôt disponible",
     "connected": "Connecté",
     "version": "Version"
   },
   "contentBrowser": {
+    "connectionExpired": "Votre connexion à {{name}} a expiré",
+    "connectionExpiredHelp": "Associez à nouveau ce téléviseur pour continuer à afficher son contenu.",
     "fileType": {
       "image": "Image",
       "video": "Vidéo"
@@ -12,6 +29,7 @@
     "header": "Parcourir le contenu",
     "loadingContent": "Chargement du contenu...",
     "noContent": "Aucun contenu disponible",
+    "pairAgain": "Associer à nouveau",
     "pickAnnouncements": "Choisir le dossier des annonces",
     "tryDifferentFolder": "Essayez un dossier différent"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Afficher la bibliothèque de contenu de ce fournisseur dans le menu",
       "label": "Parcourir la Bibliothèque"
+    },
+    "removeCustom": "Supprimer le fournisseur personnalisé",
+    "updateCustom": {
+      "checking": "Recherche de mises à jour de la configuration…",
+      "failed": "Impossible d'actualiser la configuration du fournisseur. Vérifiez votre connexion et l'URL.",
+      "label": "Mettre à jour la configuration du fournisseur",
+      "updated": "Configuration du fournisseur mise à jour"
     }
   },
   "providers": {
+    "addProvider": "Ajouter un fournisseur",
+    "addProviderSub": "Depuis une URL .json",
     "comingSoonAlert": {
       "message": "{{name}} n'est pas encore disponible.",
       "title": "Bientôt disponible"
     },
+    "custom": "Personnalisé",
     "errorAlert": {
       "providerNotFound": "Fournisseur {{name}} introuvable.",
       "title": "Erreur"

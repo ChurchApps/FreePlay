@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "جارٍ الإضافة…",
+    "cancel": "إلغاء",
+    "description": "أدخل عنوان HTTPS لملف إعدادات ‎.json لمزود مخصص. سيحفظه FreePlay ليبقى متاحًا حتى دون اتصال بالإنترنت.",
+    "header": "إضافة مزود",
+    "loadFailed": "تعذّر تحميل إعدادات المزود من هذا العنوان.",
+    "remove": "إزالة",
+    "removeConfirmMessage": "سيؤدي هذا إلى قطع الاتصال بالمزود المخصص وإزالته من هذا الجهاز.",
+    "removeConfirmTitle": "إزالة {{name}}؟",
+    "savedHeading": "المزودون المخصصون المضافون",
+    "submit": "إضافة مزود",
+    "title": "إضافة مزود محتوى مخصص",
+    "urlLabel": "عنوان URL لملف إعدادات المزود بصيغة JSON",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "قريباً",
     "connected": "متصل",
     "version": "الإصدار"
   },
   "contentBrowser": {
+    "connectionExpired": "انتهت صلاحية اتصالك بـ {{name}}",
+    "connectionExpiredHelp": "أعد إقران هذا التلفاز لمواصلة عرض محتواه.",
     "fileType": {
       "image": "صورة",
       "video": "فيديو"
@@ -12,6 +29,7 @@
     "header": "تصفح المحتوى",
     "loadingContent": "جاري تحميل المحتوى...",
     "noContent": "لا يوجد محتوى متاح",
+    "pairAgain": "إعادة الإقران",
     "pickAnnouncements": "اختر مجلد الإعلانات",
     "tryDifferentFolder": "جرب مجلد مختلف"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "إظهار مكتبة محتوى هذا المزود في القائمة",
       "label": "تصفح المكتبة"
+    },
+    "removeCustom": "إزالة المزود المخصص",
+    "updateCustom": {
+      "checking": "جارٍ التحقق من تحديثات الإعدادات…",
+      "failed": "تعذّر تحديث إعدادات المزود. تحقق من اتصالك ومن العنوان.",
+      "label": "تحديث إعدادات المزود",
+      "updated": "تم تحديث إعدادات المزود"
     }
   },
   "providers": {
+    "addProvider": "إضافة مزود",
+    "addProviderSub": "من عنوان ‎.json",
     "comingSoonAlert": {
       "message": "{{name}} غير متاح بعد.",
       "title": "قريباً"
     },
+    "custom": "مخصص",
     "errorAlert": {
       "providerNotFound": "الموفر {{name}} غير موجود.",
       "title": "خطأ"

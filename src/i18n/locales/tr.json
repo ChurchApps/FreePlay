@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Ekleniyor…",
+    "cancel": "İptal",
+    "description": "Özel bir sağlayıcının .json yapılandırma dosyasının HTTPS URL'sini girin. FreePlay, çevrimdışıyken de kullanılabilmesi için onu kaydeder.",
+    "header": "Sağlayıcı Ekle",
+    "loadFailed": "Sağlayıcı yapılandırması bu URL'den yüklenemedi.",
+    "remove": "Kaldır",
+    "removeConfirmMessage": "Bu işlem özel sağlayıcının bağlantısını keser ve onu bu cihazdan kaldırır.",
+    "removeConfirmTitle": "{{name}} kaldırılsın mı?",
+    "savedHeading": "Eklenen Özel Sağlayıcılar",
+    "submit": "Sağlayıcı Ekle",
+    "title": "Özel İçerik Sağlayıcı Ekle",
+    "urlLabel": "Sağlayıcı Yapılandırma JSON URL'si",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Yakında",
     "connected": "Bağlandı",
     "version": "Sürüm: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "{{name}} bağlantınızın süresi doldu",
+    "connectionExpiredHelp": "İçeriğini göstermeye devam etmek için bu TV'yi yeniden eşleştirin.",
     "fileType": {
       "image": "Görüntü",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "İçeriğe Göz At",
     "loadingContent": "İçerik yükleniyor...",
     "noContent": "Kullanılabilir içerik yok",
+    "pairAgain": "Yeniden Eşleştir",
     "pickAnnouncements": "Duyurular Klasörünü Seçin",
     "tryDifferentFolder": "Farklı bir klasör deneyin"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Bu sağlayıcının içerik kitaplığını menüde göster",
       "label": "Kitaplığa Göz At"
+    },
+    "removeCustom": "Özel Sağlayıcıyı Kaldır",
+    "updateCustom": {
+      "checking": "Yapılandırma güncellemeleri denetleniyor…",
+      "failed": "Sağlayıcı yapılandırması yenilenemedi. Bağlantınızı ve URL'yi kontrol edin.",
+      "label": "Sağlayıcı Yapılandırmasını Güncelle",
+      "updated": "Sağlayıcı yapılandırması güncellendi"
     }
   },
   "providers": {
+    "addProvider": "Sağlayıcı Ekle",
+    "addProviderSub": ".json URL'sinden",
     "comingSoonAlert": {
       "message": "{{name}} henüz kullanılamıyor.",
       "title": "Yakında"
     },
+    "custom": "Özel",
     "errorAlert": {
       "providerNotFound": "Sağlayıcı {{name}} bulunamadı.",
       "title": "Hata"

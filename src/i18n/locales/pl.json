@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Dodawanie…",
+    "cancel": "Anuluj",
+    "description": "Wprowadź adres URL HTTPS pliku konfiguracyjnego .json niestandardowego dostawcy. FreePlay zapisze go, aby był dostępny nawet w trybie offline.",
+    "header": "Dodaj dostawcę",
+    "loadFailed": "Nie udało się wczytać konfiguracji dostawcy z tego adresu URL.",
+    "remove": "Usuń",
+    "removeConfirmMessage": "Spowoduje to rozłączenie i usunięcie niestandardowego dostawcy z tego urządzenia.",
+    "removeConfirmTitle": "Usunąć {{name}}?",
+    "savedHeading": "Dodani dostawcy niestandardowi",
+    "submit": "Dodaj dostawcę",
+    "title": "Dodaj niestandardowego dostawcę treści",
+    "urlLabel": "Adres URL pliku JSON z konfiguracją dostawcy",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Wkrótce",
     "connected": "Połączono",
     "version": "Wersja: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Połączenie z {{name}} wygasło",
+    "connectionExpiredHelp": "Sparuj ten telewizor ponownie, aby nadal wyświetlać jego treści.",
     "fileType": {
       "image": "Obraz",
       "video": "Wideo"
@@ -12,6 +29,7 @@
     "header": "Przeglądaj treści",
     "loadingContent": "Ładowanie zawartości...",
     "noContent": "Brak dostępnych treści",
+    "pairAgain": "Sparuj ponownie",
     "pickAnnouncements": "Wybierz Folder Ogłoszeń",
     "tryDifferentFolder": "Spróbuj innego folderu"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Pokaż bibliotekę treści tego dostawcy w menu",
       "label": "Przeglądaj Bibliotekę"
+    },
+    "removeCustom": "Usuń niestandardowego dostawcę",
+    "updateCustom": {
+      "checking": "Sprawdzanie aktualizacji konfiguracji…",
+      "failed": "Nie udało się odświeżyć konfiguracji dostawcy. Sprawdź połączenie i adres URL.",
+      "label": "Zaktualizuj konfigurację dostawcy",
+      "updated": "Konfiguracja dostawcy zaktualizowana"
     }
   },
   "providers": {
+    "addProvider": "Dodaj dostawcę",
+    "addProviderSub": "Z adresu URL .json",
     "comingSoonAlert": {
       "message": "{{name}} nie jest jeszcze dostępny.",
       "title": "Wkrótce"
     },
+    "custom": "Niestandardowy",
     "errorAlert": {
       "providerNotFound": "Dostawca {{name}} nie znaleziony.",
       "title": "Błąd"

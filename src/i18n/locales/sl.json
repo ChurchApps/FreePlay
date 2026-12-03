@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Dodajanje…",
+    "cancel": "Prekliči",
+    "description": "Vnesite naslov HTTPS konfiguracijske datoteke .json ponudnika po meri. FreePlay jo bo shranil, da bo na voljo tudi brez povezave.",
+    "header": "Dodaj ponudnika",
+    "loadFailed": "Konfiguracije ponudnika ni bilo mogoče naložiti s tega naslova URL.",
+    "remove": "Odstrani",
+    "removeConfirmMessage": "S tem boste ponudnika po meri prekinili in odstranili iz te naprave.",
+    "removeConfirmTitle": "Odstranim {{name}}?",
+    "savedHeading": "Dodani ponudniki po meri",
+    "submit": "Dodaj ponudnika",
+    "title": "Dodaj ponudnika vsebine po meri",
+    "urlLabel": "URL konfiguracije JSON ponudnika",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Kmalu",
     "connected": "Povezano",
     "version": "Različica: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Vaša povezava z {{name}} je potekla",
+    "connectionExpiredHelp": "Ta televizor znova seznanite, da bo še naprej prikazoval vsebino.",
     "fileType": {
       "image": "Slika",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Brskaj po vsebini",
     "loadingContent": "Nalagam vsebino...",
     "noContent": "Vsebina ni na voljo",
+    "pairAgain": "Znova seznani",
     "pickAnnouncements": "Izberite Mapo z Obvestili",
     "tryDifferentFolder": "Poskusite drugo mapo"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Prikaži knjižnico vsebine tega ponudnika v meniju",
       "label": "Prebrskaj Knjižnico"
+    },
+    "removeCustom": "Odstrani ponudnika po meri",
+    "updateCustom": {
+      "checking": "Preverjanje posodobitev konfiguracije…",
+      "failed": "Konfiguracije ponudnika ni bilo mogoče osvežiti. Preverite povezavo in naslov URL.",
+      "label": "Posodobi konfiguracijo ponudnika",
+      "updated": "Konfiguracija ponudnika je posodobljena"
     }
   },
   "providers": {
+    "addProvider": "Dodaj ponudnika",
+    "addProviderSub": "Iz naslova URL .json",
     "comingSoonAlert": {
       "message": "{{name}} še ni na voljo.",
       "title": "Kmalu"
     },
+    "custom": "Po meri",
     "errorAlert": {
       "providerNotFound": "Ponudnik {{name}} ni bil najden.",
       "title": "Napaka"

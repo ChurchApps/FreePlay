@@ -1,10 +1,27 @@
 {
+  "addProvider": {
+    "adding": "Lägger till…",
+    "cancel": "Avbryt",
+    "description": "Ange HTTPS-URL:en till en .json-konfigurationsfil för en anpassad leverantör. FreePlay sparar den så att den är tillgänglig även offline.",
+    "header": "Lägg till leverantör",
+    "loadFailed": "Det gick inte att läsa in leverantörskonfigurationen från den URL:en.",
+    "remove": "Ta bort",
+    "removeConfirmMessage": "Detta kopplar från och tar bort den anpassade leverantören från den här enheten.",
+    "removeConfirmTitle": "Ta bort {{name}}?",
+    "savedHeading": "Tillagda anpassade leverantörer",
+    "submit": "Lägg till leverantör",
+    "title": "Lägg till en anpassad innehållsleverantör",
+    "urlLabel": "URL till leverantörens JSON-konfiguration",
+    "urlPlaceholder": "https://example.com/my-provider.json"
+  },
   "common": {
     "comingSoon": "Kommer snart",
     "connected": "Ansluten",
     "version": "Version: {{version}}"
   },
   "contentBrowser": {
+    "connectionExpired": "Din anslutning till {{name}} har gått ut",
+    "connectionExpiredHelp": "Parkoppla den här tv:n igen för att fortsätta visa innehållet.",
     "fileType": {
       "image": "Bild",
       "video": "Video"
@@ -12,6 +29,7 @@
     "header": "Bläddra i innehåll",
     "loadingContent": "Laddar innehåll...",
     "noContent": "Inget innehåll tillgängligt",
+    "pairAgain": "Parkoppla igen",
     "pickAnnouncements": "Välj Mappen för Meddelanden",
     "tryDifferentFolder": "Prova en annan mapp"
   },
@@ -173,13 +191,23 @@
     "library": {
       "description": "Visa denna leverantörs innehållsbibliotek i menyn",
       "label": "Bläddra i Biblioteket"
+    },
+    "removeCustom": "Ta bort anpassad leverantör",
+    "updateCustom": {
+      "checking": "Söker efter konfigurationsuppdateringar…",
+      "failed": "Det gick inte att uppdatera leverantörskonfigurationen. Kontrollera anslutningen och URL:en.",
+      "label": "Uppdatera leverantörskonfiguration",
+      "updated": "Leverantörskonfigurationen har uppdaterats"
     }
   },
   "providers": {
+    "addProvider": "Lägg till leverantör",
+    "addProviderSub": "Från .json-URL",
     "comingSoonAlert": {
       "message": "{{name}} är inte tillgänglig ännu.",
       "title": "Kommer snart"
     },
+    "custom": "Anpassad",
     "errorAlert": {
       "providerNotFound": "Leverantör {{name}} hittades inte.",
       "title": "Fel"
