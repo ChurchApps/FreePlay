@@ -1,4 +1,4 @@
-# From Providers, hardware back opens Settings; tap Downloads and assert the
+# From Providers, go back, open Settings from the sidebar, tap Downloads and assert the
 # downloads screen renders. On a fresh emulator the downloads
 # list is empty, so the EmptyState is what we see (downloads-root + the
 # "no downloads" translated message).
@@ -11,8 +11,15 @@ appId: church.freeplay
     visible:
       id: "providers-root"
     timeout: 60000
-# Back from Providers opens the Settings screen, which links to Downloads
+# Back from Providers leaves the grid; open Settings from the sidebar, which
+# links to Downloads
 - pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "nav-item-settings"
+    timeout: 10000
+- tapOn:
+    id: "nav-item-settings"
 - extendedWaitUntil:
     visible:
       id: "settings-downloads"

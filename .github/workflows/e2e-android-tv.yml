@@ -84,13 +84,19 @@ jobs:
       - name: Start Metro and prewarm the Android bundle
         run: |
           nohup yarn expo start --port 8081 > metro.log 2>&1 &
+          metro_up=0
           for i in $(seq 1 90); do
-            curl -sf http://localhost:8081/status | grep -q running && break
+            if curl -sf http://localhost:8081/status | grep -q running; then metro_up=1; break; fi
             sleep 2
           done
-          curl -sf --max-time 900 -o /dev/null \
-            "http://localhost:8081/.expo/.virtual-metro-entry.bundle?platform=android&dev=true&minify=false" \
-            && echo "Bundle prewarmed" || { echo "Bundle prewarm failed"; tail -50 metro.log; }
+          if [ "$metro_up" != 1 ]; then
+            echo "Metro did not start"; tail -50 metro.log; exit 1
+          fi
+          if ! curl -sf --max-time 900 -o /dev/null \
+            "http://localhost:8081/.expo/.virtual-metro-entry.bundle?platform=android&dev=true&minify=false"; then
+            echo "Bundle prewarm failed"; tail -50 metro.log; exit 1
+          fi
+          echo "Bundle prewarmed"
 
       # The reactivecircus action handles AVD creation, snapshot caching, and
       # boot. profile=tv_1080p targets the Google TV form factor; api 34 has
