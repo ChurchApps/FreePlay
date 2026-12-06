@@ -1,6 +1,5 @@
-# Open the sidebar (via hardware back, since pressKey doesn't expose D-pad
-# direction keys in Maestro 2.5.1 — see README), tap the Downloads nav item,
-# assert the downloads screen renders. On a fresh emulator the downloads
+# From Providers, hardware back opens Settings; tap Downloads and assert the
+# downloads screen renders. On a fresh emulator the downloads
 # list is empty, so the EmptyState is what we see (downloads-root + the
 # "no downloads" translated message).
 
@@ -12,13 +11,14 @@ appId: church.freeplay
     visible:
       id: "providers-root"
     timeout: 60000
+# Back from Providers opens the Settings screen, which links to Downloads
 - pressKey: back
 - extendedWaitUntil:
     visible:
-      id: "nav-item-downloads"
-    timeout: 5000
+      id: "settings-downloads"
+    timeout: 10000
 - tapOn:
-    id: "nav-item-downloads"
+    id: "settings-downloads"
 - extendedWaitUntil:
     visible:
       id: "downloads-root"

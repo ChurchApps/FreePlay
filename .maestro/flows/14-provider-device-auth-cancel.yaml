@@ -2,7 +2,7 @@
 # assert we're back on a screen where the providers nav item is interactable
 # (the cancel button calls sidebarState(true), which expands the sidebar but
 # stays on the device-auth screen — see handleBack in
-# src/screens/ProviderDeviceAuthScreen.tsx). The "Providers" nav text becoming
+# src/screens/ProviderDeviceAuthScreen.tsx). The "Settings" nav text (only rendered when the sidebar is expanded) becoming
 # visible is the only observable signal of cancel succeeding.
 
 appId: church.freeplay
@@ -22,5 +22,5 @@ appId: church.freeplay
 - tapOn:
     id: "provider-device-auth-cancel"
 - extendedWaitUntil:
-    visible: "Providers"
+    visible: "Settings"
     timeout: 5000
