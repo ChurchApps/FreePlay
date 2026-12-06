@@ -1,6 +1,6 @@
-# Asserts the providers screen renders all 7 expected provider cards.
-# Provider IDs are pinned in src/providers/index.ts (FREEPLAY_PROVIDER_IDS) and
-# are intentionally hard-coded here — if a provider is added or removed, this
+# Asserts the providers screen renders all expected provider cards.
+# Provider IDs come from branding.json providerIds (FREEPLAY_PROVIDER_IDS in
+# src/providers/index.ts) and are intentionally hard-coded here — if a provider is added or removed, this
 # flow should be updated alongside the constant.
 
 appId: church.freeplay
@@ -15,22 +15,65 @@ appId: church.freeplay
     visible:
       id: "providers-root"
     timeout: 30000
-# All 7 cards should render. Each id matcher uses an optional -focused suffix
+# All cards should render. Each id matcher uses an optional -focused suffix
 # regex because the currently-focused card's testID flips to "<id>-focused"
 # (per the focus-state convention in src/screens/ProvidersScreen.tsx). Exactly
 # one card is focused at a time, so without the regex the focused card's
-# bare-id assertion fails.
+# bare-id assertion fails. scrollUntilVisible runs first so a card below the
+# fold still counts.
+- scrollUntilVisible:
+    element:
+      id: "providers-card-signpresenter(-focused)?"
+    direction: DOWN
+    timeout: 10000
 - assertVisible:
     id: "providers-card-signpresenter(-focused)?"
+- scrollUntilVisible:
+    element:
+      id: "providers-card-lessonschurch(-focused)?"
+    direction: DOWN
+    timeout: 10000
 - assertVisible:
     id: "providers-card-lessonschurch(-focused)?"
+- scrollUntilVisible:
+    element:
+      id: "providers-card-b1church(-focused)?"
+    direction: DOWN
+    timeout: 10000
 - assertVisible:
     id: "providers-card-b1church(-focused)?"
+- scrollUntilVisible:
+    element:
+      id: "providers-card-bibleproject(-focused)?"
+    direction: DOWN
+    timeout: 10000
 - assertVisible:
     id: "providers-card-bibleproject(-focused)?"
-- assertVisible:
-    id: "providers-card-lifechurch(-focused)?"
+- scrollUntilVisible:
+    element:
+      id: "providers-card-dropbox(-focused)?"
+    direction: DOWN
+    timeout: 10000
 - assertVisible:
     id: "providers-card-dropbox(-focused)?"
+- scrollUntilVisible:
+    element:
+      id: "providers-card-jesusfilm(-focused)?"
+    direction: DOWN
+    timeout: 10000
 - assertVisible:
     id: "providers-card-jesusfilm(-focused)?"
+- scrollUntilVisible:
+    element:
+      id: "providers-card-gocurriculum(-focused)?"
+    direction: DOWN
+    timeout: 10000
+- assertVisible:
+    id: "providers-card-gocurriculum(-focused)?"
+- scrollUntilVisible:
+    element:
+      id: "providers-card-onedrive(-focused)?"
+    direction: DOWN
+    timeout: 10000
+- assertVisible:
+    id: "providers-card-onedrive(-focused)?"
