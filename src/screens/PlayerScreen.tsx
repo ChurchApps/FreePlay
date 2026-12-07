@@ -5,9 +5,8 @@ import { ContentFolder } from "../interfaces";
 import { CachedData } from "../helpers";
 import { PlayerHelper } from "../helpers/PlayerHelper";
 import { SoundHelper } from "../helpers/SoundHelper";
-import GestureRecognizer from "react-native-swipe-gestures";
 import { useKeepAwake } from "expo-keep-awake";
-import { Message, SelectMessage, MessageHandle, PlayerErrorBoundary } from "../components";
+import { Message, SelectMessage, MessageHandle, PlayerErrorBoundary, SwipeView } from "../components";
 
 type Props = {
   navigateTo(page: string, data?: any): void;
@@ -231,8 +230,6 @@ export const PlayerScreen = (props: Props) => {
   // Get the current file to play
   const currentFile = CachedData.messageFiles[messageIndex];
 
-  const config = { velocityThreshold: 0.3, directionalOffsetThreshold: 80 };
-
   const currentFileType = (() => {
     if (!currentFile || !currentFile.url) return "image"; // Default to image if file is invalid
     // Check explicit fileType first
@@ -249,7 +246,7 @@ export const PlayerScreen = (props: Props) => {
 
   return (
     <PlayerErrorBoundary onBack={handleBack}>
-      <GestureRecognizer onSwipeLeft={handleRight} onSwipeRight={handleLeft} onSwipeDown={handleUp} onSwipeUp={handleBack} config={config} style={{ flex: 1 }}>
+      <SwipeView onSwipeLeft={handleRight} onSwipeRight={handleLeft} onSwipeDown={handleUp} onSwipeUp={handleBack} style={{ flex: 1 }}>
         <Pressable testID="player-root" onPress={handlePressablePress} style={{ flex: 1 }}>
           <Message
             ref={messageRef}
@@ -281,7 +278,7 @@ export const PlayerScreen = (props: Props) => {
             </Animated.View>
           )}
         </Pressable>
-      </GestureRecognizer>
+      </SwipeView>
     </PlayerErrorBoundary>
   );
 };
