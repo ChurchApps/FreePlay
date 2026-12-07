@@ -1,4 +1,3 @@
-import axios, { AxiosError } from "axios";
 import * as Sentry from "@sentry/react-native";
 
 interface ApiConfig {
@@ -21,6 +20,15 @@ class ApiError extends Error {
   }
 }
 
+const JSON_ACCEPT = "application/json, text/plain, */*";
+
+class HttpError extends Error {
+  constructor(message: string, public code: string, public url: string, public status?: number) {
+    super(message);
+    this.name = "HttpError";
+  }
+}
+
 class ApiHelperClass {
   public apiConfigs: ApiConfig[] = [];
 
@@ -30,13 +38,35 @@ class ApiHelperClass {
     return config;
   }
 
+  // Fetch with a timeout; non-2xx responses reject, JSON bodies are parsed (text otherwise)
+  private async request(url: string, init: RequestInit): Promise<any> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);  // 30 second timeout to prevent ANR
+    let response: Response;
+    let text: string;
+    try {
+      response = await fetch(url, { ...init, signal: controller.signal });
+      text = await response.text();
+    } catch (error) {
+      const timedOut = controller.signal.aborted;
+      throw new HttpError(timedOut ? "timeout of 30000ms exceeded" : (error as Error)?.message || "Network request failed", timedOut ? "ECONNABORTED" : "ERR_NETWORK", url);
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!response.ok) throw new HttpError(`Request failed with status code ${response.status}`, response.status < 500 ? "ERR_BAD_REQUEST" : "ERR_BAD_RESPONSE", url, response.status);
+    try {
+      return JSON.parse(text);
+    } catch {
+      return text;
+    }
+  }
+
   private handleError(error: unknown, context: string): never {
     // Ensure we always have a proper error with a code to prevent NullPointerException
     // in React Native's PromiseImpl.reject when error code is null
-    if (axios.isAxiosError(error)) {
-      const axiosError = error as AxiosError;
-      const code = axiosError.code || "NETWORK_ERROR";
-      const message = axiosError.message || "Network request failed";
+    if (error instanceof HttpError) {
+      const code = error.code || "NETWORK_ERROR";
+      const message = error.message || "Network request failed";
 
       // Log to Sentry with additional context
       Sentry.addBreadcrumb({
@@ -45,12 +75,12 @@ class ApiHelperClass {
         level: "error",
         data: {
           code,
-          url: axiosError.config?.url,
-          status: axiosError.response?.status
+          url: error.url,
+          status: error.status
         }
       });
 
-      throw new ApiError(message, code, axiosError);
+      throw new ApiError(message, code, error);
     }
 
     if (error instanceof Error) {
@@ -63,8 +93,7 @@ class ApiHelperClass {
   async get(path: string, keyName: string): Promise<any> {
     try {
       const config = this.getConfig(keyName);
-      const response = await axios.get(config.url + path, { timeout: 30000 });  // 30 second timeout to prevent ANR
-      return response.data;
+      return await this.request(config.url + path, { method: "GET", headers: { Accept: JSON_ACCEPT } });
     } catch (error) {
       this.handleError(error, `GET ${path}`);
     }
@@ -73,8 +102,7 @@ class ApiHelperClass {
   async getAnonymous(path: string, keyName: string, headers?: Record<string, string>): Promise<any> {
     try {
       const config = this.getConfig(keyName);
-      const response = await axios.get(config.url + path, { timeout: 30000, headers });  // 30 second timeout to prevent ANR
-      return response.data;
+      return await this.request(config.url + path, { method: "GET", headers: { Accept: JSON_ACCEPT, ...headers } });
     } catch (error) {
       this.handleError(error, `GET_ANON ${path}`);
     }
@@ -85,8 +113,7 @@ class ApiHelperClass {
       const config = this.getConfig(keyName);
       const fullUrl = config.url + path;
       console.log("POST request to:", fullUrl);
-      const response = await axios.post(fullUrl, data, { timeout: 30000, headers });  // 30 second timeout to prevent ANR
-      return response.data;
+      return await this.request(fullUrl, { method: "POST", headers: { Accept: JSON_ACCEPT, "Content-Type": "application/json", ...headers }, body: JSON.stringify(data) });
     } catch (error) {
       this.handleError(error, `POST ${path}`);
     }
