@@ -1,13 +1,17 @@
-jest.mock("expo/virtual/env", () => ({ env: process.env }), { virtual: true });
-jest.mock("../../../modules/mdns", () => ({
-  browse: jest.fn(async () => [])
-}));
-jest.mock("@churchapps/content-providers", () => require("../../../node_modules/@churchapps/content-providers/dist/index.cjs"));
-
+import { afterEach, beforeEach, describe, it, mock } from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getProvider, unregisterProvider } from "@churchapps/content-providers";
-import { ProviderSyncHelper } from "../ProviderSyncHelper";
-import { getFreePlayProviders } from "../../providers";
+import { reexportedNames } from "../../../test/mocks/content-providers.mjs";
+
+// The real package (its CommonJS build, as before), in place of the test/mocks stand-in.
+const realProviders = createRequire(import.meta.url)("../../../node_modules/@churchapps/content-providers/dist/index.cjs");
+mock.module("../../../modules/mdns", { exports: { browse: mock.fn(async () => []) } });
+mock.module("@churchapps/content-providers", { exports: { ...reexportedNames, ...realProviders } });
+
+const { getProvider, unregisterProvider } = await import("@churchapps/content-providers");
+const { ProviderSyncHelper } = await import("../ProviderSyncHelper");
+const { getFreePlayProviders } = await import("../../providers");
 
 const sampleManifest = {
   engine: 1,
@@ -46,9 +50,9 @@ describe("ProviderSyncHelper", () => {
   });
 
   it("rejects empty, non-HTTPS, and malformed URLs", async () => {
-    await expect(ProviderSyncHelper.addCustomProvider("")).rejects.toThrow(/enter a provider/i);
-    await expect(ProviderSyncHelper.addCustomProvider("http://example.com/p.json")).rejects.toThrow(/https:\/\//i);
-    await expect(ProviderSyncHelper.addCustomProvider("https://")).rejects.toThrow(/valid HTTPS URL/i);
+    await assert.rejects(ProviderSyncHelper.addCustomProvider(""), /enter a provider/i);
+    await assert.rejects(ProviderSyncHelper.addCustomProvider("http://example.com/p.json"), /https:\/\//i);
+    await assert.rejects(ProviderSyncHelper.addCustomProvider("https://"), /valid HTTPS URL/i);
   });
 
   it("downloads, validates, registers, persists, and hydrates a custom provider offline", async () => {
@@ -56,7 +60,7 @@ describe("ProviderSyncHelper", () => {
       "https://media.example.org/provider.json": sampleManifest,
       "https://media.example.org/data/catalog.json": sampleDataset
     };
-    global.fetch = jest.fn(async (url: unknown) => {
+    global.fetch = mock.fn(async (url: unknown) => {
       const body = files[String(url)];
       return body
         ? { ok: true, status: 200, text: async () => JSON.stringify(body) } as unknown as Response
@@ -64,47 +68,47 @@ describe("ProviderSyncHelper", () => {
     }) as unknown as typeof fetch;
 
     const saved = await ProviderSyncHelper.addCustomProvider("https://media.example.org/provider.json");
-    expect(saved.id).toBe("custom-church-media");
-    expect(saved.name).toBe("Custom Church Media");
-    expect(ProviderSyncHelper.isCustomProvider("custom-church-media")).toBe(true);
-    expect(getFreePlayProviders().some(p => p.id === "custom-church-media")).toBe(true);
+    assert.equal(saved.id, "custom-church-media");
+    assert.equal(saved.name, "Custom Church Media");
+    assert.equal(ProviderSyncHelper.isCustomProvider("custom-church-media"), true);
+    assert.equal(getFreePlayProviders().some(p => p.id === "custom-church-media"), true);
 
     // Simulate app restart completely offline (clear in-memory state & fail all network calls)
     unregisterProvider("custom-church-media");
     ProviderSyncHelper.resetForTests();
-    expect(getProvider("custom-church-media")).toBeNull();
-    global.fetch = jest.fn(async () => { throw new Error("Offline"); }) as unknown as typeof fetch;
+    assert.equal(getProvider("custom-church-media"), null);
+    global.fetch = mock.fn(async () => { throw new Error("Offline"); }) as unknown as typeof fetch;
 
     await ProviderSyncHelper.hydrateAll();
     const restored = getProvider("custom-church-media");
-    expect(restored).not.toBeNull();
-    expect(getFreePlayProviders().some(p => p.id === "custom-church-media")).toBe(true);
+    assert.notEqual(restored, null);
+    assert.equal(getFreePlayProviders().some(p => p.id === "custom-church-media"), true);
 
     const root = await restored!.browse("/");
-    expect(root).toHaveLength(1);
-    expect(root[0].title).toBe("Sunday Kids");
+    assert.equal(root.length, 1);
+    assert.equal(root[0].title, "Sunday Kids");
 
     const playlist = await restored!.getPlaylist!("/ep1");
-    expect(playlist?.[0].url).toBe("https://media.example.org/sunday.mp4");
+    assert.equal(playlist?.[0].url, "https://media.example.org/sunday.mp4");
   });
 
   it("removes a custom provider from storage and registry", async () => {
-    global.fetch = jest.fn(async (url: unknown) => {
+    global.fetch = mock.fn(async (url: unknown) => {
       const body = String(url).endsWith("catalog.json") ? sampleDataset : sampleManifest;
       return { ok: true, status: 200, text: async () => JSON.stringify(body) } as unknown as Response;
     }) as unknown as typeof fetch;
 
     await ProviderSyncHelper.addCustomProvider("https://media.example.org/provider.json");
-    expect(getProvider("custom-church-media")).not.toBeNull();
+    assert.notEqual(getProvider("custom-church-media"), null);
 
     await ProviderSyncHelper.removeCustomProvider("custom-church-media");
-    expect(getProvider("custom-church-media")).toBeNull();
-    expect(ProviderSyncHelper.isCustomProvider("custom-church-media")).toBe(false);
-    expect(getFreePlayProviders().some(p => p.id === "custom-church-media")).toBe(false);
+    assert.equal(getProvider("custom-church-media"), null);
+    assert.equal(ProviderSyncHelper.isCustomProvider("custom-church-media"), false);
+    assert.equal(getFreePlayProviders().some(p => p.id === "custom-church-media"), false);
 
     // Confirm removal persisted across restart
     ProviderSyncHelper.resetForTests();
     await ProviderSyncHelper.hydrateAll();
-    expect(getProvider("custom-church-media")).toBeNull();
+    assert.equal(getProvider("custom-church-media"), null);
   });
 });

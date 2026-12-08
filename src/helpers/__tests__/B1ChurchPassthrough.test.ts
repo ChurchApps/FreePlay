@@ -1,11 +1,15 @@
-jest.mock("expo/virtual/env", () => ({ env: process.env }), { virtual: true });
-jest.mock("../../../modules/mdns", () => ({
-  browse: jest.fn(async () => [])
-}));
-jest.mock("@churchapps/content-providers", () => require("../../../node_modules/@churchapps/content-providers/dist/index.cjs"));
-
-import { getProvider } from "@churchapps/content-providers";
+import { afterEach, describe, it, mock } from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import type { ContentProviderAuthData } from "@churchapps/content-providers";
+import { reexportedNames } from "../../../test/mocks/content-providers.mjs";
+
+// The real package (its CommonJS build, as before), in place of the test/mocks stand-in.
+const realProviders = createRequire(import.meta.url)("../../../node_modules/@churchapps/content-providers/dist/index.cjs");
+mock.module("../../../modules/mdns", { exports: { browse: mock.fn(async () => []) } });
+mock.module("@churchapps/content-providers", { exports: { ...reexportedNames, ...realProviders } });
+
+const { getProvider } = await import("@churchapps/content-providers");
 
 const auth: ContentProviderAuthData = {
   access_token: "b1-access-token",
@@ -81,14 +85,14 @@ describe("B1.Church passthrough in FreePlay", () => {
     }) as typeof fetch;
 
     const b1 = getProvider("b1church");
-    expect(b1).not.toBeNull();
+    assert.notEqual(b1, null);
 
     const plans = await b1!.browse("/ministries/m1/pt1", auth);
-    expect(plans).toHaveLength(1);
-    expect(plans[0].thumbnail).toBe("https://cdn.lessons.church/thumb.jpg");
+    assert.equal(plans.length, 1);
+    assert.equal(plans[0].thumbnail, "https://cdn.lessons.church/thumb.jpg");
 
     const playlist = await b1!.getPlaylist!("/ministries/m1/pt1/p1", auth);
-    expect(playlist?.map((f) => [f.id, f.url, f.mediaType])).toEqual([
+    assert.deepEqual(playlist?.map((f) => [f.id, f.url, f.mediaType]), [
       ["f1", "https://cdn.lessons.church/countdown.mp4", "video"]
     ]);
   });
@@ -157,12 +161,12 @@ describe("B1.Church passthrough in FreePlay", () => {
     const b1 = getProvider("b1church")!;
 
     const lcPlaylist = await b1.getPlaylist!("/ministries/m1/pt1/p-lc-custom", auth);
-    expect(lcPlaylist?.map((f) => [f.id, f.url])).toEqual([
+    assert.deepEqual(lcPlaylist?.map((f) => [f.id, f.url]), [
       ["act0-file", "https://cdn.lessons.church/story2.mp4"]
     ]);
 
     const customPlaylist = await b1.getPlaylist!("/ministries/m1/pt1/p-custom", auth);
-    expect(customPlaylist?.map((f) => [f.id, f.url])).toEqual([
+    assert.deepEqual(customPlaylist?.map((f) => [f.id, f.url]), [
       ["cf1", "https://media.gracechurch.org/video.mp4"]
     ]);
   });

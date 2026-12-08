@@ -1,4 +1,5 @@
-import React from "react";
+import { describe, it, mock } from "node:test";
+import assert from "node:assert/strict";
 
 // Render the code screen (status "code") as a plain function call and walk the element tree.
 // Hooks are stubbed so no renderer is needed; host components are plain strings.
@@ -6,37 +7,40 @@ const CODE_STATE = {
   status: "code",
   deviceAuth: { device_code: "d", user_code: "ABCD-EFGH", verification_uri: "https://b1.church/device", expires_in: 900, interval: 5 }
 };
-jest.mock("react", () => ({
-  ...jest.requireActual("react"),
+const actualReact = (await import("react")).default;
+const reactMock = {
+  ...actualReact,
   useState: (init: any) => [init && init.status === "loading" ? CODE_STATE : init, () => {}],
   useRef: (init: any) => ({ current: init }),
   useEffect: () => {}
-}));
-jest.mock("react-native", () => ({
-  Dimensions: { get: () => ({ width: 1920, height: 1080 }), addEventListener: () => ({ remove: () => {} }) },
-  Platform: { OS: "android", isTV: true, select: (o: any) => o.android ?? o.default },
-  StyleSheet: { create: (s: any) => s, flatten: (s: any) => s },
-  View: "View",
-  Text: "Text",
-  TouchableHighlight: "TouchableHighlight",
-  ActivityIndicator: "ActivityIndicator",
-  BackHandler: { addEventListener: () => ({ remove: () => {} }) },
-  Animated: { View: "Animated.View", Value: function () {}, loop: () => ({ start: () => {} }), sequence: () => ({}), timing: () => ({ start: () => {} }) },
-  Easing: { inOut: () => {}, out: () => {}, sin: () => {}, cubic: () => {} }
-}));
-jest.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-jest.mock("react-native-linear-gradient", () => "LinearGradient");
-jest.mock("react-native-qrcode-svg", () => "QRCode");
-jest.mock("../../helpers", () => {
-  const styles = jest.requireActual("../../helpers/Styles");
-  return { Styles: styles.Styles, Colors: styles.Colors, Typography: styles.Typography, CachedData: {}, ProviderAuthHelper: {} };
+};
+mock.module("react", { exports: { ...reactMock, default: reactMock } });
+mock.module("react-native", {
+  exports: {
+    Dimensions: { get: () => ({ width: 1920, height: 1080 }), addEventListener: () => ({ remove: () => {} }) },
+    Platform: { OS: "android", isTV: true, select: (o: any) => o.android ?? o.default },
+    StyleSheet: { create: (s: any) => s, flatten: (s: any) => s },
+    View: "View",
+    Text: "Text",
+    TouchableHighlight: "TouchableHighlight",
+    ActivityIndicator: "ActivityIndicator",
+    BackHandler: { addEventListener: () => ({ remove: () => {} }) },
+    Animated: { View: "Animated.View", Value: function () {}, loop: () => ({ start: () => {} }), sequence: () => ({}), timing: () => ({ start: () => {} }) },
+    Easing: { inOut: () => {}, out: () => {}, sin: () => {}, cubic: () => {} }
+  }
 });
-jest.mock("../../helpers/SoundHelper", () => ({ SoundHelper: {} }));
-jest.mock("../../interfaces", () => ({ DeviceFlowHelper: function () {} }));
-jest.mock("../../providers", () => ({ getProvider: () => ({ config: { name: "B1.Church" } }) }));
-jest.mock("../../components", () => jest.requireActual("../../components/PairingCode"));
+mock.module("react-i18next", { exports: { useTranslation: () => ({ t: (key: string) => key }) } });
+mock.module("react-native-linear-gradient", { exports: { default: "LinearGradient" } });
+mock.module("react-native-qrcode-svg", { exports: { default: "QRCode" } });
+const styles = await import("../../helpers/Styles");
+mock.module("../../helpers", { exports: { Styles: styles.Styles, Colors: styles.Colors, Typography: styles.Typography, CachedData: {}, ProviderAuthHelper: {} } });
+mock.module("../../helpers/SoundHelper", { exports: { SoundHelper: {} } });
+mock.module("../../interfaces", { exports: { DeviceFlowHelper: function () {} } });
+mock.module("../../providers", { exports: { getProvider: () => ({ config: { name: "B1.Church" } }) } });
+mock.module("../../components", { exports: { ...await import("../../components/PairingCode") } });
 
-import { ProviderDeviceAuthScreen } from "../ProviderDeviceAuthScreen";
+const { default: React } = await import("react");
+const { ProviderDeviceAuthScreen } = await import("../ProviderDeviceAuthScreen");
 
 const SCREEN_HEIGHT = 1080;
 
@@ -92,17 +96,17 @@ describe("ProviderDeviceAuthScreen code layout (issue #1305)", () => {
     const tree = expand(renderCodeState());
     const cancelPath = find(tree, (n) => n.props.testID === "provider-device-auth-cancel");
     const regenPath = find(tree, (n) => n.type === "TouchableHighlight" && text(n) === "providerDeviceAuth.regenerate");
-    expect(cancelPath).not.toBeNull();
-    expect(regenPath).not.toBeNull();
-    expect(cancelPath!.some((n) => style(n).position === "absolute")).toBe(false);
+    assert.notEqual(cancelPath, null);
+    assert.notEqual(regenPath, null);
+    assert.equal(cancelPath!.some((n) => style(n).position === "absolute"), false);
     const cancelParent = cancelPath![cancelPath!.length - 2];
-    expect(regenPath![regenPath!.length - 2]).toBe(cancelParent);
-    expect(style(cancelParent).flexDirection).toBe("row");
+    assert.equal(regenPath![regenPath!.length - 2], cancelParent);
+    assert.equal(style(cancelParent).flexDirection, "row");
   });
 
   it("fits the centered column on a 1080p screen", () => {
     const tree = expand(renderCodeState());
     const column = find(tree, (n) => n.type === "Animated.View" && style(n).justifyContent === "center")!.pop()!;
-    expect(height(column)).toBeLessThanOrEqual(SCREEN_HEIGHT * 0.95);
+    assert.ok(height(column) <= SCREEN_HEIGHT * 0.95);
   });
 });
