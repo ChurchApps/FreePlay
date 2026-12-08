@@ -1,7 +1,13 @@
+import { beforeEach, describe, it } from "node:test";
+import assert from "node:assert/strict";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import RNFS from "react-native-fs";
+import { clearCalls, mocked } from "../../__tests__/assertHelpers";
 import { DownloadIndex } from "../DownloadIndex";
 import { StorageManager } from "../StorageManager";
+
+const resolveWith = (fn: ReturnType<typeof mocked>, value: unknown) => fn.mock.mockImplementation(async () => value);
+const rejectWith = (fn: ReturnType<typeof mocked>, error: Error) => fn.mock.mockImplementation(async () => { throw error; });
 
 const MB = 1024 * 1024;
 
@@ -15,19 +21,19 @@ const entry = (key: string, accessed: number) => ({
 });
 
 beforeEach(async () => {
-  jest.clearAllMocks();
+  clearCalls(RNFS);
   await AsyncStorage.clear();
 });
 
 describe("StorageManager.getFreeBytes", () => {
   it("returns free space from the filesystem", async () => {
-    (RNFS.getFSInfo as jest.Mock).mockResolvedValue({ freeSpace: 42 });
-    expect(await StorageManager.getFreeBytes()).toBe(42);
+    resolveWith(mocked(RNFS.getFSInfo), { freeSpace: 42 });
+    assert.equal(await StorageManager.getFreeBytes(), 42);
   });
 
   it("returns Infinity when the filesystem query fails", async () => {
-    (RNFS.getFSInfo as jest.Mock).mockRejectedValue(new Error("boom"));
-    expect(await StorageManager.getFreeBytes()).toBe(Number.POSITIVE_INFINITY);
+    rejectWith(mocked(RNFS.getFSInfo), new Error("boom"));
+    assert.equal(await StorageManager.getFreeBytes(), Number.POSITIVE_INFINITY);
   });
 });
 
@@ -37,58 +43,58 @@ describe("StorageManager.touchEntry", () => {
     const before = Date.now();
     await StorageManager.touchEntry("a");
     const all = await DownloadIndex.getAll();
-    expect(all[0].lastAccessedAt).toBeGreaterThanOrEqual(before);
+    assert.ok(all[0].lastAccessedAt >= before);
   });
 
   it("is a no-op for unknown keys", async () => {
     await StorageManager.touchEntry("missing");
-    expect(await DownloadIndex.getAll()).toEqual([]);
+    assert.deepEqual(await DownloadIndex.getAll(), []);
   });
 });
 
 describe("StorageManager.ensureFreeSpace", () => {
   it("does nothing when free space is above the threshold", async () => {
-    (RNFS.getFSInfo as jest.Mock).mockResolvedValue({ freeSpace: 600 * MB });
+    resolveWith(mocked(RNFS.getFSInfo), { freeSpace: 600 * MB });
     await DownloadIndex.addEntry(entry("a", 1) as any);
     await StorageManager.ensureFreeSpace();
-    expect(await DownloadIndex.getAll()).toHaveLength(1);
-    expect(RNFS.unlink).not.toHaveBeenCalled();
+    assert.equal((await DownloadIndex.getAll()).length, 1);
+    assert.equal(mocked(RNFS.unlink).mock.callCount(), 0);
   });
 
   it("evicts least-recently-used entries first and stops at the target", async () => {
     await DownloadIndex.addEntry(entry("newest", 3000) as any);
     await DownloadIndex.addEntry(entry("oldest", 1000) as any);
     await DownloadIndex.addEntry(entry("middle", 2000) as any);
-    (RNFS.getFSInfo as jest.Mock).mockResolvedValue({ freeSpace: 100 * MB });
-    (RNFS.stat as jest.Mock).mockResolvedValue({ size: 1000 * MB });
+    resolveWith(mocked(RNFS.getFSInfo), { freeSpace: 100 * MB });
+    resolveWith(mocked(RNFS.stat), { size: 1000 * MB });
     await StorageManager.ensureFreeSpace();
     // 100MB + 1000MB reclaimed >= 1024MB target after evicting just the oldest
     const remaining = (await DownloadIndex.getAll()).map(e => e.downloadKey).sort();
-    expect(remaining).toEqual(["middle", "newest"]);
+    assert.deepEqual(remaining, ["middle", "newest"]);
   });
 
   it("keeps evicting until the target is met", async () => {
     await DownloadIndex.addEntry(entry("a", 1000) as any);
     await DownloadIndex.addEntry(entry("b", 2000) as any);
     await DownloadIndex.addEntry(entry("c", 3000) as any);
-    (RNFS.getFSInfo as jest.Mock).mockResolvedValue({ freeSpace: 100 * MB });
-    (RNFS.stat as jest.Mock).mockResolvedValue({ size: 500 * MB });
+    resolveWith(mocked(RNFS.getFSInfo), { freeSpace: 100 * MB });
+    resolveWith(mocked(RNFS.stat), { size: 500 * MB });
     await StorageManager.ensureFreeSpace();
     // needs 1024MB: 100 + 500 + 500 = 1100 after two evictions
-    expect((await DownloadIndex.getAll()).map(e => e.downloadKey)).toEqual(["c"]);
+    assert.deepEqual((await DownloadIndex.getAll()).map(e => e.downloadKey), ["c"]);
   });
 
   it("never evicts protected entries", async () => {
     await DownloadIndex.addEntry(entry("keep", 1000) as any);
     await DownloadIndex.addEntry(entry("evict", 2000) as any);
-    (RNFS.getFSInfo as jest.Mock).mockResolvedValue({ freeSpace: 100 * MB });
-    (RNFS.stat as jest.Mock).mockResolvedValue({ size: 2000 * MB });
+    resolveWith(mocked(RNFS.getFSInfo), { freeSpace: 100 * MB });
+    resolveWith(mocked(RNFS.stat), { size: 2000 * MB });
     await StorageManager.ensureFreeSpace(["keep"]);
-    expect((await DownloadIndex.getAll()).map(e => e.downloadKey)).toEqual(["keep"]);
+    assert.deepEqual((await DownloadIndex.getAll()).map(e => e.downloadKey), ["keep"]);
   });
 
   it("survives having no evictable entries", async () => {
-    (RNFS.getFSInfo as jest.Mock).mockResolvedValue({ freeSpace: 100 * MB });
-    await expect(StorageManager.ensureFreeSpace()).resolves.toBeUndefined();
+    resolveWith(mocked(RNFS.getFSInfo), { freeSpace: 100 * MB });
+    assert.equal(await StorageManager.ensureFreeSpace(), undefined);
   });
 });

@@ -1,15 +1,19 @@
+import { before, describe, it } from "node:test";
+import assert from "node:assert/strict";
 import i18n from "i18next";
-import en from "../locales/en.json";
+import en from "../locales/en.json" with { type: "json" };
 
 const t = i18n.createInstance();
 
-beforeAll(async () => {
+before(async () => {
   await t.init({ resources: { en: { translation: en } }, lng: "en", interpolation: { escapeValue: false } });
 });
 
 describe("en auth screen strings", () => {
-  it.each(["providerOAuth", "providerDeviceAuth"])("%s shows the provider name and minutes", (ns) => {
-    expect(t.t(`${ns}.connectTo`, { name: "Go Curriculum" })).toContain("Go Curriculum");
-    expect(t.t(`${ns}.expiresIn`, { minutes: 14 })).toContain("14");
-  });
+  for (const ns of ["providerOAuth", "providerDeviceAuth"]) {
+    it(`${ns} shows the provider name and minutes`, () => {
+      assert.ok(t.t(`${ns}.connectTo`, { name: "Go Curriculum" }).includes("Go Curriculum"));
+      assert.ok(t.t(`${ns}.expiresIn`, { minutes: 14 }).includes("14"));
+    });
+  }
 });

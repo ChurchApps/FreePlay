@@ -1,55 +1,52 @@
+import { beforeEach, describe, it, mock } from "node:test";
+import assert from "node:assert/strict";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import RNFS from "react-native-fs";
-import { CachedData } from "../CachedData";
 import { getProvider } from "@churchapps/content-providers";
+import { assertCalledWith, assertCalledWithMatching, callArgs, clearCalls, mocked, queueOnce } from "../../__tests__/assertHelpers";
+import { CachedData } from "../CachedData";
 
 describe("CachedData.getFilePath", () => {
   it("maps a URL to the cache path, dropping the query string", () => {
-    expect(CachedData.getFilePath("https://content.lessons.church/files/abc/video.mp4?token=1"))
-      .toBe("/cache/files/abc/video.mp4");
+    assert.equal(CachedData.getFilePath("https://content.lessons.church/files/abc/video.mp4?token=1"), "/cache/files/abc/video.mp4");
   });
 
   it("returns empty string for empty url", () => {
-    expect(CachedData.getFilePath("")).toBe("");
+    assert.equal(CachedData.getFilePath(""), "");
   });
 
   it("appends .mp4 to extensionless externalVideos URLs", () => {
-    expect(CachedData.getFilePath("https://api.lessons.church/externalVideos/download/9DgTnt_fXPu"))
-      .toBe("/cache/externalVideos/download/9DgTnt_fXPu.mp4");
+    assert.equal(CachedData.getFilePath("https://api.lessons.church/externalVideos/download/9DgTnt_fXPu"), "/cache/externalVideos/download/9DgTnt_fXPu.mp4");
   });
 
   it("does not double-append .mp4 when externalVideos URL already has an extension", () => {
-    expect(CachedData.getFilePath("https://api.lessons.church/externalVideos/download/clip.mp4"))
-      .toBe("/cache/externalVideos/download/clip.mp4");
+    assert.equal(CachedData.getFilePath("https://api.lessons.church/externalVideos/download/clip.mp4"), "/cache/externalVideos/download/clip.mp4");
   });
 
   it("gives each Google Drive file its own cache file", () => {
-    expect(CachedData.getFilePath("https://drive.google.com/uc?id=vid1&export=download", "video"))
-      .toBe("/cache/drive/vid1.mp4");
-    expect(CachedData.getFilePath("https://drive.google.com/uc?id=aud1&export=download", "audio"))
-      .toBe("/cache/drive/aud1.mp3");
-    expect(CachedData.getFilePath("https://drive.google.com/uc?id=img1&export=download", "image"))
-      .toBe("/cache/drive/img1.jpg");
+    assert.equal(CachedData.getFilePath("https://drive.google.com/uc?id=vid1&export=download", "video"), "/cache/drive/vid1.mp4");
+    assert.equal(CachedData.getFilePath("https://drive.google.com/uc?id=aud1&export=download", "audio"), "/cache/drive/aud1.mp3");
+    assert.equal(CachedData.getFilePath("https://drive.google.com/uc?id=img1&export=download", "image"), "/cache/drive/img1.jpg");
   });
 });
 
 describe("CachedData FreeShow images", () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => clearCalls(RNFS, getProvider));
   const url = (path: string) => `http://10.0.0.5:5506/?action=get_thumbnail&data=${encodeURIComponent(JSON.stringify({ path }))}`;
 
   it("gives each FreeShow image its own cache file with the source extension", () => {
     const a = CachedData.getFilePath(url("C:\\Media\\a.jpg"));
     const b = CachedData.getFilePath(url("C:\\Media\\b.jpg"));
-    expect(a).toMatch(/^\/cache\/freeshow\/\w+\.jpg$/);
-    expect(a).not.toBe(b);
-    expect(CachedData.needsRemoteSource(url("x.png"))).toBe(true);
+    assert.match(a, /^\/cache\/freeshow\/\w+\.jpg$/);
+    assert.notEqual(a, b);
+    assert.equal(CachedData.needsRemoteSource(url("x.png")), true);
   });
 
   it("writes the data URL payload to disk instead of downloading the JSON", async () => {
-    global.fetch = jest.fn(async () => ({ ok: true, status: 200, json: async () => ({ action: "get_thumbnail", data: "data:image/png;base64,QUJD" }) })) as unknown as typeof fetch;
+    global.fetch = mock.fn(async () => ({ ok: true, status: 200, json: async () => ({ action: "get_thumbnail", data: "data:image/png;base64,QUJD" }) })) as unknown as typeof fetch;
     await CachedData.load({ url: url("C:\\Media\\a.png") } as any);
-    expect(RNFS.writeFile).toHaveBeenCalledWith(expect.stringMatching(/\.png\.part$/), "QUJD", "base64");
-    expect(RNFS.downloadFile).not.toHaveBeenCalled();
+    assert.ok(callArgs(mocked(RNFS.writeFile)).some(a => a.length === 3 && typeof a[0] === "string" && /\.png\.part$/.test(a[0]) && a[1] === "QUJD" && a[2] === "base64"));
+    assert.equal(mocked(RNFS.downloadFile).mock.callCount(), 0);
   });
 });
 
@@ -60,12 +57,12 @@ describe("CachedData.clearFocusMemory", () => {
 
   it("clears everything with no arg", () => {
     CachedData.clearFocusMemory();
-    expect(CachedData.lastFocusedIndex).toEqual({});
+    assert.deepEqual(CachedData.lastFocusedIndex, {});
   });
 
   it("clears exact key and prefixed children only", () => {
     CachedData.clearFocusMemory("browse");
-    expect(CachedData.lastFocusedIndex).toEqual({ browser: 3, downloads: 4 });
+    assert.deepEqual(CachedData.lastFocusedIndex, { browser: 3, downloads: 4 });
   });
 });
 
@@ -76,39 +73,39 @@ describe("CachedData.savedFocusIndex", () => {
   });
 
   it("returns the saved index while it still fits the list", () => {
-    expect(CachedData.savedFocusIndex("programs", 3)).toBe(2);
+    assert.equal(CachedData.savedFocusIndex("programs", 3), 2);
   });
 
   it("ignores a saved index that is past the end of a shorter list", () => {
-    expect(CachedData.savedFocusIndex("lessons", 9)).toBeUndefined();
-    expect(CachedData.savedFocusIndex("programs", 2)).toBeUndefined();
+    assert.equal(CachedData.savedFocusIndex("lessons", 9), undefined);
+    assert.equal(CachedData.savedFocusIndex("programs", 2), undefined);
   });
 
   it("returns undefined when nothing was saved", () => {
-    expect(CachedData.savedFocusIndex("other", 5)).toBeUndefined();
+    assert.equal(CachedData.savedFocusIndex("other", 5), undefined);
   });
 });
 
 describe("CachedData async storage", () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => clearCalls(RNFS, getProvider));
 
   it("round-trips objects through JSON", async () => {
     await CachedData.setAsyncStorage("k", { a: 1 });
-    expect(await CachedData.getAsyncStorage("k")).toEqual({ a: 1 });
+    assert.deepEqual(await CachedData.getAsyncStorage("k"), { a: 1 });
   });
 
   it("returns null for missing keys", async () => {
-    expect(await CachedData.getAsyncStorage("nope")).toBeNull();
+    assert.equal(await CachedData.getAsyncStorage("nope"), null);
   });
 
   it("returns null on corrupt JSON instead of throwing", async () => {
     await AsyncStorage.setItem("bad", "{not json");
-    expect(await CachedData.getAsyncStorage("bad")).toBeNull();
+    assert.equal(await CachedData.getAsyncStorage("bad"), null);
   });
 });
 
 describe("CachedData.prefetch", () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => clearCalls(RNFS, getProvider));
 
   it("skips empty-URL files but still counts them", async () => {
     const progress: number[][] = [];
@@ -116,21 +113,21 @@ describe("CachedData.prefetch", () => {
       [{ url: "" }, { url: "https://a.com/x/y/f.mp4" }] as any,
       (c, t) => progress.push([c, t])
     );
-    expect(RNFS.downloadFile).toHaveBeenCalledTimes(1);
-    expect(progress).toEqual([[0, 2], [1, 2], [2, 2]]);
+    assert.equal(mocked(RNFS.downloadFile).mock.callCount(), 1);
+    assert.deepEqual(progress, [[0, 2], [1, 2], [2, 2]]);
   });
 
   it("continues past a failed download", async () => {
-    (RNFS.downloadFile as jest.Mock)
-      .mockReturnValueOnce({ promise: Promise.resolve({ statusCode: 500 }) })
-      .mockReturnValueOnce({ promise: Promise.resolve({ statusCode: 200 }) });
+    const failed = { promise: Promise.resolve({ statusCode: 500 }) };
+    const ok = { promise: Promise.resolve({ statusCode: 200 }) };
+    queueOnce(mocked(RNFS.downloadFile), () => failed, () => ok);
     const progress: number[][] = [];
     await CachedData.prefetch(
       [{ url: "https://a.com/x/y/bad.mp4" }, { url: "https://a.com/x/y/good.mp4" }] as any,
       (c, t) => progress.push([c, t])
     );
-    expect(progress[progress.length - 1]).toEqual([2, 2]);
-    expect(RNFS.downloadFile).toHaveBeenCalledTimes(2);
+    assert.deepEqual(progress[progress.length - 1], [2, 2]);
+    assert.equal(mocked(RNFS.downloadFile).mock.callCount(), 2);
   });
 
   it("downloads a private Google Drive file with the OAuth token", async () => {
@@ -146,11 +143,11 @@ describe("CachedData.prefetch", () => {
       [{ url: "https://drive.google.com/uc?id=vid1&export=download", fileType: "video" }] as any,
       () => {}
     );
-    expect(RNFS.downloadFile).toHaveBeenCalledWith(expect.objectContaining({
+    assertCalledWithMatching(mocked(RNFS.downloadFile), {
       fromUrl: "https://www.googleapis.com/drive/v3/files/vid1?alt=media&supportsAllDrives=true",
       headers: { Authorization: "Bearer tok" },
       toFile: "/cache/drive/vid1.mp4.part"
-    }));
+    });
   });
 
   it("downloads a OneDrive file from its freshly resolved pre-signed url", async () => {
@@ -162,74 +159,77 @@ describe("CachedData.prefetch", () => {
       expires_in: 3600,
       scope: ""
     }));
-    (getProvider as jest.Mock).mockReturnValueOnce({ id: "onedrive", config: {} });
+    const onedrive = { id: "onedrive", config: {} };
+    queueOnce(mocked(getProvider), () => onedrive);
     const realFetch = global.fetch;
-    global.fetch = jest.fn(async () => ({ ok: true, json: async () => ({ "@microsoft.graph.downloadUrl": "https://dl.example/abc" }) })) as any;
+    global.fetch = mock.fn(async () => ({ ok: true, json: async () => ({ "@microsoft.graph.downloadUrl": "https://dl.example/abc" }) })) as any;
     try {
       await CachedData.prefetch(
         [{ url: "https://graph.microsoft.com/v1.0/me/drive/items/A!1/content", fileType: "video" }] as any,
         () => {}
       );
-      expect(global.fetch).toHaveBeenCalledWith("https://graph.microsoft.com/v1.0/me/drive/items/A!1", { headers: { Authorization: "Bearer tok" } });
-      expect(RNFS.downloadFile).toHaveBeenCalledWith(expect.objectContaining({
+      assertCalledWith(mocked(global.fetch), "https://graph.microsoft.com/v1.0/me/drive/items/A!1", { headers: { Authorization: "Bearer tok" } });
+      assertCalledWithMatching(mocked(RNFS.downloadFile), {
         fromUrl: "https://dl.example/abc",
         headers: undefined,
         toFile: "/cache/onedrive/A!1.mp4.part"
-      }));
+      });
     } finally {
       global.fetch = realFetch;
     }
   });
 
   it("skips downloading files already on disk", async () => {
-    (RNFS.exists as jest.Mock).mockResolvedValueOnce(true);
+    queueOnce(mocked(RNFS.exists), async () => true);
     await CachedData.prefetch([{ url: "https://a.com/x/y/f.mp4" }] as any, () => {});
-    expect(RNFS.downloadFile).not.toHaveBeenCalled();
+    assert.equal(mocked(RNFS.downloadFile).mock.callCount(), 0);
   });
 });
 
 describe("CachedData.allFilesCached", () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => clearCalls(RNFS, getProvider));
 
   it("true when all files exist (empty urls ignored)", async () => {
-    (RNFS.exists as jest.Mock).mockResolvedValue(true);
-    expect(await CachedData.allFilesCached([{ url: "" }, { url: "https://a.com/x/y/f.mp4" }] as any)).toBe(true);
+    mocked(RNFS.exists).mock.mockImplementation(async () => true);
+    assert.equal(await CachedData.allFilesCached([{ url: "" }, { url: "https://a.com/x/y/f.mp4" }] as any), true);
   });
 
   it("false when any file is missing", async () => {
-    (RNFS.exists as jest.Mock).mockResolvedValue(false);
-    expect(await CachedData.allFilesCached([{ url: "https://a.com/x/y/f.mp4" }] as any)).toBe(false);
+    mocked(RNFS.exists).mock.mockImplementation(async () => false);
+    assert.equal(await CachedData.allFilesCached([{ url: "https://a.com/x/y/f.mp4" }] as any), false);
   });
 });
 
 describe("CachedData.load partial downloads (#1311)", () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => clearCalls(RNFS, getProvider));
 
   it("downloads to a .part file and only moves it into place after a 200", async () => {
     await CachedData.load({ url: "https://a.com/x/y/slide.jpg" } as any);
-    expect(RNFS.downloadFile).toHaveBeenCalledWith(expect.objectContaining({ toFile: "/cache/x/y/slide.jpg.part" }));
-    expect(RNFS.moveFile).toHaveBeenCalledWith("/cache/x/y/slide.jpg.part", "/cache/x/y/slide.jpg");
+    assertCalledWithMatching(mocked(RNFS.downloadFile), { toFile: "/cache/x/y/slide.jpg.part" });
+    assertCalledWith(mocked(RNFS.moveFile), "/cache/x/y/slide.jpg.part", "/cache/x/y/slide.jpg");
   });
 
   it("leaves no file at the final path when the download fails", async () => {
-    (RNFS.downloadFile as jest.Mock).mockReturnValueOnce({ promise: Promise.resolve({ statusCode: 500 }) });
-    await expect(CachedData.load({ url: "https://a.com/x/y/slide.jpg" } as any)).rejects.toThrow();
-    expect(RNFS.moveFile).not.toHaveBeenCalled();
-    expect(RNFS.unlink).toHaveBeenCalledWith("/cache/x/y/slide.jpg.part");
+    const failed = { promise: Promise.resolve({ statusCode: 500 }) };
+    queueOnce(mocked(RNFS.downloadFile), () => failed);
+    await assert.rejects(CachedData.load({ url: "https://a.com/x/y/slide.jpg" } as any));
+    assert.equal(mocked(RNFS.moveFile).mock.callCount(), 0);
+    assertCalledWith(mocked(RNFS.unlink), "/cache/x/y/slide.jpg.part");
   });
 
   it("a second load of a file still downloading waits for the first instead of starting another", async () => {
     let finish: (v: { statusCode: number }) => void = () => {};
-    (RNFS.downloadFile as jest.Mock).mockReturnValueOnce({ promise: new Promise(r => { finish = r; }) });
+    const pending = { promise: new Promise(r => { finish = r; }) };
+    queueOnce(mocked(RNFS.downloadFile), () => pending);
     const file = { url: "https://a.com/x/y/title.jpg" } as any;
     const first = CachedData.load(file);
     await new Promise(r => setImmediate(r));
     let secondDone = false;
     const second = CachedData.load(file).then(() => { secondDone = true; });
     await new Promise(r => setImmediate(r));
-    expect(secondDone).toBe(false);
+    assert.equal(secondDone, false);
     finish({ statusCode: 200 });
     await Promise.all([first, second]);
-    expect(RNFS.downloadFile).toHaveBeenCalledTimes(1);
+    assert.equal(mocked(RNFS.downloadFile).mock.callCount(), 1);
   });
 });
