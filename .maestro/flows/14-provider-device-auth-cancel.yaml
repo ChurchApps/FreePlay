@@ -1,9 +1,7 @@
 # Tap a device-flow provider, wait for the device-auth screen, tap cancel,
-# assert we're back on a screen where the providers nav item is interactable
-# (the cancel button calls sidebarState(true), which expands the sidebar but
-# stays on the device-auth screen — see handleBack in
-# src/screens/ProviderDeviceAuthScreen.tsx). The settings nav item being
-# visible is the observable signal of cancel succeeding.
+# assert we're back on the providers grid. On an unlocked (multi-provider) app
+# cancel calls navigateTo("providers") — see handleBack in
+# src/screens/ProviderDeviceAuthScreen.tsx.
 
 appId: church.freeplay
 ---
@@ -23,5 +21,7 @@ appId: church.freeplay
     id: "provider-device-auth-cancel"
 - extendedWaitUntil:
     visible:
-      id: "nav-item-settings"
-    timeout: 5000
+      id: "providers-root"
+    timeout: 10000
+- assertVisible:
+    id: "providers-card-signpresenter(-focused)?"
