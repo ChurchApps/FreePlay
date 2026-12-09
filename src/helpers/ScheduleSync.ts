@@ -26,14 +26,30 @@ const extensionFor = (item: ScheduleItem) => {
 };
 
 const MAX_RECENT_EVENTS = 10;
+const MANIFEST_SYNC_MS = 4 * 60 * 60 * 1000;
+const PROVIDER_FOLDER_SYNC_MS = 15 * 60 * 1000;
+const STARTING_SOON_MS = 30 * 60 * 1000;
+const WAKE_SYNC_COOLDOWN_MS = 60 * 1000;
+
+interface StatusResponse {
+  contentType?: string | null;
+  contentId?: string | null;
+  configHash?: string | null;
+  hasProviderFolder?: boolean;
+}
 
 let queue: Promise<unknown> = Promise.resolve();
 
 export class ScheduleSync {
+  static readonly MANIFEST_SYNC_MS = MANIFEST_SYNC_MS;
+  static readonly PROVIDER_FOLDER_SYNC_MS = PROVIDER_FOLDER_SYNC_MS;
+  static readonly WAKE_SYNC_COOLDOWN_MS = WAKE_SYNC_COOLDOWN_MS;
   static mode: "scheduled" | null = null;
   static screenGroupId: string | null = null;
   static manifest: ScheduleManifest | null = null;
   static lastChecked = 0;
+  static lastManifestSync = 0;
+  static lastConfigHash: string | null = null;
   static missing: string[] = [];
   static nowPlaying: { occurrenceId: string | null; cacheKey: string; title: string; thumbnail?: string } | null = null;
   static recent: { date: string; message: string }[] = [];
@@ -103,6 +119,8 @@ export class ScheduleSync {
   static async setPaired(screenGroupId: string): Promise<void> {
     this.mode = "scheduled";
     this.screenGroupId = screenGroupId;
+    this.lastConfigHash = null;
+    this.lastManifestSync = 0;
     this.switchTarget = null;
     await CachedData.setAsyncStorage(MODE_KEY, this.mode);
     await CachedData.setAsyncStorage(GROUP_KEY, screenGroupId);
@@ -113,6 +131,8 @@ export class ScheduleSync {
     this.mode = null;
     this.screenGroupId = null;
     this.manifest = null;
+    this.lastConfigHash = null;
+    this.lastManifestSync = 0;
     this.switchTarget = switchTarget;
     await AsyncStorage.multiRemove([MODE_KEY, GROUP_KEY, MANIFEST_KEY]);
     await this.evict([]);
@@ -126,12 +146,86 @@ export class ScheduleSync {
     return run;
   }
 
-  private static async runSync(): Promise<void> {
+  // Trigger a full manifest sync when the TV wakes from sleep / foregrounds, throttled against rapid AppState flickers.
+  static syncOnWake(): Promise<void> {
+    if (!this.isScheduled()) return Promise.resolve();
+    if (this.lastManifestSync && Date.now() - this.lastManifestSync < this.WAKE_SYNC_COOLDOWN_MS) return Promise.resolve();
+    return this.sync();
+  }
+
+  // Lightweight DB-only check-in: keeps Online status fresh and pulls a full manifest only when
+  // FreePlayAdmin config changed, files are missing, or the 4-hour 3rd-party refresh window elapsed.
+  static heartbeat(): Promise<void> {
+    if (!this.isScheduled()) return Promise.resolve();
+    const run = queue.then(() => this.runHeartbeat());
+    queue = run;
+    return run;
+  }
+
+  private static async runHeartbeat(): Promise<void> {
     const deviceId = await DeviceHelper.getDeviceId();
     const headers = { "x-device-secret": await DeviceHelper.getSecret() };
+    let res: StatusResponse | null;
+    try {
+      res = await this.sendStatus(deviceId, headers);
+    } catch (err) {
+      console.log("[ScheduleSync] heartbeat failed:", err?.message);
+      const transition = await this.checkPairingTransition(deviceId);
+      if (transition === "unpaired") return this.unpair();
+      if (transition && typeof transition === "object") return this.unpair(transition);
+      return;
+    }
+
+    this.lastChecked = Date.now();
+    // Backward compatibility with an older Api that returns {} without configHash.
+    if (!res || typeof res !== "object" || !("configHash" in res)) {
+      await this.runSync();
+      return;
+    }
+
+    if (res.contentType !== "freeplayScreen" || !res.contentId) {
+      const transition = await this.checkPairingTransition(deviceId);
+      if (transition === "unpaired") return this.unpair();
+      if (transition && typeof transition === "object") return this.unpair(transition);
+      return;
+    }
+
+    const groupChanged = res.contentId !== this.screenGroupId;
+    if (groupChanged) {
+      this.screenGroupId = res.contentId;
+      await CachedData.setAsyncStorage(GROUP_KEY, res.contentId);
+    }
+
+    const now = Date.now();
+    const active = !!this.nowPlaying || !!ScheduleClock.activeOccurrence(this.manifest, now);
+    const upcoming = ScheduleClock.nextOccurrence(this.manifest, now);
+    const startingSoon = !!upcoming && Date.parse(upcoming.start) - now <= STARTING_SOON_MS;
+    const refreshIntervalMs = res.hasProviderFolder && (active || startingSoon)
+      ? this.PROVIDER_FOLDER_SYNC_MS
+      : this.MANIFEST_SYNC_MS;
+
+    const configChanged = res.configHash === null || res.configHash !== this.lastConfigHash;
+    const syncDue = !this.manifest || !this.lastManifestSync || (now - this.lastManifestSync >= refreshIntervalMs);
+    const hasMissing = this.missing.length > 0;
+
+    if (groupChanged || configChanged || syncDue || hasMissing) {
+      await this.runSync(res.configHash ?? null);
+      return;
+    }
+
+    this.emit();
+  }
+
+  private static async runSync(expectedConfigHash?: string | null): Promise<void> {
+    const deviceId = await DeviceHelper.getDeviceId();
+    const headers = { "x-device-secret": await DeviceHelper.getSecret() };
+    let manifestFetched = false;
     try {
       const manifest: ScheduleManifest = await ApiHelper.getAnonymous(`/screens/manifest/${deviceId}`, "DoingApi", headers);
-      this.lastChecked = Date.now();
+      const now = Date.now();
+      this.lastChecked = now;
+      this.lastManifestSync = now;
+      manifestFetched = true;
       if (manifest) {
         const changed = manifest.rev !== this.manifest?.rev;
         // Always refresh validUntil / metadata even when rev matches so readyThrough & expiry keep sliding forward.
@@ -157,7 +251,14 @@ export class ScheduleSync {
     await this.evict(items.concat(this.holding));
     this.missing = items.filter(i => !this.cached.has(i.cacheKey)).map(i => i.title || i.cacheKey);
     this.emit();
-    await this.postStatus(deviceId, headers);
+    const statusRes = await this.postStatus(deviceId, headers);
+    if (manifestFetched) {
+      if (expectedConfigHash !== undefined) {
+        this.lastConfigHash = expectedConfigHash;
+      } else if (statusRes && typeof statusRes === "object" && "configHash" in statusRes) {
+        this.lastConfigHash = statusRes.configHash ?? null;
+      }
+    }
   }
 
   // Distinguish truly unpaired devices from devices an admin switched to Manual or Plan mode.
@@ -262,7 +363,7 @@ export class ScheduleSync {
     await this.postStatus(deviceId, headers);
   }
 
-  private static async postStatus(deviceId: string, headers: Record<string, string>) {
+  private static async sendStatus(deviceId: string, headers: Record<string, string>): Promise<StatusResponse | null> {
     const [free, used] = await Promise.all([StorageManager.getFreeBytes(), this.getUsedBytes()]);
     const body = {
       manifestRev: this.manifest?.rev ?? null,
@@ -271,13 +372,19 @@ export class ScheduleSync {
       freeBytes: Number.isFinite(free) ? free : null,
       usedBytes: used,
       nowPlaying: this.nowPlaying,
+      idle: !this.nowPlaying,
       recent: this.recent,
       appVersion: require("../../package.json").version
     };
+    return await ApiHelper.post(`/screens/status/${deviceId}`, body, "DoingApi", headers);
+  }
+
+  private static async postStatus(deviceId: string, headers: Record<string, string>): Promise<StatusResponse | null> {
     try {
-      await ApiHelper.post(`/screens/status/${deviceId}`, body, "DoingApi", headers);
+      return await this.sendStatus(deviceId, headers);
     } catch (err) {
       console.log("[ScheduleSync] status post failed:", err?.message);
+      return null;
     }
   }
 }

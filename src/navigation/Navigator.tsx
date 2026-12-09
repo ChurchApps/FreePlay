@@ -85,10 +85,11 @@ export const Navigator = () => {
 
   useEffect(init, []);
 
-  // Fire TV resumes the app on whatever screen was showing; a paired TV goes back to its schedule.
+  // Fire TV resumes the app on whatever screen was showing; a paired TV goes back to its schedule and refreshes.
   useEffect(() => {
     const sub = AppState.addEventListener("change", next => {
       if (ScheduleClock.returnsToSchedule(ScheduleSync.isScheduled(), CachedData.currentScreen, appState.current, next)) handleNavigate("scheduledPlayer");
+      if (ScheduleSync.isScheduled() && next === "active" && /inactive|background/.test(appState.current)) ScheduleSync.syncOnWake();
       appState.current = next;
     });
     return () => sub.remove();
