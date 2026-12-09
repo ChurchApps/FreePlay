@@ -51,6 +51,13 @@ export class PlayerHelper {
     return this.isVideoFile(file) ? 0 : 5;
   }
 
+  // Scheduled playback lets non-looping videos play to onEnd instead of cutting them off with a metadata duration timer.
+  static scheduledSlideSeconds(file: MessageFileInterface): number {
+    if (!file) return 0;
+    if (this.isVideoFile(file)) return file.loopVideo && file.seconds > 0 ? file.seconds : 0;
+    return file.seconds && file.seconds > 0 ? file.seconds : 10;
+  }
+
   // A looping video has no onEnd, so with no countdown it repeats until the teacher moves on.
   static manualSlideSeconds(file: MessageFileInterface): number {
     if (file?.loopVideo && this.isVideoFile(file)) return 0;

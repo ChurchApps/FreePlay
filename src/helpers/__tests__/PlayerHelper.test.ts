@@ -38,6 +38,18 @@ describe("PlayerHelper.manualSlideSeconds", () => {
   });
 });
 
+describe("PlayerHelper.scheduledSlideSeconds", () => {
+  it("waits for onEnd on non-looping videos instead of cutting them off with metadata seconds", () => {
+    assert.equal(PlayerHelper.scheduledSlideSeconds({ url: "https://x/clip.mp4", fileType: "video", seconds: 60, loopVideo: false } as any), 0);
+  });
+
+  it("keeps the timer on looping videos with an explicit duration and on images", () => {
+    assert.equal(PlayerHelper.scheduledSlideSeconds({ url: "https://x/loop.mp4", fileType: "video", seconds: 30, loopVideo: true } as any), 30);
+    assert.equal(PlayerHelper.scheduledSlideSeconds({ url: "https://x/slide.png", fileType: "image", seconds: 12 } as any), 12);
+    assert.equal(PlayerHelper.scheduledSlideSeconds({ url: "https://x/slide.png", fileType: "image" } as any), 10);
+  });
+});
+
 describe("PlayerHelper.remoteAction", () => {
   it("handles playPause, dedicated pause/play keys, and select for Google TV remotes", () => {
     assert.equal(PlayerHelper.remoteAction("playPause"), "playPause");

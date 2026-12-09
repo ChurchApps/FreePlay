@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, TouchableHighlight, BackHandler, ActivityIndicator, Animated, Easing } from "react-native";
+import { View, Text, TouchableHighlight, BackHandler, ActivityIndicator, Animated, Easing, Platform } from "react-native";
 import { useTranslation } from "react-i18next";
 import { ApiHelper, CachedData, DeviceHelper, ScheduleSync, Styles, Colors, Typography } from "../helpers";
 import { SoundHelper } from "../helpers/SoundHelper";
@@ -77,9 +77,17 @@ export const PlanPairingScreen = (props: Props) => {
       deviceIdRef.current = deviceId;
       console.log("Using deviceId:", deviceId);
 
+      const deviceInfo = JSON.stringify({
+        platform: Platform.OS,
+        os: String(Platform.Version ?? ""),
+        model: (Platform.constants as { Model?: string; Brand?: string } | undefined)?.Model
+          || (Platform.constants as { Brand?: string } | undefined)?.Brand
+          || ""
+      });
+
       const result: DeviceInterface = await ApiHelper.post(
         "/devices/enrollAnon",
-        { deviceId, appName: "FreePlay" },
+        { deviceId, appName: "FreePlay", deviceInfo },
         "MessagingApi"
       );
 
@@ -125,18 +133,31 @@ export const PlanPairingScreen = (props: Props) => {
           SoundHelper.playChime();
           setTimeout(() => props.navigateTo("scheduledPlayer"), 2000);
         } else if (status.paired && status.contentType) {
-          // The Api echoes the pairing claim as contentType (providerId) + contentId (plan type)
+          // The Api echoes the pairing claim as contentType (providerId) + contentId (plan type).
+          // Manual mode in FreePlayAdmin pairs with contentType="b1church" and an empty contentId.
           if (ScheduleSync.isScheduled()) await ScheduleSync.unpair();
-          CachedData.providerId = status.contentType;
-          CachedData.pairingData = status.contentId ? { planTypeId: status.contentId } : null;
-          await CachedData.setAsyncStorage("providerId", CachedData.providerId);
-          await CachedData.setAsyncStorage("pairingData", CachedData.pairingData);
-          const provider = getProvider(CachedData.providerId);
-          provider?.setPairingData?.(CachedData.pairingData);
           pollGenerationRef.current += 1;
           setSuccess(true);
           SoundHelper.playChime();
-          setTimeout(() => props.navigateTo("planDownload"), 2000);
+          if (status.contentId) {
+            CachedData.providerId = status.contentType;
+            CachedData.pairingData = { planTypeId: status.contentId };
+            await CachedData.setAsyncStorage("providerId", CachedData.providerId);
+            await CachedData.setAsyncStorage("pairingData", CachedData.pairingData);
+            const provider = getProvider(CachedData.providerId);
+            provider?.setPairingData?.(CachedData.pairingData);
+            setTimeout(() => props.navigateTo("planDownload"), 2000);
+          } else {
+            const firstProvider = CachedData.connectedProviders[0];
+            setTimeout(() => {
+              if (firstProvider) {
+                CachedData.activeProvider = firstProvider;
+                props.navigateTo("contentBrowser", { providerId: firstProvider, folderStack: [] });
+              } else {
+                props.navigateTo("providers");
+              }
+            }, 2000);
+          }
         } else {
           pollTimeoutRef.current = setTimeout(poll, 3000);
         }
