@@ -10,7 +10,7 @@ import {
 
 import React, { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { CachedData, Styles, Colors, ProviderSettingsHelper } from "../helpers";
+import { CachedData, Styles, Colors, ProviderSettingsHelper, ScheduleSync } from "../helpers";
 import { SoundHelper } from "../helpers/SoundHelper";
 import { NavItem } from "./NavItem";
 import { getProvider } from "../providers";
@@ -26,6 +26,7 @@ type Props = {
 export const NavWrapper = (props: Props) => {
   const { t } = useTranslation();
   const _browseRef = useRef(null);
+  const scheduleRef = useRef(null);
   const planRef = useRef(null);
   const announcementsRef = useRef(null);
   const settingsRef = useRef(null);
@@ -113,6 +114,9 @@ export const NavWrapper = (props: Props) => {
   let highlightedItem = "browse";
   const highlightTab = (tab: string) => {
     switch (tab) {
+      case "scheduledPlayer":
+        highlightedItem = "schedule";
+        break;
       case "planDownload":
       case "planPairing":
       case "player":
@@ -142,8 +146,12 @@ export const NavWrapper = (props: Props) => {
 
   const showAnnouncements = !!CachedData.announcements?.files?.length;
 
+  // A TV paired to a calendar always gets a way back to what's scheduled
+  const showSchedule = ScheduleSync.isScheduled();
+
   // D-pad order of the items currently shown; refs come from the previous render
   const focusOrder = [
+    showSchedule && scheduleRef.current,
     showPlanNav && planRef.current,
     showAnnouncements && announcementsRef.current,
     ...connectedProviders.map(id => providerRefs.current[id]),
@@ -174,6 +182,19 @@ export const NavWrapper = (props: Props) => {
           }}>
           <FreePlayLogo size={logoSize} showText={showLogoText} />
         </View>
+        {showSchedule && (
+          <NavItem
+            testID="nav-item-schedule"
+            icon={"live-tv"}
+            text={t("nav.nowPlaying")}
+            expanded={props.sidebarExpanded}
+            setExpanded={handleSidebarExpand}
+            selected={highlightedItem === "schedule"}
+            onPress={() => handleClick("scheduledPlayer")}
+            ref={scheduleRef}
+            nextFocusDown={neighbor(scheduleRef.current, 1)}
+          />
+        )}
         {showPlanNav && (
           <NavItem
             testID="nav-item-plan"
@@ -184,6 +205,7 @@ export const NavWrapper = (props: Props) => {
             selected={highlightedItem === "plan"}
             onPress={() => handleClick("planDownload")}
             ref={planRef}
+            nextFocusUp={neighbor(planRef.current, -1)}
             nextFocusDown={neighbor(planRef.current, 1)}
           />
         )}
@@ -205,7 +227,7 @@ export const NavWrapper = (props: Props) => {
           />
         )}
         {connectedProviders.length > 0 && (
-          <View style={{ marginTop: DimensionHelper.hp(showPlanNav || showAnnouncements ? "4%" : "1%"), marginHorizontal: DimensionHelper.wp("1%"), height: DimensionHelper.hp("3%"), justifyContent: "center" }}>
+          <View style={{ marginTop: DimensionHelper.hp(showSchedule || showPlanNav || showAnnouncements ? "4%" : "1%"), marginHorizontal: DimensionHelper.wp("1%"), height: DimensionHelper.hp("3%"), justifyContent: "center" }}>
             {props.sidebarExpanded
               ? <Text numberOfLines={1} style={{ color: Colors.textSubtle, fontSize: DimensionHelper.wp("1.1%"), letterSpacing: 1.5, paddingLeft: DimensionHelper.wp("1.5%") }}>{t("nav.browse").toUpperCase()}</Text>
               : <View style={{ height: 1, backgroundColor: Colors.borderAccent }} />}

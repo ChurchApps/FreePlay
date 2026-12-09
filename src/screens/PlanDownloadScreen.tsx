@@ -97,7 +97,7 @@ export const PlanDownloadScreen = (props: Props) => {
           underlayColor={"#999999"}
         >
           <Text style={{ ...Styles.smallWhiteText, width: "100%" }} numberOfLines={1}>
-            {t("planDownload.downloadingItem", { current: cachedItems, total: totalItems })}
+            {t("planDownload.downloadingItem", { current: Math.min(cachedItems + 1, totalItems), total: totalItems })}
           </Text>
         </TouchableHighlight>
         {getVersion()}

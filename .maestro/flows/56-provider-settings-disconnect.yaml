@@ -1,5 +1,7 @@
-# The Disconnect button on ProviderSettingsScreen returns to the providers
-# grid; after that the lessonschurch sidebar nav item is gone.
+# The Disconnect button on ProviderSettingsScreen opens a confirm alert; the
+# screen stays put until the alert's destructive "Disconnect" button is pressed,
+# which returns to the providers grid. After that the lessonschurch sidebar nav
+# item is gone.
 
 appId: church.freeplay
 ---
@@ -41,6 +43,15 @@ appId: church.freeplay
     timeout: 10000
 - tapOn:
     id: "provider-settings-disconnect"
+# Confirm alert: Disconnect is the positive (last) button of the native dialog
+- extendedWaitUntil:
+    visible:
+      id: "android:id/button1"
+      text: "(?i)disconnect"
+    timeout: 5000
+- tapOn:
+    id: "android:id/button1"
+    text: "(?i)disconnect"
 - extendedWaitUntil:
     visible:
       id: "providers-root"
