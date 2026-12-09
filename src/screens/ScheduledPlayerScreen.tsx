@@ -17,7 +17,7 @@ type Props = { navigateTo(page: string, data?: any): void; };
 
 const PANEL_SECONDS = 8;
 const SEEK_SECONDS = 10;
-const RESYNC_MINUTES = 10;
+const RESYNC_MINUTES = 5;
 
 const formatTime = (iso: string, timeZone?: string) => {
   const options: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" };
@@ -45,7 +45,7 @@ export const ScheduledPlayerScreen = (props: Props) => {
   const indexRef = useRef(index);
   const pinnedRef = useRef(pinned);
   const finishedRef = useRef<string | null>(null);
-  const videoEndedRef = useRef(false);
+  const lastDoneRef = useRef(false);
   const panelVisibleRef = useRef(false);
   const overviewVisibleRef = useRef(false);
   const panelTimer = useRef<NodeJS.Timeout | null>(null);
@@ -64,7 +64,7 @@ export const ScheduledPlayerScreen = (props: Props) => {
 
   const goTo = (i: number) => {
     indexRef.current = i;
-    videoEndedRef.current = false;
+    lastDoneRef.current = false;
     positionRef.current = 0;
     durationRef.current = 0;
     setIndex(i);
@@ -79,11 +79,10 @@ export const ScheduledPlayerScreen = (props: Props) => {
     goTo("index" in step ? step.index : -1);
   };
 
-  // A teacher paced slot stays up past its end time until the teacher is through its last item.
+  // A teacher paced slot stays up past its end time until the last item finishes (video ends or teacher presses Right past the last slide).
   const stayOn = () => {
     const current = slotRef.current;
-    const lastDone = current.items[indexRef.current]?.mediaType === "image" || videoEndedRef.current;
-    const kept = ScheduleClock.keepsSlot(current, indexRef.current, playable(), lastDone) ? current : null;
+    const kept = ScheduleClock.keepsSlot(current, indexRef.current, playable(), lastDoneRef.current) ? current : null;
     ScheduleSync.holding = kept ? kept.items : [];
     return kept;
   };
@@ -95,6 +94,11 @@ export const ScheduledPlayerScreen = (props: Props) => {
     else if (next.items !== slotRef.current.items) {
       slotRef.current = next;
       setSlot(next);
+      if (indexRef.current >= next.items.length) {
+        const step = ScheduleClock.nextStep(-1, playable(next.items), "loop");
+        goTo("index" in step ? step.index : -1);
+        return;
+      }
     }
     if (indexRef.current === -1 || !ScheduleSync.isCached(slotRef.current.items[indexRef.current]?.cacheKey)) advance();
   };
@@ -106,7 +110,7 @@ export const ScheduledPlayerScreen = (props: Props) => {
       if (step.index === -1 && indexRef.current === -1) return;
       goTo(step.index);
     } else if ("hold" in step) {
-      videoEndedRef.current = true;
+      lastDoneRef.current = true;
     } else if ("finished" in step && indexRef.current >= 0) {
       finishedRef.current = current.key;
       tick();
@@ -121,13 +125,13 @@ export const ScheduledPlayerScreen = (props: Props) => {
     fileType: item.mediaType,
     seconds: item.seconds,
     loopVideo: item.loopVideo
-  }, [item?.cacheKey, cycle]);
+  }, [item?.cacheKey, item?.title, item?.seconds, item?.loopVideo, cycle]);
   fileRef.current = file;
 
   useEffect(() => {
-    ScheduleSync.nowPlaying = item ? { occurrenceId: slot.occurrence?.id || null, cacheKey: item.cacheKey, title: item.title } : null;
+    ScheduleSync.nowPlaying = item ? { occurrenceId: slot.occurrence?.id || null, cacheKey: item.cacheKey, title: item.title, thumbnail: item.thumbnail } : null;
     if (slideTimer.current) clearTimeout(slideTimer.current);
-    const seconds = PlayerHelper.slideSeconds(file);
+    const seconds = PlayerHelper.scheduledSlideSeconds(file);
     if (file && ScheduleClock.autoAdvance(overviewVisible, paused, slot.behavior, seconds > 0)) slideTimer.current = setTimeout(advance, seconds * 1000);
     return () => { if (slideTimer.current) clearTimeout(slideTimer.current); };
   }, [file, paused, slot.behavior, overviewVisible]);
@@ -163,6 +167,11 @@ export const ScheduledPlayerScreen = (props: Props) => {
     const behavior = pinnedRef.current ? "loop" : slotRef.current.behavior;
     const i = ScheduleClock.skip(indexRef.current, playable(), direction, behavior);
     if (i !== indexRef.current) goTo(i);
+    else if (direction === 1 && ScheduleClock.playbackBehavior(behavior) === "teacherPaced") {
+      // Pressing Right past the last slide of a teacher-paced lesson lets an overtime slot finish.
+      lastDoneRef.current = true;
+      tick();
+    }
   };
 
   const showOverview = () => {
@@ -223,7 +232,11 @@ export const ScheduledPlayerScreen = (props: Props) => {
     const clock = setInterval(tick, 1000);
     const resync = setInterval(() => ScheduleSync.sync(), RESYNC_MINUTES * 60 * 1000);
     const unsubscribe = ScheduleSync.subscribe(() => {
-      if (!ScheduleSync.isScheduled()) return props.navigateTo("schedulePairing");
+      if (!ScheduleSync.isScheduled()) {
+        const target = ScheduleSync.switchTarget;
+        ScheduleSync.switchTarget = null;
+        return props.navigateTo(target?.page || "schedulePairing", target?.data);
+      }
       refresh();
       tick();
     });
@@ -332,6 +345,7 @@ export const ScheduledPlayerScreen = (props: Props) => {
   const overviewFiles: MessageFileInterface[] = useMemo(() => slot.items.map(i => ({
     id: i.cacheKey,
     name: i.title,
+    image: i.thumbnail,
     url: ScheduleSync.isCached(i.cacheKey) ? "file://" + ScheduleSync.localPath(i) : undefined,
     fileType: i.mediaType
   })), [slot.items, overviewVisible]);
@@ -389,7 +403,7 @@ export const ScheduledPlayerScreen = (props: Props) => {
             </View>
             {manifest && minutesAgo !== null && (
               <Text style={{ color: Colors.textDimmed, fontSize: Typography.labelSmall, marginTop: DimensionHelper.hp("2%") }}>
-                {t("schedule.lastChecked", { rev: manifest.rev, minutes: minutesAgo })}
+                {t("schedule.lastChecked", { rev: String(manifest.rev).slice(0, 7), minutes: minutesAgo })}
               </Text>
             )}
           </View>

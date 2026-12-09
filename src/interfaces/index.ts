@@ -19,6 +19,7 @@ export interface ScheduleItem {
   mediaType: "video" | "image" | "audio";
   seconds: number;
   loopVideo: boolean;
+  thumbnail?: string;
   url?: string;
   headers?: Record<string, string>;
   expiresAt?: string;

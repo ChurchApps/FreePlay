@@ -37,3 +37,26 @@ it("takes a file that failed to play out of rotation and downloads it again", as
   assertCalledWithMatching(mocked(RNFS.downloadFile), { fromUrl: slide.url });
   assert.equal(ScheduleSync.isCached("kids-04"), true);
 });
+
+it("refreshes validUntil even when manifest rev is unchanged and posts usedBytes + recent", async () => {
+  const refreshed = { ...manifest, validUntil: "2026-12-20T00:00:00Z" };
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => refreshed);
+  (RNFS as any).readDir = mock.fn(async () => [{ name: "kids-04.png", size: 2048 }]);
+  await ScheduleSync.sync();
+  assert.equal(ScheduleSync.manifest?.validUntil, "2026-12-20T00:00:00Z");
+  const statusBody = ApiHelper.post.mock.calls.at(-1)?.arguments[1] as any;
+  assert.equal(statusBody.usedBytes, 2048);
+  assert.ok(Array.isArray(statusBody.recent));
+});
+
+it("leaves schedule cleanly without unpairing when admin switches device to manual mode", async () => {
+  CachedData.connectedProviders = [];
+  ApiHelper.getAnonymous.mock.mockImplementation(async (path: string) => {
+    if (path.startsWith("/screens/manifest/")) throw new Error("404");
+    if (path.startsWith("/devices/status/")) return { paired: true, contentType: "b1church", contentId: "" };
+    return null;
+  });
+  await ScheduleSync.sync();
+  assert.equal(ScheduleSync.isScheduled(), false);
+  assert.deepEqual(ScheduleSync.switchTarget, { page: "providers" });
+});

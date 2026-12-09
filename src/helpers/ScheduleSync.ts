@@ -19,11 +19,13 @@ const MIN_FREE_BYTES = 300 * 1024 * 1024;
 const folder = () => RNFS.CachesDirectoryPath + "/schedule";
 
 const extensionFor = (item: ScheduleItem) => {
-  const fromUrl = (item.url || "").split("?")[0].match(/\.(mp4|mov|m4v|webm|mp3|m4a|jpe?g|png|gif|webp)$/i)?.[0];
+  const fromUrl = (item.url || "").split("?")[0].match(/\.(mp4|mov|m4v|webm|mkv|m3u8|mp3|m4a|wav|aac|ogg|jpe?g|png|gif|webp)$/i)?.[0];
   if (fromUrl) return fromUrl.toLowerCase();
   if (item.mediaType === "audio") return ".mp3";
   return item.mediaType === "image" ? ".jpg" : ".mp4";
 };
+
+const MAX_RECENT_EVENTS = 10;
 
 let queue: Promise<unknown> = Promise.resolve();
 
@@ -33,11 +35,18 @@ export class ScheduleSync {
   static manifest: ScheduleManifest | null = null;
   static lastChecked = 0;
   static missing: string[] = [];
-  static nowPlaying: { occurrenceId: string | null; cacheKey: string; title: string } | null = null;
+  static nowPlaying: { occurrenceId: string | null; cacheKey: string; title: string; thumbnail?: string } | null = null;
+  static recent: { date: string; message: string }[] = [];
+  static switchTarget: { page: string; data?: any } | null = null;
   // Files of a teacher paced lesson still on screen past its end time; kept out of eviction until it lets go.
   static holding: ScheduleItem[] = [];
   private static cached = new Set<string>();
   private static listeners = new Set<() => void>();
+
+  static recordEvent(message: string) {
+    if (!message) return;
+    this.recent = [{ date: new Date().toISOString(), message }, ...this.recent].slice(0, MAX_RECENT_EVENTS);
+  }
 
   static isScheduled() {
     return this.mode === "scheduled";
@@ -63,7 +72,9 @@ export class ScheduleSync {
   // A file that is on disk but will not play: take it out of rotation and download it again.
   static markBroken(item: ScheduleItem): Promise<void> {
     this.cached.delete(item.cacheKey);
-    if (!this.missing.includes(item.cacheKey)) this.missing = [...this.missing, item.cacheKey];
+    const label = item.title || item.cacheKey;
+    if (!this.missing.includes(label)) this.missing = [...this.missing, label];
+    this.recordEvent(`Re-downloading failed file: ${label}`);
     this.emit();
     return RNFS.unlink(this.localPath(item)).catch(() => {}).then(() => this.sync());
   }
@@ -92,15 +103,17 @@ export class ScheduleSync {
   static async setPaired(screenGroupId: string): Promise<void> {
     this.mode = "scheduled";
     this.screenGroupId = screenGroupId;
+    this.switchTarget = null;
     await CachedData.setAsyncStorage(MODE_KEY, this.mode);
     await CachedData.setAsyncStorage(GROUP_KEY, screenGroupId);
     this.emit();
   }
 
-  static async unpair(): Promise<void> {
+  static async unpair(switchTarget: { page: string; data?: any } | null = null): Promise<void> {
     this.mode = null;
     this.screenGroupId = null;
     this.manifest = null;
+    this.switchTarget = switchTarget;
     await AsyncStorage.multiRemove([MODE_KEY, GROUP_KEY, MANIFEST_KEY]);
     await this.evict([]);
     this.emit();
@@ -119,30 +132,58 @@ export class ScheduleSync {
     try {
       const manifest: ScheduleManifest = await ApiHelper.getAnonymous(`/screens/manifest/${deviceId}`, "DoingApi", headers);
       this.lastChecked = Date.now();
-      if (manifest && manifest.rev !== this.manifest?.rev) {
-        this.manifest = manifest;
-        await CachedData.setAsyncStorage(MANIFEST_KEY, manifest);
-        this.emit();
+      if (manifest) {
+        const changed = manifest.rev !== this.manifest?.rev;
+        // Always refresh validUntil / metadata even when rev matches so readyThrough & expiry keep sliding forward.
+        if (changed || manifest.validUntil !== this.manifest?.validUntil || manifest.screenGroupName !== this.manifest?.screenGroupName) {
+          this.manifest = manifest;
+          await CachedData.setAsyncStorage(MANIFEST_KEY, manifest);
+          if (changed) this.recordEvent(manifest.screenGroupName ? `Updated schedule (${manifest.screenGroupName})` : "Updated schedule");
+          this.emit();
+        }
       }
     } catch (err) {
       console.log("[ScheduleSync] manifest fetch failed:", err?.message);
-      if (await this.wasUnpaired(deviceId)) return this.unpair();
+      const transition = await this.checkPairingTransition(deviceId);
+      if (transition === "unpaired") return this.unpair();
+      if (transition && typeof transition === "object") return this.unpair(transition);
     }
 
     const items = this.allItems();
+    const beforeCached = this.cached.size;
     if (items.some(i => !this.cached.has(i.cacheKey))) await this.downloadAll(items);
+    const downloadedCount = this.cached.size - beforeCached;
+    if (downloadedCount > 0) this.recordEvent(`Downloaded ${downloadedCount} file${downloadedCount === 1 ? "" : "s"}`);
     await this.evict(items.concat(this.holding));
-    this.missing = items.filter(i => !this.cached.has(i.cacheKey)).map(i => i.cacheKey);
+    this.missing = items.filter(i => !this.cached.has(i.cacheKey)).map(i => i.title || i.cacheKey);
     this.emit();
     await this.postStatus(deviceId, headers);
   }
 
-  private static async wasUnpaired(deviceId: string): Promise<boolean> {
+  // Distinguish truly unpaired devices from devices an admin switched to Manual or Plan mode.
+  private static async checkPairingTransition(deviceId: string): Promise<null | "unpaired" | { page: string; data?: any }> {
     try {
       const status = await ApiHelper.getAnonymous(`/devices/status/${deviceId}`, "MessagingApi");
-      return !!status && (!status.paired || status.contentType !== "freeplayScreen");
+      if (!status) return null;
+      if (!status.paired) return "unpaired";
+      if (status.contentType === "freeplayScreen") return null;
+      if (status.contentType && status.contentId) {
+        CachedData.providerId = status.contentType;
+        CachedData.pairingData = { planTypeId: status.contentId };
+        await CachedData.setAsyncStorage("providerId", CachedData.providerId);
+        await CachedData.setAsyncStorage("pairingData", CachedData.pairingData);
+        getProvider(CachedData.providerId)?.setPairingData?.(CachedData.pairingData);
+        return { page: "planDownload" };
+      }
+      // Switched to Manual mode in FreePlayAdmin: leave schedule without calling enrollAnon (preserves church pairing).
+      const firstProvider = CachedData.connectedProviders[0];
+      if (firstProvider) {
+        CachedData.activeProvider = firstProvider;
+        return { page: "contentBrowser", data: { providerId: firstProvider, folderStack: [] } };
+      }
+      return { page: "providers" };
     } catch {
-      return false;
+      return null;
     }
   }
 
@@ -204,14 +245,33 @@ export class ScheduleSync {
     }
   }
 
+  private static async getUsedBytes(): Promise<number | null> {
+    try {
+      if (!await RNFS.exists(folder())) return 0;
+      const entries = await RNFS.readDir(folder());
+      return entries.reduce((sum, entry) => sum + (Number(entry.size) || 0), 0);
+    } catch {
+      return null;
+    }
+  }
+
+  static async reportStatus(): Promise<void> {
+    if (!this.isScheduled()) return;
+    const deviceId = await DeviceHelper.getDeviceId();
+    const headers = { "x-device-secret": await DeviceHelper.getSecret() };
+    await this.postStatus(deviceId, headers);
+  }
+
   private static async postStatus(deviceId: string, headers: Record<string, string>) {
-    const free = await StorageManager.getFreeBytes();
+    const [free, used] = await Promise.all([StorageManager.getFreeBytes(), this.getUsedBytes()]);
     const body = {
       manifestRev: this.manifest?.rev ?? null,
       readyThrough: ScheduleClock.readyThrough(this.manifest, k => this.cached.has(k), Date.now()),
       missing: this.missing,
       freeBytes: Number.isFinite(free) ? free : null,
+      usedBytes: used,
       nowPlaying: this.nowPlaying,
+      recent: this.recent,
       appVersion: require("../../package.json").version
     };
     try {
