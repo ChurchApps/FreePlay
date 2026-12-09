@@ -24,6 +24,7 @@ export class CachedData {
   static currentScreen = "";
   static preventSidebarExpand = false;
   static resolution: "720" | "1080" = "720";
+  static showSlideTitles = false;
 
   // Content provider state
   static connectedProviders: string[] = [];
@@ -52,6 +53,17 @@ export class CachedData {
         }
       }
     }
+  }
+
+  static async loadShowSlideTitles(defaultValue = false): Promise<boolean> {
+    const stored = await this.getAsyncStorage("showSlideTitles");
+    this.showSlideTitles = typeof stored === "boolean" ? stored : defaultValue;
+    return this.showSlideTitles;
+  }
+
+  static async setShowSlideTitles(enabled: boolean): Promise<void> {
+    this.showSlideTitles = enabled;
+    await this.setAsyncStorage("showSlideTitles", enabled);
   }
 
   static async getAsyncStorage(key: string) {

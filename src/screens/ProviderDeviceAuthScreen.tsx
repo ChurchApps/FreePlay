@@ -363,31 +363,41 @@ export const ProviderDeviceAuthScreen = (props: Props) => {
             {"\n"}{t("providerDeviceAuth.instructionsLine2")}
           </Text>
 
-          <View
-            style={{
-              backgroundColor: "#ffffff",
-              padding: DimensionHelper.wp("1%"),
-              borderRadius: 12,
-              marginBottom: DimensionHelper.hp("2%")
-            }}>
-            <QRCode
-              value={verificationUrl}
-              size={DimensionHelper.wp("10%")}
-              backgroundColor="#ffffff"
-              color="#000000"
-            />
-          </View>
-
-          <View style={{ alignItems: "center" }} testID="provider-device-auth-user-code" accessibilityLabel={deviceAuth.user_code}>
-            <Text
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", marginBottom: DimensionHelper.hp("2%") }}>
+            <View
               style={{
-                color: "rgba(255, 255, 255, 0.4)",
-                fontSize: Typography.labelSmall,
-                marginBottom: DimensionHelper.hp("1%")
+                backgroundColor: "#ffffff",
+                padding: DimensionHelper.wp("1.2%"),
+                borderRadius: 14
               }}>
-              {t("providerDeviceAuth.enterCode")}
-            </Text>
-            <PairingCode code={deviceAuth.user_code} />
+              <QRCode
+                value={verificationUrl}
+                size={DimensionHelper.wp("17%")}
+                backgroundColor="#ffffff"
+                color="#000000"
+              />
+            </View>
+
+            <View
+              style={{
+                width: 1,
+                height: DimensionHelper.hp("22%"),
+                backgroundColor: "rgba(255, 255, 255, 0.14)",
+                marginHorizontal: DimensionHelper.wp("3.5%")
+              }}
+            />
+
+            <View style={{ alignItems: "center" }} testID="provider-device-auth-user-code" accessibilityLabel={deviceAuth.user_code}>
+              <Text
+                style={{
+                  color: "rgba(255, 255, 255, 0.5)",
+                  fontSize: Typography.labelMedium,
+                  marginBottom: DimensionHelper.hp("1.5%")
+                }}>
+                {t("providerDeviceAuth.enterCode")}
+              </Text>
+              <PairingCode code={deviceAuth.user_code} compact />
+            </View>
           </View>
 
           <Animated.View

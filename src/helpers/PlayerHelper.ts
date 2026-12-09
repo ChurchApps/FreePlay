@@ -2,9 +2,19 @@
 
 import { MessageFileInterface } from "../interfaces";
 
+export type PlayerRemoteAction =
+  | "next"
+  | "previous"
+  | "seekForward"
+  | "seekBack"
+  | "overview"
+  | "back"
+  | "playPause"
+  | "pause"
+  | "play";
+
 export class PlayerHelper {
   static timer: NodeJS.Timeout = null;
-  static pendingPause: boolean = false;
 
   static isVideoFile(file: MessageFileInterface): boolean {
     if (!file || !file.url) return false;
@@ -12,6 +22,26 @@ export class PlayerHelper {
     const parts = file.url.split("?")[0].split(".");
     const ext = parts[parts.length - 1].toLowerCase();
     return ext === "webm" || ext === "mp4" || file.url.includes("externalVideos") || file.url.includes("stream.mux.com");
+  }
+
+  // Maps TV remote events to player actions. Ignores ACTION_DOWN (0) so presses only fire once.
+  static remoteAction(eventType: string, eventKeyAction?: number): PlayerRemoteAction | null {
+    if (eventKeyAction === 0) return null;
+    switch (eventType) {
+      case "right": return "next";
+      case "fastForward": return "seekForward";
+      case "left": return "previous";
+      case "rewind": return "seekBack";
+      case "up": return "overview";
+      case "previous":
+      case "info":
+      case "down": return "back";
+      case "select":
+      case "playPause": return "playPause";
+      case "pause": return "pause";
+      case "play": return "play";
+      default: return null;
+    }
   }
 
   // 0 means wait for the video's onEnd instead of a timer.

@@ -22,14 +22,14 @@ type Props = {
 export const NavItem = React.forwardRef((props: Props, ref) => {
   // Track if this is the initial mount - only use hasTVPreferredFocus on first render
   const isInitialMount = useRef(true);
-  const [, forceUpdate] = useState(0);
+  const [isFocused, setIsFocused] = useState(false);
 
   const handleFocusChange = (focused: boolean) => {
     // After first focus event, disable hasTVPreferredFocus to allow normal navigation
     if (isInitialMount.current) {
       isInitialMount.current = false;
-      forceUpdate(n => n + 1);
     }
+    setIsFocused(focused);
     // Expand sidebar when NavItem receives focus (user navigated left to sidebar)
     if (focused) {
       props.setExpanded(true);
@@ -52,12 +52,14 @@ export const NavItem = React.forwardRef((props: Props, ref) => {
         props.setExpanded(false);
         if (props.onPress) props.onPress();
       }}
-      // Add accent background when selected and slightly rounded corners
+      // Add accent background when selected and clear focus ring when focused
       style={{
         marginTop: DimensionHelper.wp("1%"),
         marginHorizontal: DimensionHelper.wp("1%"),
         paddingVertical: 10,
         borderRadius: 10,
+        borderWidth: 2,
+        borderColor: isFocused ? Colors.primary : "transparent",
         overflow: "hidden",
         alignSelf: "stretch",
         backgroundColor: props.selected

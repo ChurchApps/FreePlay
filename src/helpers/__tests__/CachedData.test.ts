@@ -102,6 +102,16 @@ describe("CachedData async storage", () => {
     await AsyncStorage.setItem("bad", "{not json");
     assert.equal(await CachedData.getAsyncStorage("bad"), null);
   });
+
+  it("loads and persists the showSlideTitles setting with a default fallback", async () => {
+    await AsyncStorage.removeItem("showSlideTitles");
+    assert.equal(await CachedData.loadShowSlideTitles(false), false);
+    assert.equal(await CachedData.loadShowSlideTitles(true), true);
+    await CachedData.setShowSlideTitles(true);
+    assert.equal(CachedData.showSlideTitles, true);
+    CachedData.showSlideTitles = false;
+    assert.equal(await CachedData.loadShowSlideTitles(false), true);
+  });
 });
 
 describe("CachedData.prefetch", () => {

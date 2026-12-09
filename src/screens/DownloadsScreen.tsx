@@ -5,8 +5,7 @@ import Icon from "react-native-vector-icons/MaterialIcons";
 import { DimensionHelper } from "../helpers/DimensionHelper";
 import { DownloadedItemInterface } from "../interfaces";
 import { CachedData, Styles, Colors, DownloadIndex, StorageManager } from "../helpers";
-import { PlayerHelper } from "../helpers/PlayerHelper";
-import { MenuHeader, EmptyState, SkeletonCard } from "../components";
+import { MenuHeader, EmptyState, SkeletonCard, SectionTutorial } from "../components";
 
 type Props = {
   navigateTo(page: string, data?: any): void;
@@ -51,7 +50,6 @@ export const DownloadsScreen = (props: Props) => {
     CachedData.messageFiles = entry.messageFiles;
     CachedData.setAsyncStorage("messageFiles", entry.messageFiles);
     StorageManager.touchEntry(entry.downloadKey);
-    PlayerHelper.pendingPause = false;
     props.navigateTo("player", { downloadedLesson: true });
   };
 
@@ -156,6 +154,7 @@ export const DownloadsScreen = (props: Props) => {
       <View style={{ ...Styles.menuWrapper, flex: 90 }}>
         {getCards()}
       </View>
+      <SectionTutorial section="downloads" visible={!props.sidebarExpanded} />
     </View>
   );
 };

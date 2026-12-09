@@ -37,3 +37,30 @@ describe("PlayerHelper.manualSlideSeconds", () => {
     assert.equal(PlayerHelper.manualSlideSeconds({ url: "https://x/slide.png", seconds: 8, loopVideo: true } as any), 8);
   });
 });
+
+describe("PlayerHelper.remoteAction", () => {
+  it("handles playPause, dedicated pause/play keys, and select for Google TV remotes", () => {
+    assert.equal(PlayerHelper.remoteAction("playPause"), "playPause");
+    assert.equal(PlayerHelper.remoteAction("select"), "playPause");
+    assert.equal(PlayerHelper.remoteAction("pause"), "pause");
+    assert.equal(PlayerHelper.remoteAction("play"), "play");
+  });
+
+  it("ignores ACTION_DOWN (0) events so presses never double-toggle", () => {
+    assert.equal(PlayerHelper.remoteAction("select", 0), null);
+    assert.equal(PlayerHelper.remoteAction("playPause", 0), null);
+    assert.equal(PlayerHelper.remoteAction("pause", 0), null);
+    assert.equal(PlayerHelper.remoteAction("playPause", 1), "playPause");
+    assert.equal(PlayerHelper.remoteAction("pause", 1), "pause");
+  });
+
+  it("maps navigation and seek keys", () => {
+    assert.equal(PlayerHelper.remoteAction("right"), "next");
+    assert.equal(PlayerHelper.remoteAction("left"), "previous");
+    assert.equal(PlayerHelper.remoteAction("fastForward"), "seekForward");
+    assert.equal(PlayerHelper.remoteAction("rewind"), "seekBack");
+    assert.equal(PlayerHelper.remoteAction("up"), "overview");
+    assert.equal(PlayerHelper.remoteAction("down"), "back");
+    assert.equal(PlayerHelper.remoteAction("unknown"), null);
+  });
+});

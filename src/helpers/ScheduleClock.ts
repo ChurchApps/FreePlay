@@ -8,7 +8,7 @@ export interface ScheduleSlot {
 }
 
 export type ScheduleStep = { index: number } | { hold: true } | { finished: true };
-export type RemoteAction = "panel" | "overview" | "playPause" | "next" | "previous" | "seekForward" | "seekBack";
+export type RemoteAction = "panel" | "overview" | "playPause" | "pause" | "play" | "next" | "previous" | "seekForward" | "seekBack";
 
 const time = (iso: string) => Date.parse(iso);
 const NO_ITEMS: ScheduleItem[] = [];
@@ -74,13 +74,15 @@ export class ScheduleClock {
   }
 
   // The slide overview handles its own focus, so the player ignores the remote while it is open.
-  static remoteAction(eventType: string, panelVisible: boolean, overviewVisible = false): RemoteAction | null {
-    if (overviewVisible) return null;
+  static remoteAction(eventType: string, panelVisible: boolean, overviewVisible = false, eventKeyAction?: number): RemoteAction | null {
+    if (eventKeyAction === 0 || overviewVisible) return null;
     if (panelVisible) return "panel";
     switch (eventType) {
       case "select": return "panel";
       case "up": return "overview";
       case "playPause": return "playPause";
+      case "pause": return "pause";
+      case "play": return "play";
       case "right": return "next";
       case "left": return "previous";
       case "fastForward": return "seekForward";

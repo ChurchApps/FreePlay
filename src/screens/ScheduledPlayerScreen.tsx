@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useReducer, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { View, Text, Pressable, TouchableHighlight, BackHandler, ActivityIndicator, HWEvent, useTVEventHandler } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useKeepAwake } from "expo-keep-awake";
@@ -9,7 +9,7 @@ import { DimensionHelper } from "../helpers/DimensionHelper";
 import { PlayerHelper } from "../helpers/PlayerHelper";
 import { SoundHelper } from "../helpers/SoundHelper";
 import { MessageFileInterface } from "../interfaces";
-import { Message, PlayerErrorBoundary, SelectMessage } from "../components";
+import { Message, PlayerErrorBoundary, SelectMessage, SlideTitleToast, SectionTutorial } from "../components";
 import type { MessageHandle } from "../components/Message";
 import type { ScheduleSlot } from "../helpers/ScheduleClock";
 
@@ -143,6 +143,15 @@ export const ScheduledPlayerScreen = (props: Props) => {
     setPanelVisible(true);
   };
 
+  const setPausedState = (nextPaused: boolean) => {
+    if (indexRef.current < 0) return;
+    setPaused(prev => {
+      if (prev === nextPaused) return prev;
+      SoundHelper.playClick();
+      return nextPaused;
+    });
+  };
+
   const togglePause = () => {
     if (indexRef.current < 0) return;
     SoundHelper.playClick();
@@ -191,17 +200,23 @@ export const ScheduledPlayerScreen = (props: Props) => {
     durationRef.current = data.playableDuration;
   };
 
-  useTVEventHandler((evt: HWEvent) => {
-    switch (ScheduleClock.remoteAction(evt.eventType, panelVisibleRef.current, overviewVisibleRef.current)) {
+  const handleRemoteEvent = (evt: HWEvent) => {
+    switch (ScheduleClock.remoteAction(evt.eventType, panelVisibleRef.current, overviewVisibleRef.current, evt.eventKeyAction)) {
       case "panel": showPanel(); break;
       case "overview": showOverview(); break;
       case "playPause": togglePause(); break;
+      case "pause": setPausedState(true); break;
+      case "play": setPausedState(false); break;
       case "next": skip(1); break;
       case "previous": skip(-1); break;
       case "seekForward": seek(SEEK_SECONDS); break;
       case "seekBack": seek(-SEEK_SECONDS); break;
     }
-  });
+  };
+  const tvEventRef = useRef(handleRemoteEvent);
+  tvEventRef.current = handleRemoteEvent;
+  const stableTvEventHandler = useCallback((evt: HWEvent) => { tvEventRef.current(evt); }, []);
+  useTVEventHandler(stableTvEventHandler);
 
   useEffect(() => {
     tick();
@@ -328,6 +343,15 @@ export const ScheduledPlayerScreen = (props: Props) => {
       <PlayerErrorBoundary onBack={showPanel}>
         {ScheduleClock.showPlayer(!!file, overviewVisible) ? <Message ref={messageRef} key={slot.key + "|" + cycle} file={file!} downloaded={false} paused={paused} onProgress={handleProgress} onEnd={advance} onError={handleError} /> : !file && placeholder()}
       </PlayerErrorBoundary>
+
+      <SlideTitleToast
+        title={file?.name}
+        triggerKey={`${slot.key}|${index}|${cycle}`}
+        enabled={CachedData.showSlideTitles}
+        visible={!panelVisible && !overviewVisible}
+      />
+
+      <SectionTutorial section="scheduledPlayer" visible={!panelVisible && !overviewVisible} />
 
       {paused && file && (
         <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0, 0, 0, 0.5)" }} testID="scheduled-player-paused">

@@ -2,10 +2,10 @@
 import React, { useRef, useEffect, useState } from "react";
 import { View, Text, Animated, Easing } from "react-native";
 import { useTranslation } from "react-i18next";
-import { CachedData, Styles, Colors, Typography, PlanSync, ScheduleSync } from "../helpers";
+import { CachedData, Styles, Colors, Typography, PlanSync, ScheduleSync, TutorialHelper } from "../helpers";
 import { ProviderAuthHelper, ProviderSettingsHelper, ProviderSyncHelper, AnnouncementsHelper } from "../helpers";
 import { getFreePlayProviders, getProvider } from "../providers";
-import { isLocked, lockedProviderId } from "../branding";
+import { Branding, isLocked, lockedProviderId } from "../branding";
 import SoundPlayer from "react-native-sound-player";
 import { FreePlayLogo } from "../components";
 
@@ -29,6 +29,8 @@ export const SplashScreen = (props: Props) => {
     await ProviderSettingsHelper.loadAll();
     await AnnouncementsHelper.load();
     await ScheduleSync.load();
+    await CachedData.loadShowSlideTitles((Branding as { showSlideTitles?: boolean }).showSlideTitles ?? false);
+    await TutorialHelper.load();
     if (CachedData.providerId && CachedData.pairingData) {
       const provider = getProvider(CachedData.providerId);
       provider?.setPairingData?.(CachedData.pairingData);

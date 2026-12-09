@@ -49,7 +49,7 @@ mock.module("../../helpers", {
     AnnouncementsHelper: {}
   }
 });
-mock.module("../../components", { exports: { MenuHeader: "MenuHeader", SkeletonCard: "SkeletonCard", EmptyState: "EmptyState" } });
+mock.module("../../components", { exports: { MenuHeader: "MenuHeader", SkeletonCard: "SkeletonCard", EmptyState: "EmptyState", SectionTutorial: "SectionTutorial" } });
 mock.module("../../providers", { exports: { getProvider: () => ({ name: "Test Provider", logos: { dark: "" }, requiresAuth: true, authTypes: ["device_flow"] }) } });
 
 const { default: React } = await import("react");

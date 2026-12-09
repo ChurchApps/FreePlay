@@ -14,7 +14,7 @@ import LinearGradient from "react-native-linear-gradient";
 import { SvgUri } from "react-native-svg";
 import { DimensionHelper } from "../helpers/DimensionHelper";
 import { Styles, CachedData, ProviderAuthHelper, ProviderSettingsHelper, ProviderSyncHelper, Colors, Typography, PlanSync, ScheduleSync } from "../helpers";
-import { MenuHeader, SkeletonCard } from "../components";
+import { MenuHeader, SkeletonCard, SectionTutorial } from "../components";
 import { getProvider, getFreePlayProviders, onProvidersChanged } from "../providers";
 import { isLocked } from "../branding";
 import { ProviderInfo } from "../interfaces";
@@ -414,6 +414,7 @@ export const ProvidersScreen = (props: Props) => {
         </Text>
       </View>
       <View style={{ ...Styles.menuWrapper, flex: 90 }}>{getCards()}</View>
+      <SectionTutorial section="providers" visible={!props.sidebarExpanded} />
     </View>
   );
 };
