@@ -17,7 +17,7 @@ type Props = { navigateTo(page: string, data?: any): void; };
 
 const PANEL_SECONDS = 8;
 const SEEK_SECONDS = 10;
-const RESYNC_MINUTES = 5;
+const HEARTBEAT_MINUTES = 5;
 
 const formatTime = (iso: string, timeZone?: string) => {
   const options: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" };
@@ -230,7 +230,7 @@ export const ScheduledPlayerScreen = (props: Props) => {
   useEffect(() => {
     tick();
     const clock = setInterval(tick, 1000);
-    const resync = setInterval(() => ScheduleSync.sync(), RESYNC_MINUTES * 60 * 1000);
+    const heartbeat = setInterval(() => ScheduleSync.heartbeat(), HEARTBEAT_MINUTES * 60 * 1000);
     const unsubscribe = ScheduleSync.subscribe(() => {
       if (!ScheduleSync.isScheduled()) {
         const target = ScheduleSync.switchTarget;
@@ -248,7 +248,7 @@ export const ScheduledPlayerScreen = (props: Props) => {
     });
     return () => {
       clearInterval(clock);
-      clearInterval(resync);
+      clearInterval(heartbeat);
       unsubscribe();
       backHandler.remove();
       if (panelTimer.current) clearTimeout(panelTimer.current);

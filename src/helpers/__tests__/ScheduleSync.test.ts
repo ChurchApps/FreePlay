@@ -60,3 +60,125 @@ it("leaves schedule cleanly without unpairing when admin switches device to manu
   assert.equal(ScheduleSync.isScheduled(), false);
   assert.deepEqual(ScheduleSync.switchTarget, { page: "providers" });
 });
+
+it("heartbeat skips manifest fetch when configHash is unchanged and within 4 hours", async () => {
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G", configHash: "hash1" }));
+  ScheduleSync.nowPlaying = null;
+  await ScheduleSync.sync();
+  clearCalls(ApiHelper);
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G", configHash: "hash1" }));
+
+  await ScheduleSync.heartbeat();
+  assert.equal(ApiHelper.post.mock.callCount(), 1);
+  assert.equal(ApiHelper.getAnonymous.mock.callCount(), 0);
+  const statusBody = ApiHelper.post.mock.calls[0]?.arguments[1] as any;
+  assert.equal(statusBody.idle, true);
+});
+
+it("heartbeat triggers manifest sync immediately when configHash or screen group changes", async () => {
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G", configHash: "hash1" }));
+  await ScheduleSync.sync();
+  clearCalls(ApiHelper);
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => manifest);
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G2", configHash: "hash2" }));
+
+  await ScheduleSync.heartbeat();
+  assert.equal(ScheduleSync.screenGroupId, "G2");
+  assert.equal(ScheduleSync.lastConfigHash, "hash2");
+  assert.equal(ApiHelper.getAnonymous.mock.callCount(), 1);
+  assert.equal(ApiHelper.getAnonymous.mock.calls[0]?.arguments[0], "/screens/manifest/dev1");
+});
+
+it("heartbeat triggers manifest sync after 4-hour refresh window even when configHash matches", async () => {
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G", configHash: "hash1" }));
+  await ScheduleSync.sync();
+  ScheduleSync.lastManifestSync = Date.now() - ScheduleSync.MANIFEST_SYNC_MS - 1000;
+  clearCalls(ApiHelper);
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => manifest);
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G", configHash: "hash1" }));
+
+  await ScheduleSync.heartbeat();
+  assert.equal(ApiHelper.getAnonymous.mock.callCount(), 1);
+});
+
+it("heartbeat triggers manifest sync when files are missing", async () => {
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G", configHash: "hash1" }));
+  await ScheduleSync.sync();
+  ScheduleSync.missing = ["04-kids-church.png"];
+  clearCalls(ApiHelper);
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => manifest);
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G", configHash: "hash1" }));
+
+  await ScheduleSync.heartbeat();
+  assert.equal(ApiHelper.getAnonymous.mock.callCount(), 1);
+});
+
+it("heartbeat leaves schedule cleanly when admin switches device to manual mode", async () => {
+  CachedData.connectedProviders = [];
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "b1church", contentId: "", configHash: null }));
+  ApiHelper.getAnonymous.mock.mockImplementation(async (path: string) => {
+    if (path.startsWith("/devices/status/")) return { paired: true, contentType: "b1church", contentId: "" };
+    return null;
+  });
+
+  await ScheduleSync.heartbeat();
+  assert.equal(ScheduleSync.isScheduled(), false);
+  assert.deepEqual(ScheduleSync.switchTarget, { page: "providers" });
+});
+
+it("heartbeat unpairs cleanly when status returns 401 and device is unpaired", async () => {
+  ApiHelper.post.mock.mockImplementation(async () => { throw new Error("401"); });
+  ApiHelper.getAnonymous.mock.mockImplementation(async (path: string) => {
+    if (path.startsWith("/devices/status/")) return { paired: false };
+    return null;
+  });
+
+  await ScheduleSync.heartbeat();
+  assert.equal(ScheduleSync.isScheduled(), false);
+  assert.equal(ScheduleSync.switchTarget, null);
+});
+
+it("heartbeat falls back to full sync against an older Api that omits configHash", async () => {
+  ApiHelper.post.mock.mockImplementation(async () => ({}));
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => manifest);
+
+  await ScheduleSync.heartbeat();
+  assert.equal(ApiHelper.getAnonymous.mock.callCount(), 1);
+});
+
+it("heartbeat triggers manifest sync after 15 minutes when actively playing a providerFolder group, but waits 4 hours when idle", async () => {
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G", configHash: "hash1", hasProviderFolder: true }));
+  await ScheduleSync.sync();
+
+  // Idle (nothing playing, no upcoming occurrence): 20 min elapsed should NOT re-fetch manifest.
+  ScheduleSync.nowPlaying = null;
+  ScheduleSync.lastManifestSync = Date.now() - ScheduleSync.PROVIDER_FOLDER_SYNC_MS - 5 * 60 * 1000;
+  clearCalls(ApiHelper);
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => manifest);
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G", configHash: "hash1", hasProviderFolder: true }));
+  await ScheduleSync.heartbeat();
+  assert.equal(ApiHelper.getAnonymous.mock.callCount(), 0);
+
+  // Actively playing with hasProviderFolder: 20 min elapsed SHOULD re-fetch manifest.
+  ScheduleSync.nowPlaying = { occurrenceId: null, cacheKey: "kids-04", title: "04-kids-church.png" };
+  clearCalls(ApiHelper);
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => manifest);
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G", configHash: "hash1", hasProviderFolder: true }));
+  await ScheduleSync.heartbeat();
+  assert.equal(ApiHelper.getAnonymous.mock.callCount(), 1);
+  ScheduleSync.nowPlaying = null;
+});
+
+it("syncOnWake throttles within cooldown and syncs once cooldown has passed", async () => {
+  ApiHelper.post.mock.mockImplementation(async () => ({ contentType: "freeplayScreen", contentId: "G", configHash: "hash1" }));
+  await ScheduleSync.sync();
+  clearCalls(ApiHelper);
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => manifest);
+
+  await ScheduleSync.syncOnWake();
+  assert.equal(ApiHelper.getAnonymous.mock.callCount(), 0);
+
+  ScheduleSync.lastManifestSync = Date.now() - ScheduleSync.WAKE_SYNC_COOLDOWN_MS - 1000;
+  await ScheduleSync.syncOnWake();
+  assert.equal(ApiHelper.getAnonymous.mock.callCount(), 1);
+});
