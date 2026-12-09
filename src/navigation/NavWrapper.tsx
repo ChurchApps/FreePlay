@@ -35,6 +35,7 @@ export const NavWrapper = (props: Props) => {
 
   const fullScreenModeScreens = ["planDownload"];
   const isFullScreenMode = fullScreenModeScreens.includes(CachedData.currentScreen);
+  const sidebarHidden = isFullScreenMode && !props.sidebarExpanded;
 
   const getTargetWidth = () => {
     if (props.sidebarExpanded) return 22;
@@ -76,11 +77,10 @@ export const NavWrapper = (props: Props) => {
 
   // Wrapper for sidebarState that respects navigation/loading state
   const handleSidebarExpand = (state: boolean) => {
-    // Don't auto-expand via focus on content browser screen or while loading
+    // Don't auto-expand via focus while loading or right after collapsing
     if (state && (
       recentlyCollapsed.current ||
-      CachedData.preventSidebarExpand ||
-      CachedData.currentScreen === "contentBrowser"
+      CachedData.preventSidebarExpand
     )) return;
     props.sidebarState(state);
   };
@@ -99,8 +99,9 @@ export const NavWrapper = (props: Props) => {
     if (isRight && props.sidebarExpanded) {
       props.sidebarState(false);
     }
-    // Explicitly handle LEFT navigation to open sidebar
-    if (isLeft && !props.sidebarExpanded) {
+    // Only force-open on LEFT when the sidebar is completely unmounted (full-screen mode like planDownload);
+    // otherwise let Android TV's focus move naturally across grid columns and expand via NavItem.onFocus.
+    if (isLeft && sidebarHidden) {
       props.sidebarState(true);
     }
   };
@@ -250,8 +251,6 @@ export const NavWrapper = (props: Props) => {
       </View>
     </View>
   );
-
-  const sidebarHidden = isFullScreenMode && !props.sidebarExpanded;
 
   // Accent line opacity: visible when collapsed, hidden when expanded or fully hidden
   const accentOpacity = useRef(new Animated.Value(props.sidebarExpanded ? 0 : 1)).current;

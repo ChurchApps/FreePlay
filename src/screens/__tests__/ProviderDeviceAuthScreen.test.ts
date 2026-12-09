@@ -109,4 +109,18 @@ describe("ProviderDeviceAuthScreen code layout (issue #1305)", () => {
     const column = find(tree, (n) => n.type === "Animated.View" && style(n).justifyContent === "center")!.pop()!;
     assert.ok(height(column) <= SCREEN_HEIGHT * 0.95);
   });
+
+  it("balances the QR code alongside a compact pairing code", () => {
+    const tree = expand(renderCodeState());
+    const qrPath = find(tree, (n) => n.type === "QRCode")!;
+    const codePath = find(tree, (n) => n.props.testID === "provider-device-auth-user-code")!;
+    const qrNode = qrPath[qrPath.length - 1];
+    const codeCharText = find(codePath[codePath.length - 1], (n) => n.type === "Text" && text(n) === "A")!.pop()!;
+    assert.ok(qrNode.props.size >= 300, `expected QR code >= 300px, got ${qrNode.props.size}`);
+    assert.ok(style(codeCharText).fontSize <= 90, `expected compact code fontSize <= 90px, got ${style(codeCharText).fontSize}`);
+    // QR card and code container sit in the same horizontal row
+    const row = codePath[codePath.length - 2];
+    assert.equal(style(row).flexDirection, "row");
+    assert.ok(qrPath.includes(row));
+  });
 });

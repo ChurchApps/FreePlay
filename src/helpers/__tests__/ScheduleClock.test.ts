@@ -133,6 +133,10 @@ describe("ScheduleClock teacher paced", () => {
 describe("ScheduleClock remote control", () => {
   it("maps the remote the same way the manual player does, with select opening the panel and up the slide overview", () => {
     assert.equal(ScheduleClock.remoteAction("playPause", false), "playPause");
+    assert.equal(ScheduleClock.remoteAction("pause", false), "pause");
+    assert.equal(ScheduleClock.remoteAction("play", false), "play");
+    assert.equal(ScheduleClock.remoteAction("pause", false, false, 0), null);
+    assert.equal(ScheduleClock.remoteAction("playPause", false, false, 1), "playPause");
     assert.equal(ScheduleClock.remoteAction("right", false), "next");
     assert.equal(ScheduleClock.remoteAction("left", false), "previous");
     assert.equal(ScheduleClock.remoteAction("select", false), "panel");

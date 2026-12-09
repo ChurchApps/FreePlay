@@ -17,6 +17,8 @@
   "common": {
     "comingSoon": "Coming Soon",
     "connected": "Connected",
+    "off": "Off",
+    "on": "On",
     "version": "Version"
   },
   "contentBrowser": {
@@ -265,9 +267,66 @@
     "providers": {
       "description": "Connect content providers and choose the announcements folder",
       "label": "Providers"
+    },
+    "slideTitles": {
+      "description": "Briefly show the title when a new slide or video loads",
+      "label": "Show Slide Titles"
+    },
+    "tutorials": {
+      "description": "Show first-time remote control tips again when entering each section",
+      "label": "Reset Tutorials",
+      "resetDone": "Reset"
     }
   },
   "splash": {
     "connecting": "Connecting..."
+  },
+  "tutorial": {
+    "badge": "First-time tip",
+    "contentBrowser": {
+      "back": "Go back or open menu",
+      "navigate": "Browse folders",
+      "open": "Open or play",
+      "title": "Browsing Content"
+    },
+    "downloads": {
+      "back": "Back to settings",
+      "delete": "Delete item",
+      "play": "Play offline",
+      "title": "Saved Downloads"
+    },
+    "keys": {
+      "arrows": "Arrows",
+      "back": "Back",
+      "holdOk": "Hold OK",
+      "left": "Left",
+      "leftRight": "Left / Right",
+      "ok": "OK",
+      "playPause": "Play / Pause",
+      "playPauseOk": "OK / Play-Pause",
+      "rwFf": "RW / FF",
+      "up": "Up"
+    },
+    "player": {
+      "allSlides": "All slides",
+      "exit": "Exit player",
+      "playPause": "Play / Pause",
+      "prevNext": "Prev / Next",
+      "seek": "Seek 10s",
+      "title": "Player Controls"
+    },
+    "providers": {
+      "connect": "Connect or settings",
+      "navigate": "Choose a provider",
+      "sidebar": "Open sidebar",
+      "title": "Getting Started"
+    },
+    "scheduledPlayer": {
+      "allItems": "All items",
+      "menu": "Schedule menu",
+      "playPause": "Play / Pause",
+      "prevNext": "Prev / Next",
+      "title": "Scheduled Playback"
+    }
   }
 }

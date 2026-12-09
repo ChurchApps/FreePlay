@@ -1,12 +1,12 @@
-import React, { useRef } from "react";
-import { HWEvent, BackHandler, useTVEventHandler, Pressable, TextInput, View, StyleSheet, Animated, Dimensions } from "react-native";
+import React, { useCallback, useRef } from "react";
+import { HWEvent, BackHandler, useTVEventHandler, Pressable, Platform, View, StyleSheet, Animated, Dimensions } from "react-native";
 import Icon from "react-native-vector-icons/MaterialIcons";
 import { ContentFolder } from "../interfaces";
 import { CachedData } from "../helpers";
 import { PlayerHelper } from "../helpers/PlayerHelper";
 import { SoundHelper } from "../helpers/SoundHelper";
 import { useKeepAwake } from "expo-keep-awake";
-import { Message, SelectMessage, MessageHandle, PlayerErrorBoundary, SwipeView } from "../components";
+import { Message, SelectMessage, MessageHandle, PlayerErrorBoundary, SwipeView, SlideTitleToast, SectionTutorial } from "../components";
 
 type Props = {
   navigateTo(page: string, data?: any): void;
@@ -29,7 +29,7 @@ export const PlayerScreen = (props: Props) => {
   const showSelectMessageRef = useRef(false);
   const [messageIndex, setMessageIndex] = React.useState(props.providerStartIndex ?? 0);
   const [paused, setPaused] = React.useState(false);
-  const [triggerPauseCheck, setTriggerPauseCheck] = React.useState(0);
+  const pausedRef = useRef(false);
   const [progress, setProgress] = React.useState(0);
 
   const isProviderMedia = !!props.providerId;
@@ -39,9 +39,9 @@ export const PlayerScreen = (props: Props) => {
   const durationRef = useRef(0);
 
   const feedbackAnim = useRef(new Animated.Value(0)).current;
-  const showFeedback = () => {
-
-    if (!paused) {
+  const showFeedback = (nextPaused: boolean) => {
+    feedbackAnim.stopAnimation();
+    if (nextPaused) {
       feedbackAnim.setValue(1);
       return;
     }
@@ -61,34 +61,40 @@ export const PlayerScreen = (props: Props) => {
     };
   };
 
-  const handlePlayPause = () => {
+  const applyPauseState = (nextPaused: boolean) => {
+    if (pausedRef.current === nextPaused) return;
     SoundHelper.playClick();
-    const newPausedState = !paused;
-    setPaused(newPausedState);
-    PlayerHelper.pendingPause = newPausedState;
-    showFeedback();
+    pausedRef.current = nextPaused;
+    setPaused(nextPaused);
+    showFeedback(nextPaused);
 
-    if (newPausedState) stopTimer();
+    if (nextPaused) stopTimer();
     else startTimer();
   };
 
-  const handleRemotePress = async (pendingKey: string) => {
-    if (showSelectMessage) return;
-    switch (pendingKey) {
-      case "right": handleSkipForward(); break;
-      case "fastForward": handleRight(); break;
-      case "left": handleSkipBack(); break;
-      case "rewind": handleLeft(); break;
-      case "up": handleUp(); break;
-      case "previous":
-      case "info":
-      case "down": handleBack(); break;
-      case "select":
+  const handlePlayPause = () => {
+    applyPauseState(!pausedRef.current);
+  };
+
+  const handleRemoteEvent = (evt: HWEvent) => {
+    if (showSelectMessageRef.current) return;
+    switch (PlayerHelper.remoteAction(evt.eventType, evt.eventKeyAction)) {
+      case "next": handleSkipForward(); break;
+      case "seekForward": handleRight(); break;
+      case "previous": handleSkipBack(); break;
+      case "seekBack": handleLeft(); break;
+      case "overview": handleUp(); break;
+      case "back": handleBack(); break;
       case "playPause": handlePlayPause(); break;
+      case "pause": applyPauseState(true); break;
+      case "play": applyPauseState(false); break;
     }
   };
 
-  useTVEventHandler((evt: HWEvent) => { handleRemotePress(evt.eventType); });
+  const tvEventRef = useRef(handleRemoteEvent);
+  tvEventRef.current = handleRemoteEvent;
+  const stableTvEventHandler = useCallback((evt: HWEvent) => { tvEventRef.current(evt); }, []);
+  useTVEventHandler(stableTvEventHandler);
 
   const handleSkipForward = () => { stopTimer(); goForward(); startTimer(); };
   const handleSkipBack = () => { stopTimer(); goBack(); startTimer(); };
@@ -131,9 +137,17 @@ export const PlayerScreen = (props: Props) => {
     }
   };
 
-  const goForward = () => {
-    if (paused) setPaused(false);
+  const resetPause = () => {
+    if (pausedRef.current) {
+      pausedRef.current = false;
+      setPaused(false);
+    }
+    feedbackAnim.stopAnimation();
     feedbackAnim.setValue(0);
+  };
+
+  const goForward = () => {
+    resetPause();
     const files = CachedData.messageFiles;
     if (!files || files.length === 0) {
       handleBack();
@@ -146,8 +160,7 @@ export const PlayerScreen = (props: Props) => {
   };
 
   const goBack = () => {
-    if (paused) setPaused(false);
-    feedbackAnim.setValue(0);
+    resetPause();
     // Guard against null/undefined messageFiles
     if (!CachedData.messageFiles || CachedData.messageFiles.length === 0) {
       handleBack();
@@ -186,21 +199,16 @@ export const PlayerScreen = (props: Props) => {
   };
 
   const handleMessageSelect = (index: number) => {
-    if (paused) setPaused(false);
-    feedbackAnim.setValue(0);
+    resetPause();
     setShowSelectMessage(false);
     setMessageIndex(index);
     startTimer();
   };
 
-  const handlePressablePress = () => {
-    setTriggerPauseCheck(Math.random());
-  };
-
   React.useEffect(init, []);
   React.useEffect(() => { showSelectMessageRef.current = showSelectMessage; }, [showSelectMessage]);
+  React.useEffect(() => { pausedRef.current = paused; }, [paused]);
   React.useEffect(() => { if (!paused) startTimer(); else stopTimer(); }, [messageIndex, paused]);
-  React.useEffect(() => { if (PlayerHelper.pendingPause !== paused) handlePlayPause(); }, [triggerPauseCheck]);
 
   const handleProgress = (data: { currentTime: number, playableDuration: number }) => {
     const { currentTime, playableDuration } = data;
@@ -247,7 +255,13 @@ export const PlayerScreen = (props: Props) => {
   return (
     <PlayerErrorBoundary onBack={handleBack}>
       <SwipeView onSwipeLeft={handleRight} onSwipeRight={handleLeft} onSwipeDown={handleUp} onSwipeUp={handleBack} style={{ flex: 1 }}>
-        <Pressable testID="player-root" onPress={handlePressablePress} style={{ flex: 1 }}>
+        <Pressable
+          testID="player-root"
+          focusable
+          hasTVPreferredFocus={!showSelectMessage}
+          onPress={Platform.isTV ? undefined : handlePlayPause}
+          style={{ flex: 1 }}
+        >
           <Message
             ref={messageRef}
             file={currentFile}
@@ -257,26 +271,34 @@ export const PlayerScreen = (props: Props) => {
             onEnd={handleVideoEnd}
             onError={handleMediaError}
           />
-          <TextInput autoFocus style={{ display: "none" }} showSoftInputOnFocus={false} returnKeyType="none" />
 
-          {currentFileType === "video" && (
-            <Animated.View
-              pointerEvents="none"
-              style={[
-                StyleSheet.absoluteFill,
-                styles.overlayWrapper,
-                { backgroundColor: "rgba(0,0,0,0.5)", opacity: feedbackAnim }
-              ]}
-            >
-              <Pressable style={styles.playPauseButton} onPress={handlePlayPause}>
-                <Icon name={paused ? "play-circle-outline" : "pause-circle-outline"} size={scaleHeight(120)} color="#fff" />
-              </Pressable>
+          <SlideTitleToast
+            title={currentFile?.name}
+            triggerKey={`${messageIndex}|${currentFile?.id || currentFile?.url || ""}`}
+            enabled={CachedData.showSlideTitles}
+            visible={!showSelectMessage}
+          />
 
+          <SectionTutorial section="player" visible={!showSelectMessage} />
+
+          <Animated.View
+            pointerEvents="none"
+            style={[
+              StyleSheet.absoluteFill,
+              styles.overlayWrapper,
+              { backgroundColor: "rgba(0,0,0,0.5)", opacity: feedbackAnim }
+            ]}
+          >
+            <View style={styles.playPauseButton}>
+              <Icon name={paused ? "play-circle-outline" : "pause-circle-outline"} size={scaleHeight(120)} color="#fff" />
+            </View>
+
+            {currentFileType === "video" && (
               <View style={styles.progressContainer}>
                 <View style={[styles.progressBar, { width: `${progress * 100}%` }]} />
               </View>
-            </Animated.View>
-          )}
+            )}
+          </Animated.View>
         </Pressable>
       </SwipeView>
     </PlayerErrorBoundary>

@@ -462,13 +462,13 @@ export const ProviderOAuthScreen = (props: Props) => {
           <View
             style={{
               backgroundColor: "#ffffff",
-              padding: DimensionHelper.wp("1%"),
-              borderRadius: 12,
+              padding: DimensionHelper.wp("1.2%"),
+              borderRadius: 14,
               marginBottom: DimensionHelper.hp("3%")
             }}>
             <QRCode
               value={authUrl}
-              size={DimensionHelper.wp("12%")}
+              size={DimensionHelper.wp("17%")}
               backgroundColor="#ffffff"
               color="#000000"
             />

@@ -112,21 +112,20 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
     return "image";
   };
 
-  const mediaSource = (): { uri: string; headers?: Record<string, string> } | null => {
+  const resolvedSource = React.useMemo((): { uri: string; headers?: Record<string, string> } | null => {
     if (props.downloaded) {
       const localPath = decodeURIComponent(CachedData.getFilePath(sourceUrl, props.file.fileType));
       return { uri: "file://" + localPath };
     }
     if (needsRemoteSource) return remoteSource;
     return sourceUrl ? { uri: sourceUrl } : null;
-  };
+  }, [props.downloaded, sourceUrl, props.file.fileType, needsRemoteSource, remoteSource]);
 
   const getVideo = () => {
-    const source = mediaSource();
-    if (!source) return <View style={{ width: DimensionHelper.wp("100%"), height: DimensionHelper.hp("100%") }} />;
+    if (!resolvedSource) return <View style={{ width: DimensionHelper.wp("100%"), height: DimensionHelper.hp("100%") }} />;
     return (<Video
       ref={videoRef}
-      source={source}
+      source={resolvedSource}
       repeat={props.file.loopVideo}
       resizeMode="cover"
       style={{ width: DimensionHelper.wp("100%"), height: DimensionHelper.hp("100%") }}
@@ -140,14 +139,14 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
       onError={handleVideoError}
       controls={false}
       disableFocus={true}
+      focusable={false}
     />);
   };
 
   const getImage = () => {
-    const source = mediaSource();
-    if (!source) return <View style={{ width: DimensionHelper.wp("100%"), height: DimensionHelper.hp("100%") }} />;
+    if (!resolvedSource) return <View style={{ width: DimensionHelper.wp("100%"), height: DimensionHelper.hp("100%") }} />;
     return (<Image
-      source={source}
+      source={resolvedSource}
       style={{ width: DimensionHelper.wp("100%"), height: DimensionHelper.hp("100%") }}
       onLoad={() => setIsLoading(false)}
       onError={() => handleVideoError({ error: "image load failed" })}
@@ -156,7 +155,7 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
 
   const content = React.useMemo(() => {
     return getMessageType() === "video" ? getVideo() : getImage();
-  }, [props.file, internalPaused, props.downloaded, remoteSource]);
+  }, [props.file, internalPaused, resolvedSource]);
 
   const loadingOverlay = (
     <View style={styles.loadingOverlay}>

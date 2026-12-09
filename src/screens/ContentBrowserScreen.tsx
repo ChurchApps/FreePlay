@@ -20,7 +20,7 @@ import {
   isContentFile
 } from "../interfaces";
 import { Styles, CachedData, ProviderAuthHelper, ProviderSettingsHelper, AnnouncementsHelper, Colors, Typography } from "../helpers";
-import { MenuHeader, SkeletonCard, EmptyState } from "../components";
+import { MenuHeader, SkeletonCard, EmptyState, SectionTutorial } from "../components";
 import { getProvider } from "../providers";
 
 const toMessageFile = (f: ContentFile) => ({
@@ -608,6 +608,7 @@ export const ContentBrowserScreen = (props: Props) => {
         </View>
       )}
       <View style={{ ...Styles.menuWrapper, flex: 90 }}>{getCards()}</View>
+      <SectionTutorial section="contentBrowser" visible={!props.pickAnnouncements && !props.sidebarExpanded} />
       {fetching && (
         <View
           testID="cb-fetching-overlay"

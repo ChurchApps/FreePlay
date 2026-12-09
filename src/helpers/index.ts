@@ -15,3 +15,4 @@ export { PlanSync } from "./PlanSync";
 export { AnnouncementsHelper } from "./AnnouncementsHelper";
 export { ScheduleClock } from "./ScheduleClock";
 export { ScheduleSync } from "./ScheduleSync";
+export { TutorialHelper, type TutorialSection } from "./TutorialHelper";

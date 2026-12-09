@@ -253,11 +253,12 @@ export const PlanPairingScreen = (props: Props) => {
       >
         {t("schedule.instructions")} <Text style={{ color: Colors.primary, fontWeight: "700" }}>{t("schedule.url")}</Text> {t("schedule.instructionsEnd")}
       </Text>
-      <View style={{ flexDirection: "row", alignItems: "center" }}>
-        <View style={{ backgroundColor: "#ffffff", padding: DimensionHelper.wp("1%"), borderRadius: 12, marginRight: DimensionHelper.wp("3.5%") }}>
-          <QRCode value={"https://freeplay.church/pair?code=" + encodeURIComponent(pairingCode)} size={DimensionHelper.wp("12%")} backgroundColor="#ffffff" color="#000000" />
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center" }}>
+        <View style={{ backgroundColor: "#ffffff", padding: DimensionHelper.wp("1.2%"), borderRadius: 14 }}>
+          <QRCode value={"https://freeplay.church/pair?code=" + encodeURIComponent(pairingCode)} size={DimensionHelper.wp("17%")} backgroundColor="#ffffff" color="#000000" />
         </View>
-        <PairingCode code={pairingCode} />
+        <View style={{ width: 1, height: DimensionHelper.hp("22%"), backgroundColor: "rgba(255, 255, 255, 0.14)", marginHorizontal: DimensionHelper.wp("3.5%") }} />
+        <PairingCode code={pairingCode} compact />
       </View>
       {waitingIndicator}
       <Text
