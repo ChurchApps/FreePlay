@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { View, Text, TouchableHighlight, ActivityIndicator, BackHandler, ImageBackground } from "react-native";
 import { useTranslation } from "react-i18next";
 import Icon from "react-native-vector-icons/MaterialIcons";
-import { CachedData, Styles, DownloadIndex, ProviderAuthHelper, StorageManager, Typography } from "../helpers";
+import { CachedData, Styles, DownloadIndex, ProviderAuthHelper, StorageManager, Typography, Utilities } from "../helpers";
 import { Colors } from "../helpers/Styles";
 import { DimensionHelper } from "../helpers/DimensionHelper";
 import { CurrentPlan } from "@churchapps/content-providers";
@@ -38,6 +38,7 @@ export const PlanDownloadScreen = (props: Props) => {
 
   const handleStart = () => {
     StorageManager.touchEntry(downloadKey);
+    Utilities.trackCurriculum(CachedData.providerId, "player");
     props.navigateTo("player");
   };
 

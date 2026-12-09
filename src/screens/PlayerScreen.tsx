@@ -2,7 +2,7 @@ import React, { useCallback, useRef } from "react";
 import { HWEvent, BackHandler, useTVEventHandler, Pressable, Platform, View, StyleSheet, Animated, Dimensions } from "react-native";
 import Icon from "react-native-vector-icons/MaterialIcons";
 import { ContentFolder } from "../interfaces";
-import { CachedData } from "../helpers";
+import { CachedData, Utilities } from "../helpers";
 import { PlayerHelper } from "../helpers/PlayerHelper";
 import { SoundHelper } from "../helpers/SoundHelper";
 import { useKeepAwake } from "expo-keep-awake";
@@ -54,7 +54,7 @@ export const PlayerScreen = (props: Props) => {
   };
 
   const init = () => {
-    // Utilities.trackEvent("Player Screen");
+    Utilities.trackCurriculum(props.providerId, "player");
     const backHandler = BackHandler.addEventListener("hardwareBackPress", () => { handleBack(); return true; });
     return () => {
       backHandler.remove();

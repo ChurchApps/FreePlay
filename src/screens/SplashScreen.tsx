@@ -2,7 +2,7 @@
 import React, { useRef, useEffect, useState } from "react";
 import { View, Text, Animated, Easing } from "react-native";
 import { useTranslation } from "react-i18next";
-import { CachedData, Styles, Colors, Typography, PlanSync, ScheduleSync, TutorialHelper } from "../helpers";
+import { ApiHelper, CachedData, DeviceHelper, Styles, Colors, Typography, PlanSync, ScheduleSync, TutorialHelper, Utilities } from "../helpers";
 import { ProviderAuthHelper, ProviderSettingsHelper, ProviderSyncHelper, AnnouncementsHelper } from "../helpers";
 import { getFreePlayProviders, getProvider } from "../providers";
 import { Branding, isLocked, lockedProviderId } from "../branding";
@@ -46,7 +46,18 @@ export const SplashScreen = (props: Props) => {
       }
     }
     CachedData.connectedProviders = connectedProviders;
+    if (ScheduleSync.isScheduled() || CachedData.providerId) identifyChurch();
     return connectedProviders;
+  };
+
+  // Paired screens tag analytics with their church so curriculum usage can be counted per church.
+  const identifyChurch = async () => {
+    try {
+      const status = await ApiHelper.getAnonymous(`/devices/status/${await DeviceHelper.getDeviceId()}`, "MessagingApi");
+      if (status?.paired) Utilities.setChurch(status.churchId);
+    } catch {
+      // Offline or unreachable: try again next launch.
+    }
   };
 
   const navigate = (connectedProviders: string[]) => {

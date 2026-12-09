@@ -1,6 +1,8 @@
 import { mock } from "node:test";
 
 const logEvent = mock.fn(async () => {});
-const analytics = mock.fn(() => ({ logEvent }));
+const setUserProperty = mock.fn(async () => {});
+const analytics = mock.fn(() => ({ logEvent, setUserProperty }));
 analytics.logEvent = logEvent;
+analytics.setUserProperty = setUserProperty;
 export default analytics;
