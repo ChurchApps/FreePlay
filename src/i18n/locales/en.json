@@ -10,16 +10,17 @@
     "removeConfirmTitle": "Remove {{name}}?",
     "savedHeading": "Added Custom Providers",
     "submit": "Add Provider",
-    "title": "Add a Custom Content Provider",
+    "title": "Add a Custom Provider",
     "urlLabel": "Provider Config JSON URL",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Cancel",
     "comingSoon": "Coming Soon",
     "connected": "Connected",
     "off": "Off",
     "on": "On",
-    "version": "Version"
+    "version": "Version {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Your {{name}} connection has expired",
@@ -33,9 +34,12 @@
     "noContent": "No content available",
     "pairAgain": "Pair Again",
     "pickAnnouncements": "Choose the Announcements Folder",
-    "tryDifferentFolder": "Try Different Folder"
+    "tryDifferentFolder": "This folder is empty. Press Back to choose another."
   },
   "downloads": {
+    "delete": "Delete",
+    "deleteConfirmMessage": "You can download it again later.",
+    "deleteConfirmTitle": "Delete {{name}} from this TV?",
     "header": "Downloads",
     "noDownloads": "No downloads yet"
   },
@@ -54,18 +58,19 @@
   "nav": {
     "announcements": "Announcements",
     "browse": "Browse",
+    "nowPlaying": "Now Playing",
     "plan": "Today's Plan",
     "settings": "Settings"
   },
   "offline": {
     "canPlayDownloaded": "You can still play what was downloaded in advance.",
     "notDownloaded": "Nothing has been downloaded for offline play yet. Please check your connection and try again.",
-    "start": "Start",
+    "start": "Play Downloaded Content",
     "subtitle": "Internet access is currently unavailable",
-    "title": "Offline:"
+    "title": "You're offline"
   },
   "planDownload": {
-    "downloadingItem": "Downloading Item",
+    "downloadingItem": "Downloading item {{current}} of {{total}}",
     "fallbackName": "Service Plan",
     "loadFailed": "The plan could not be loaded.",
     "loadFailedSub": "Make sure a plan is scheduled for this plan type.",
@@ -122,7 +127,7 @@
   },
   "providerDownload": {
     "download": "Download",
-    "downloadingItem": "Downloading Item",
+    "downloadingItem": "Downloading item {{current}} of {{total}}",
     "fallbackTitle": "Content",
     "start": "Start",
     "stream": "Stream"
@@ -137,7 +142,7 @@
     "loadingContent": "Loading your content...",
     "loggingIn": "Logging in...",
     "loginFailed": "Login failed. Check your credentials.",
-    "loginTo": "Login To",
+    "loginTo": "Sign in to {{name}}",
     "missingCredentials": "Please enter email and password",
     "notSupported": "This provider does not support form login",
     "password": "Password",
@@ -189,6 +194,8 @@
       "label": "Auto-Download Today's Lesson"
     },
     "disconnect": "Disconnect",
+    "disconnectConfirmMessage": "This TV stops showing its content, including announcements from it, until you connect again.",
+    "disconnectConfirmTitle": "Disconnect {{name}}?",
     "header": "Provider Settings",
     "library": {
       "description": "Show this provider's content library in the menu",
@@ -206,17 +213,17 @@
     "addProvider": "Add Provider",
     "addProviderSub": "From .json URL",
     "comingSoonAlert": {
-      "message": "Message",
+      "message": "{{name}} isn't available yet.",
       "title": "Coming Soon"
     },
     "custom": "Custom",
     "errorAlert": {
-      "providerNotFound": "Provider Not Found",
+      "providerNotFound": "{{name}} couldn't be found. Try again or restart the app.",
       "title": "Error"
     },
-    "header": "Content Providers",
+    "header": "Providers",
     "notSupported": {
-      "message": "Message",
+      "message": "{{name}} can't be connected on this TV yet.",
       "title": "Not Supported"
     }
   },
@@ -228,36 +235,37 @@
     "instructions": "Scan with your phone, or go to",
     "instructionsEnd": "and enter this code",
     "itemOf": "item {{current}} of {{total}}",
-    "lastChecked": "Manifest #{{rev}} · last checked {{minutes}} min ago",
+    "lastChecked": "Schedule checked {{minutes}} min ago",
     "loading": "Loading schedule...",
     "loadingSchedule": "Loading your schedule...",
     "nextAt": "next: {{title}} at {{time}}",
     "notReady": "Downloading",
-    "nothingScheduled": "Nothing is scheduled right now",
-    "pin": "Pin This Playlist",
+    "nothingScheduled": "Nothing is scheduled right now. Add an event or a default loop to this calendar at freeplay.church.",
+    "pin": "Keep Playing This",
     "readyThrough": "Ready through {{date}}",
     "scheduled": "Scheduled",
-    "secondary": "We'll connect automatically once accepted · expires in {{time}}",
+    "secondary": "Connects as soon as the code is entered · expires in {{time}}",
     "settings": "Settings",
-    "title": "Pair this screen",
-    "unpin": "Unpin Playlist",
+    "title": "Pair this screen to a calendar",
+    "unpin": "Resume Schedule",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Downloading {{count}} of {{total}} files"
   },
   "selectMessage": {
-    "header": "Select a Message",
+    "header": "Jump to an Item",
     "nowPlaying": "NOW PLAYING"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Back to schedule",
       "changeMessage": "Pair this screen to a different calendar, or stop following a schedule. Downloaded files for this calendar are removed.",
-      "changeTitle": "Paired to {{group}}",
+      "changeTitle": "This screen follows {{group}}",
       "description": "Play what's scheduled for this screen at freeplay.church, with no one pressing Start",
       "label": "Pair to a calendar",
       "notPaired": "Not paired",
       "paired": "Paired",
       "repair": "Pair to a different calendar",
+      "unnamed": "a calendar",
       "unpair": "Unpair"
     },
     "downloads": {
@@ -265,7 +273,7 @@
       "label": "Downloads"
     },
     "providers": {
-      "description": "Connect content providers and choose the announcements folder",
+      "description": "Connect providers and choose the announcements folder",
       "label": "Providers"
     },
     "slideTitles": {

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, TouchableHighlight, BackHandler, Image } from "react-native";
+import { Alert, View, Text, TouchableHighlight, BackHandler, Image } from "react-native";
 import { useTranslation } from "react-i18next";
 import Icon from "react-native-vector-icons/MaterialIcons";
 import { SvgUri } from "react-native-svg";
@@ -125,6 +125,22 @@ export const ProviderSettingsScreen = (props: Props) => {
     props.navigateTo(isLocked ? "splash" : "providers");
   };
 
+  const providerName = providerInfo?.name || props.providerId;
+
+  const confirmDisconnect = () => {
+    Alert.alert(t("providerSettings.disconnectConfirmTitle", { name: providerName }), t("providerSettings.disconnectConfirmMessage"), [
+      { text: t("common.cancel"), style: "cancel" },
+      { text: t("providerSettings.disconnect"), style: "destructive", onPress: () => { handleDisconnect(); } }
+    ]);
+  };
+
+  const confirmRemoveCustom = () => {
+    Alert.alert(t("addProvider.removeConfirmTitle", { name: providerName }), t("addProvider.removeConfirmMessage"), [
+      { text: t("common.cancel"), style: "cancel" },
+      { text: t("addProvider.remove"), style: "destructive", onPress: () => { handleRemoveCustom(); } }
+    ]);
+  };
+
   const renderLogo = () => {
     const logo = providerInfo?.logos?.dark;
     if (!logo) return null;
@@ -175,7 +191,7 @@ export const ProviderSettingsScreen = (props: Props) => {
       <TouchableHighlight
         testID="provider-settings-disconnect"
         underlayColor={Colors.pressedBackground}
-        onPress={handleDisconnect}
+        onPress={confirmDisconnect}
         onFocus={() => setFocusedRow("disconnect")}
         onBlur={() => setFocusedRow(prev => (prev === "disconnect" ? null : prev))}
         style={{
@@ -259,7 +275,7 @@ export const ProviderSettingsScreen = (props: Props) => {
           <TouchableHighlight
             testID="provider-settings-remove-custom"
             underlayColor={Colors.pressedBackground}
-            onPress={handleRemoveCustom}
+            onPress={confirmRemoveCustom}
             onFocus={() => setFocusedRow("removeCustom")}
             onBlur={() => setFocusedRow(prev => (prev === "removeCustom" ? null : prev))}
             style={{

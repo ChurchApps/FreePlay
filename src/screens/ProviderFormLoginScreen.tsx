@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Styles, CachedData, ProviderAuthHelper } from "../helpers";
+import { isLocked } from "../branding";
 import { SoundHelper } from "../helpers/SoundHelper";
 import { ContentProviderAuthData } from "../interfaces";
 import { DimensionHelper } from "../helpers/DimensionHelper";
@@ -61,7 +62,8 @@ export const ProviderFormLoginScreen = (props: Props) => {
   }, []);
 
   const handleBack = () => {
-    props.sidebarState(true);
+    if (isLocked) props.sidebarState(true);
+    else props.navigateTo("providers");
   };
 
   const handleLogin = async () => {

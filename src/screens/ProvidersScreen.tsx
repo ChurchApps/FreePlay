@@ -13,7 +13,7 @@ import Icon from "react-native-vector-icons/MaterialIcons";
 import LinearGradient from "react-native-linear-gradient";
 import { SvgUri } from "react-native-svg";
 import { DimensionHelper } from "../helpers/DimensionHelper";
-import { Styles, CachedData, ProviderAuthHelper, ProviderSettingsHelper, ProviderSyncHelper, Colors, Typography, PlanSync, ScheduleSync } from "../helpers";
+import { Styles, CachedData, ProviderAuthHelper, ProviderSettingsHelper, ProviderSyncHelper, Colors, Typography, PlanSync } from "../helpers";
 import { MenuHeader, SkeletonCard, SectionTutorial } from "../components";
 import { getProvider, getFreePlayProviders, onProvidersChanged } from "../providers";
 import { isLocked } from "../branding";
@@ -380,7 +380,7 @@ export const ProvidersScreen = (props: Props) => {
   };
 
   const handleBack = () => {
-    props.navigateTo(ScheduleSync.isScheduled() ? "scheduledPlayer" : "settings");
+    props.navigateTo("settings");
     return true;
   };
 

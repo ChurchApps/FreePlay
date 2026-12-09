@@ -119,7 +119,7 @@ export const ProviderDownloadScreen = (props: Props) => {
         <View style={{ width: DimensionHelper.wp("35%"), height: buttonHeight, marginTop: DimensionHelper.hp("1%"), borderRadius: 5, overflow: "hidden", backgroundColor: Colors.progressBackground, position: "relative" }}>
           <View style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${progress}%`, backgroundColor: Colors.primaryDark, borderRadius: 5 }} />
           <TouchableHighlight style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0, justifyContent: "center", alignItems: "center" }} underlayColor={"rgba(255,255,255,0.1)"}>
-            <Text style={{ ...Styles.smallWhiteText }} numberOfLines={1}>{t("providerDownload.downloadingItem", { current: cachedItems + 1, total: totalItems })}</Text>
+            <Text style={{ ...Styles.smallWhiteText }} numberOfLines={1}>{t("providerDownload.downloadingItem", { current: Math.min(cachedItems + 1, totalItems), total: totalItems })}</Text>
           </TouchableHighlight>
         </View>
       </>

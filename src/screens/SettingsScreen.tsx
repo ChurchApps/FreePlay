@@ -25,7 +25,7 @@ export const SettingsScreen = (props: Props) => {
   }, []);
 
   const calendarValue = ScheduleSync.isScheduled()
-    ? ScheduleSync.manifest?.screenGroupName || t("settings.calendar.paired")
+    ? ScheduleSync.manifest?.screenGroupName || t("settings.calendar.unnamed")
     : t("settings.calendar.notPaired");
 
   const changeCalendar = () => {

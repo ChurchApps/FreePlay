@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Image, View, Text, FlatList, TouchableHighlight, BackHandler } from "react-native";
+import { Alert, Image, View, Text, FlatList, TouchableHighlight, BackHandler } from "react-native";
 import { useTranslation } from "react-i18next";
 import Icon from "react-native-vector-icons/MaterialIcons";
 import { DimensionHelper } from "../helpers/DimensionHelper";
@@ -71,7 +71,12 @@ export const DownloadsScreen = (props: Props) => {
         onFocus={() => { initialFocusSet.current = true; setFocusedKey(entry.downloadKey); }}
         onBlur={() => setFocusedKey(null)}
         hasTVPreferredFocus={!props.sidebarExpanded && data.index === 0 && !initialFocusSet.current}
-        onLongPress={() => { handleDelete(entry); }}
+        onLongPress={() => {
+          Alert.alert(t("downloads.deleteConfirmTitle", { name: entry.title || t("downloads.header") }), t("downloads.deleteConfirmMessage"), [
+            { text: t("common.cancel"), style: "cancel" },
+            { text: t("downloads.delete"), style: "destructive", onPress: () => { handleDelete(entry); } }
+          ]);
+        }}
       >
         <View style={{
           width: "100%",

@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Styles, CachedData, ProviderAuthHelper, Colors, Typography } from "../helpers";
+import { isLocked } from "../branding";
 import { SoundHelper } from "../helpers/SoundHelper";
 import { ApiHelper } from "../helpers/ApiHelper";
 import { createRelaySession, exchangeRelaySession, interpretExchangeBody, oauthRelayErrorKey, readOAuthRelayError, usesServerTokenExchange } from "../helpers/OAuthRelay";
@@ -298,7 +299,8 @@ export const ProviderOAuthScreen = (props: Props) => {
     if (pollTimeoutRef.current) {
       clearTimeout(pollTimeoutRef.current);
     }
-    props.sidebarState(true);
+    if (isLocked) props.sidebarState(true);
+    else props.navigateTo("providers");
   };
 
   useEffect(() => {
