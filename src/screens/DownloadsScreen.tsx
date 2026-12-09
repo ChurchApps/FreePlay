@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import Icon from "react-native-vector-icons/MaterialIcons";
 import { DimensionHelper } from "../helpers/DimensionHelper";
 import { DownloadedItemInterface } from "../interfaces";
-import { CachedData, Styles, Colors, DownloadIndex, StorageManager } from "../helpers";
+import { CachedData, Styles, Colors, DownloadIndex, StorageManager, Utilities } from "../helpers";
 import { MenuHeader, EmptyState, SkeletonCard, SectionTutorial } from "../components";
 
 type Props = {
@@ -50,6 +50,7 @@ export const DownloadsScreen = (props: Props) => {
     CachedData.messageFiles = entry.messageFiles;
     CachedData.setAsyncStorage("messageFiles", entry.messageFiles);
     StorageManager.touchEntry(entry.downloadKey);
+    Utilities.trackCurriculum(entry.providerId, "player");
     props.navigateTo("player", { downloadedLesson: true });
   };
 

@@ -8,6 +8,7 @@ import { DeviceHelper } from "./DeviceHelper";
 import { ProviderAuthHelper } from "./ProviderAuthHelper";
 import { ScheduleClock } from "./ScheduleClock";
 import { StorageManager } from "./StorageManager";
+import { Utilities } from "./Utilities";
 import { getProvider } from "../providers";
 
 const MODE_KEY = "playMode";
@@ -244,6 +245,7 @@ export class ScheduleSync {
     }
 
     const items = this.allItems();
+    for (const providerId of new Set(items.map(i => i.providerId).filter(Boolean))) Utilities.trackCurriculum(providerId, "schedule");
     const beforeCached = this.cached.size;
     if (items.some(i => !this.cached.has(i.cacheKey))) await this.downloadAll(items);
     const downloadedCount = this.cached.size - beforeCached;
@@ -267,6 +269,7 @@ export class ScheduleSync {
       const status = await ApiHelper.getAnonymous(`/devices/status/${deviceId}`, "MessagingApi");
       if (!status) return null;
       if (!status.paired) return "unpaired";
+      Utilities.setChurch(status.churchId);
       if (status.contentType === "freeplayScreen") return null;
       if (status.contentType && status.contentId) {
         CachedData.providerId = status.contentType;

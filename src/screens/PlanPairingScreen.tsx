@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, TouchableHighlight, BackHandler, ActivityIndicator, Animated, Easing, Platform } from "react-native";
 import { useTranslation } from "react-i18next";
-import { ApiHelper, CachedData, DeviceHelper, ScheduleSync, Styles, Colors, Typography } from "../helpers";
+import { ApiHelper, CachedData, DeviceHelper, ScheduleSync, Styles, Colors, Typography, Utilities } from "../helpers";
 import { SoundHelper } from "../helpers/SoundHelper";
 import { DeviceInterface } from "../interfaces";
 import { getProvider } from "../providers";
@@ -124,6 +124,7 @@ export const PlanPairingScreen = (props: Props) => {
         );
 
         console.log("Polling deviceId:", currentDeviceId, "status:", JSON.stringify(status));
+        if (status.paired) Utilities.setChurch(status.churchId);
 
         if (status.paired && status.contentType === "freeplayScreen") {
           await ScheduleSync.setPaired(status.contentId || "");

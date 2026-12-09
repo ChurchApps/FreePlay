@@ -3,16 +3,36 @@ import { CachedData } from "./CachedData";
 
 export class Utilities {
 
+  // providerId -> last day (YYYY-MM-DD) a curriculum_used event was logged, so long-running screens log once a day.
+  private static curriculumLogged = new Map<string, string>();
+
   static async trackEvent(name: string, data?: any) {
     try {
       const props: Record<string, any> = data ? { ...data } : {};
-      if (CachedData.activeProvider) props.provider = CachedData.activeProvider;
+      if (props.provider === undefined && CachedData.activeProvider) props.provider = CachedData.activeProvider;
       await analytics().logEvent(name, props);
     } catch {
       // Silently fail if analytics unavailable
     }
   }
 
+  // Counts which curricula are in use. Report on customEvent:provider_id, joined with customUser:church_id for paired screens.
+  static async trackCurriculum(providerId: string | null | undefined, source: "player" | "schedule") {
+    if (!providerId) return;
+    const today = new Date().toISOString().slice(0, 10);
+    if (Utilities.curriculumLogged.get(providerId) === today) return;
+    Utilities.curriculumLogged.set(providerId, today);
+    await Utilities.trackEvent("curriculum_used", { provider_id: providerId, provider: providerId, source });
+  }
+
+  // Tags this device with the church it is paired to so curriculum usage can be counted per church.
+  static async setChurch(churchId: string | null | undefined) {
+    if (!churchId) return;
+    try {
+      await analytics().setUserProperty("church_id", churchId);
+    } catch {
+      // Silently fail if analytics unavailable
+    }
+  }
+
 }
-
-
