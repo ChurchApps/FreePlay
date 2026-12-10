@@ -41,6 +41,8 @@ export const ProviderDownloadScreen = (props: Props) => {
   // The selected folder is the last in the stack; key by its path so same-named venues under different lessons don't collide
   const selectedFolder = props.folderStack?.[props.folderStack.length - 1];
   const parentFolder = props.folderStack && props.folderStack.length > 1 ? props.folderStack[props.folderStack.length - 2] : undefined;
+  // Only a Lessons.church venue (e.g. "Midweek / Classroom") is named after its parent lesson; add-ons and other providers keep their own title
+  const lessonFolder = selectedFolder?.path?.startsWith("/lessons/") ? parentFolder : undefined;
   const downloadKey = React.useMemo(
     () => DownloadIndex.generateKey("provider", { providerId: props.providerId, title: selectedFolder?.path || props.title || "" }),
     [props.providerId, props.title, selectedFolder?.path]
@@ -151,8 +153,8 @@ export const ProviderDownloadScreen = (props: Props) => {
           downloadKey,
           source: "provider",
           providerId: props.providerId,
-          title: parentFolder?.title || props.title,
-          description: parentFolder ? (selectedFolder?.title || props.title) : props.description,
+          title: lessonFolder?.title || props.title,
+          description: lessonFolder ? (selectedFolder?.title || props.title) : props.description,
           image: getEntryImage(),
           messageFiles: files,
           downloadedAt: Date.now()

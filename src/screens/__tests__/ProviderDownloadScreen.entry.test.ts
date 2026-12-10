@@ -68,7 +68,7 @@ function lessonStack(lesson: string, lessonPath: string) {
   ];
 }
 
-async function download(folderStack: any[]) {
+async function download(folderStack: any[], description?: string) {
   mockAddEntry.mock.resetCalls();
   const leaf = folderStack[folderStack.length - 1];
   const tree: any = (ProviderDownloadScreen as any)({
@@ -76,6 +76,7 @@ async function download(folderStack: any[]) {
     providerId: "lessonschurch",
     coverImage: leaf.thumbnail,
     title: leaf.title,
+    description,
     startIndex: 0,
     folderStack
   });
@@ -108,5 +109,26 @@ describe("ProviderDownloadScreen saved download entry", () => {
     const entry = await download([folder("venue", "Midweek / Classroom", "/venue")]);
     assert.equal(entry.image, undefined);
     assert.equal(entry.title, "Midweek / Classroom");
+  });
+
+  it("keeps an add-on's own title, description and image", async () => {
+    const entry = await download([
+      folder("addons", "Add-Ons", "/addons"),
+      folder("worship", "Worship", "/addons/Worship"),
+      folder("song1", "My Addon", "/addons/Worship/song1", "https://example.com/addon.png")
+    ], "Track");
+    assert.equal(entry.title, "My Addon");
+    assert.equal(entry.description, "Track");
+    assert.equal(entry.image, "https://example.com/addon.png");
+  });
+
+  it("keeps a nested non-lessons folder's own title and falls back to the parent image", async () => {
+    const entry = await download([
+      folder("sermons", "Sermons", "/sermons", "https://example.com/sermons.png"),
+      folder("2024", "2024", "/sermons/2024")
+    ], "Notes");
+    assert.equal(entry.title, "2024");
+    assert.equal(entry.description, "Notes");
+    assert.equal(entry.image, "https://example.com/sermons.png");
   });
 });
