@@ -38,10 +38,24 @@ export const ProviderDownloadScreen = (props: Props) => {
     setCurrentFileProgress(progress);
   };
 
+  // The selected folder is the last in the stack; key by its path so same-named venues under different lessons don't collide
+  const selectedFolder = props.folderStack?.[props.folderStack.length - 1];
+  const parentFolder = props.folderStack && props.folderStack.length > 1 ? props.folderStack[props.folderStack.length - 2] : undefined;
   const downloadKey = React.useMemo(
-    () => DownloadIndex.generateKey("provider", { providerId: props.providerId, title: props.title || "" }),
-    [props.providerId, props.title]
+    () => DownloadIndex.generateKey("provider", { providerId: props.providerId, title: selectedFolder?.path || props.title || "" }),
+    [props.providerId, props.title, selectedFolder?.path]
   );
+
+  // Cover image for the Downloads card: same chain as the background, but never the provider logo
+  const getEntryImage = () => {
+    if (props.coverImage) return props.coverImage;
+    if (props.folderStack) {
+      for (let i = props.folderStack.length - 1; i >= 0; i--) {
+        if (props.folderStack[i].thumbnail) return props.folderStack[i].thumbnail;
+      }
+    }
+    return undefined;
+  };
 
   const handleStart = () => {
     StorageManager.touchEntry(downloadKey);
@@ -137,9 +151,9 @@ export const ProviderDownloadScreen = (props: Props) => {
           downloadKey,
           source: "provider",
           providerId: props.providerId,
-          title: props.title,
-          description: props.description,
-          image: props.coverImage,
+          title: parentFolder?.title || props.title,
+          description: parentFolder ? (selectedFolder?.title || props.title) : props.description,
+          image: getEntryImage(),
           messageFiles: files,
           downloadedAt: Date.now()
         });
@@ -200,14 +214,8 @@ export const ProviderDownloadScreen = (props: Props) => {
 
   // Use cover image, fall back to parent folder image, then provider logo
   const getBackgroundImage = () => {
-    if (props.coverImage) return { uri: props.coverImage, isSvg: false };
-    // Check parent folders for an image (most recent first)
-    if (props.folderStack) {
-      for (let i = props.folderStack.length - 1; i >= 0; i--) {
-        const folder = props.folderStack[i];
-        if (folder.thumbnail) return { uri: folder.thumbnail, isSvg: false };
-      }
-    }
+    const image = getEntryImage();
+    if (image) return { uri: image, isSvg: false };
     const provider = getProvider(props.providerId);
     const logo = provider?.logos?.dark || provider?.logos?.light;
     if (logo) {
