@@ -12,6 +12,7 @@ export const Navigator = () => {
   const [currentData, setCurrentData] = React.useState<any>(null);
   const [dimensions, setDimensions] = React.useState("1,1");
   const [sidebarExpanded, setSidebarState] = React.useState(false);
+  const [, setNavVersion] = React.useState(0);
   const fadeAnim = useRef(new Animated.Value(1)).current;
   const appState = useRef(AppState.currentState as string);
 
@@ -34,6 +35,9 @@ export const Navigator = () => {
     setSidebarState(state);
   };
 
+  // The sidebar reads CachedData while it renders; screens that change what it lists call this so it redraws now.
+  const refreshNav = () => setNavVersion(v => v + 1);
+
   let screen = <></>;
   switch (currentScreen) {
     case "splash": screen = (<SplashScreen navigateTo={handleNavigate} />); break;
@@ -55,7 +59,7 @@ export const Navigator = () => {
     case "providerDownload": screen = (<ProviderDownloadScreen navigateTo={handleNavigate} providerId={currentData?.providerId} coverImage={currentData?.coverImage} title={currentData?.title} description={currentData?.description} startIndex={currentData?.startIndex ?? 0} folderStack={currentData?.folderStack} />); break;
     case "providers": screen = (<ProvidersScreen navigateTo={handleNavigate} sidebarState={sidebarState} sidebarExpanded={sidebarExpanded} />); break;
     case "addProvider": screen = (<AddProviderScreen navigateTo={handleNavigate} sidebarState={sidebarState} sidebarExpanded={sidebarExpanded} />); break;
-    case "providerSettings": screen = (<ProviderSettingsScreen navigateTo={handleNavigate} sidebarState={sidebarState} sidebarExpanded={sidebarExpanded} providerId={currentData?.providerId} />); break;
+    case "providerSettings": screen = (<ProviderSettingsScreen navigateTo={handleNavigate} sidebarState={sidebarState} sidebarExpanded={sidebarExpanded} providerId={currentData?.providerId} refreshNav={refreshNav} />); break;
 
     case "PrivacyPolicy": screen = (<PrivacyPolicyScreen navigateTo={handleNavigate} /> ); break;
   }
