@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Avbryt",
     "comingSoon": "Kommer snart",
     "connected": "Tilkoblet",
+    "off": "Av",
+    "on": "På",
     "version": "Versjon: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Prøv en annen mappe"
   },
   "downloads": {
+    "delete": "Slett",
+    "deleteConfirmMessage": "Du kan laste det ned igjen senere.",
+    "deleteConfirmTitle": "Slette {{name}} fra denne TV-en?",
     "header": "Nedlastinger",
+    "holdToDelete": "Hold inne OK for å slette",
     "noDownloads": "Ingen nedlastinger ennå"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Kunngjøringer",
     "browse": "Bla gjennom",
+    "nowPlaying": "Spilles Nå",
     "plan": "Dagens Plan",
     "settings": "Innstillinger"
   },
@@ -187,6 +195,8 @@
       "label": "Last Ned Dagens Leksjon Automatisk"
     },
     "disconnect": "Koble Fra",
+    "disconnectConfirmMessage": "Denne TV-en slutter å vise innholdet derfra, inkludert kunngjøringer, til du kobler til igjen.",
+    "disconnectConfirmTitle": "Koble fra {{name}}?",
     "header": "Leverandørinnstillinger",
     "library": {
       "description": "Vis denne leverandørens innholdsbibliotek i menyen",
@@ -254,8 +264,8 @@
       "description": "Spill av det som er planlagt for denne skjermen på freeplay.church, uten at noen trenger å trykke Start",
       "label": "Par med en kalender",
       "notPaired": "Ikke paret",
-      "paired": "Paret",
       "repair": "Par med en annen kalender",
+      "unnamed": "en kalender",
       "unpair": "Opphev paring"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Koble til innholdsleverandører og velg mappen for kunngjøringer",
       "label": "Leverandører"
+    },
+    "slideTitles": {
+      "description": "Vis tittelen kort når et nytt lysbilde eller en ny video lastes inn",
+      "label": "Vis Lysbildetitler"
+    },
+    "tutorials": {
+      "description": "Vis tips for fjernkontrollen igjen når du åpner hver del",
+      "label": "Tilbakestill Veiledninger",
+      "resetDone": "Tilbakestilt"
     }
   },
   "splash": {
     "connecting": "Kobler til..."
+  },
+  "tutorial": {
+    "badge": "Første tips",
+    "contentBrowser": {
+      "back": "Tilbake eller åpne menyen",
+      "navigate": "Bla gjennom mapper",
+      "open": "Åpne eller spill av",
+      "title": "Bla Gjennom Innhold"
+    },
+    "downloads": {
+      "back": "Tilbake til innstillinger",
+      "delete": "Slett element",
+      "play": "Spill av frakoblet",
+      "title": "Lagrede Nedlastinger"
+    },
+    "keys": {
+      "arrows": "Piler",
+      "back": "Tilbake",
+      "holdOk": "Hold OK",
+      "left": "Venstre",
+      "leftRight": "Venstre / Høyre",
+      "ok": "OK",
+      "playPause": "Spill av / Pause",
+      "playPauseOk": "OK / Spill av-Pause",
+      "rwFf": "RW / FF",
+      "up": "Opp"
+    },
+    "player": {
+      "allSlides": "Alle lysbilder",
+      "exit": "Avslutt avspilleren",
+      "playPause": "Spill av / Pause",
+      "prevNext": "Forrige / Neste",
+      "seek": "Spol 10 sek",
+      "title": "Avspillerkontroller"
+    },
+    "providers": {
+      "connect": "Koble til eller innstillinger",
+      "navigate": "Velg en leverandør",
+      "sidebar": "Åpne sidefeltet",
+      "title": "Kom i Gang"
+    },
+    "scheduledPlayer": {
+      "allItems": "Alle elementer",
+      "menu": "Planmeny",
+      "playPause": "Spill av / Pause",
+      "prevNext": "Forrige / Neste",
+      "title": "Planlagt Avspilling"
+    }
   }
 }

@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Annuller",
     "comingSoon": "Kommer snart",
     "connected": "Forbundet",
+    "off": "Fra",
+    "on": "Til",
     "version": "Version: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Prøv en anden mappe"
   },
   "downloads": {
+    "delete": "Slet",
+    "deleteConfirmMessage": "Du kan downloade det igen senere.",
+    "deleteConfirmTitle": "Slet {{name}} fra dette tv?",
     "header": "Downloads",
+    "holdToDelete": "Hold OK nede for at slette",
     "noDownloads": "Ingen downloads endnu"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Meddelelser",
     "browse": "Gennemse",
+    "nowPlaying": "Afspilles Nu",
     "plan": "Dagens Plan",
     "settings": "Indstillinger"
   },
@@ -187,6 +195,8 @@
       "label": "Download Automatisk Dagens Lektion"
     },
     "disconnect": "Afbryd",
+    "disconnectConfirmMessage": "Dette tv holder op med at vise indholdet derfra, herunder meddelelser, indtil du forbinder igen.",
+    "disconnectConfirmTitle": "Afbryd forbindelsen til {{name}}?",
     "header": "Udbyderindstillinger",
     "library": {
       "description": "Vis denne udbyders indholdsbibliotek i menuen",
@@ -254,8 +264,8 @@
       "description": "Afspil det, der er planlagt for denne skærm på freeplay.church, uden at nogen skal trykke på Start",
       "label": "Par med en kalender",
       "notPaired": "Ikke parret",
-      "paired": "Parret",
       "repair": "Par med en anden kalender",
+      "unnamed": "en kalender",
       "unpair": "Ophæv parring"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Forbind indholdsudbydere, og vælg mappen til meddelelser",
       "label": "Udbydere"
+    },
+    "slideTitles": {
+      "description": "Vis kortvarigt titlen, når et nyt dias eller en ny video indlæses",
+      "label": "Vis Diastitler"
+    },
+    "tutorials": {
+      "description": "Vis tips til fjernbetjeningen igen, når du åbner hver sektion",
+      "label": "Nulstil Vejledninger",
+      "resetDone": "Nulstillet"
     }
   },
   "splash": {
     "connecting": "Opretter forbindelse..."
+  },
+  "tutorial": {
+    "badge": "Første tip",
+    "contentBrowser": {
+      "back": "Tilbage eller åbn menu",
+      "navigate": "Gennemse mapper",
+      "open": "Åbn eller afspil",
+      "title": "Gennemse Indhold"
+    },
+    "downloads": {
+      "back": "Tilbage til indstillinger",
+      "delete": "Slet element",
+      "play": "Afspil offline",
+      "title": "Gemte Downloads"
+    },
+    "keys": {
+      "arrows": "Pile",
+      "back": "Tilbage",
+      "holdOk": "Hold OK",
+      "left": "Venstre",
+      "leftRight": "Venstre / Højre",
+      "ok": "OK",
+      "playPause": "Afspil / Pause",
+      "playPauseOk": "OK / Afspil-Pause",
+      "rwFf": "RW / FF",
+      "up": "Op"
+    },
+    "player": {
+      "allSlides": "Alle dias",
+      "exit": "Luk afspilleren",
+      "playPause": "Afspil / Pause",
+      "prevNext": "Forrige / Næste",
+      "seek": "Spol 10 sek.",
+      "title": "Afspillerknapper"
+    },
+    "providers": {
+      "connect": "Forbind eller indstillinger",
+      "navigate": "Vælg en udbyder",
+      "sidebar": "Åbn sidepanelet",
+      "title": "Kom i Gang"
+    },
+    "scheduledPlayer": {
+      "allItems": "Alle elementer",
+      "menu": "Programmenu",
+      "playPause": "Afspil / Pause",
+      "prevNext": "Forrige / Næste",
+      "title": "Planlagt Afspilning"
+    }
   }
 }

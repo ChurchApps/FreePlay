@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Peruuta",
     "comingSoon": "Tulossa pian",
     "connected": "Yhdistetty",
+    "off": "Pois",
+    "on": "Päällä",
     "version": "Versio: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Kokeile eri kansiota"
   },
   "downloads": {
+    "delete": "Poista",
+    "deleteConfirmMessage": "Voit ladata sen uudelleen myöhemmin.",
+    "deleteConfirmTitle": "Poistetaanko {{name}} tästä televisiosta?",
     "header": "Lataukset",
+    "holdToDelete": "Poista pitämällä OK painettuna",
     "noDownloads": "Ei vielä latauksia"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Tiedotteet",
     "browse": "Selaa",
+    "nowPlaying": "Nyt Toistossa",
     "plan": "Tämän Päivän Suunnitelma",
     "settings": "Asetukset"
   },
@@ -187,6 +195,8 @@
       "label": "Lataa Päivän Oppitunti Automaattisesti"
     },
     "disconnect": "Katkaise Yhteys",
+    "disconnectConfirmMessage": "Tämä televisio lakkaa näyttämästä sen sisältöä, myös tiedotteita, kunnes yhdistät uudelleen.",
+    "disconnectConfirmTitle": "Katkaistaanko yhteys: {{name}}?",
     "header": "Palveluntarjoajan Asetukset",
     "library": {
       "description": "Näytä tämän palveluntarjoajan sisältökirjasto valikossa",
@@ -254,8 +264,8 @@
       "description": "Toista tälle näytölle freeplay.churchissa ajoitettu sisältö ilman, että kenenkään tarvitsee painaa Aloita",
       "label": "Pariuta kalenteriin",
       "notPaired": "Ei pariutettu",
-      "paired": "Pariutettu",
       "repair": "Pariuta toiseen kalenteriin",
+      "unnamed": "kalenteri",
       "unpair": "Pura pariutus"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Yhdistä sisällöntarjoajat ja valitse tiedotteiden kansio",
       "label": "Tarjoajat"
+    },
+    "slideTitles": {
+      "description": "Näytä otsikko hetken, kun uusi dia tai video latautuu",
+      "label": "Näytä Diojen Otsikot"
+    },
+    "tutorials": {
+      "description": "Näytä kaukosäätimen vinkit uudelleen, kun avaat kunkin osion",
+      "label": "Nollaa Opastukset",
+      "resetDone": "Nollattu"
     }
   },
   "splash": {
     "connecting": "Yhdistetään..."
+  },
+  "tutorial": {
+    "badge": "Ensikäyttäjän vinkki",
+    "contentBrowser": {
+      "back": "Takaisin tai avaa valikko",
+      "navigate": "Selaa kansioita",
+      "open": "Avaa tai toista",
+      "title": "Sisällön Selaaminen"
+    },
+    "downloads": {
+      "back": "Takaisin asetuksiin",
+      "delete": "Poista kohde",
+      "play": "Toista offline-tilassa",
+      "title": "Tallennetut Lataukset"
+    },
+    "keys": {
+      "arrows": "Nuolet",
+      "back": "Takaisin",
+      "holdOk": "Pidä OK painettuna",
+      "left": "Vasen",
+      "leftRight": "Vasen / Oikea",
+      "ok": "OK",
+      "playPause": "Toista / Tauko",
+      "playPauseOk": "OK / Toista-Tauko",
+      "rwFf": "RW / FF",
+      "up": "Ylös"
+    },
+    "player": {
+      "allSlides": "Kaikki diat",
+      "exit": "Poistu soittimesta",
+      "playPause": "Toista / Tauko",
+      "prevNext": "Edellinen / Seuraava",
+      "seek": "Siirry 10 s",
+      "title": "Soittimen Ohjaimet"
+    },
+    "providers": {
+      "connect": "Yhdistä tai asetukset",
+      "navigate": "Valitse palveluntarjoaja",
+      "sidebar": "Avaa sivupalkki",
+      "title": "Aloitus"
+    },
+    "scheduledPlayer": {
+      "allItems": "Kaikki kohteet",
+      "menu": "Aikataulun valikko",
+      "playPause": "Toista / Tauko",
+      "prevNext": "Edellinen / Seuraava",
+      "title": "Ajastettu Toisto"
+    }
   }
 }

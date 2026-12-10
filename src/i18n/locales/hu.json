@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Mégse",
     "comingSoon": "Hamarosan",
     "connected": "Kapcsolódva",
+    "off": "Ki",
+    "on": "Be",
     "version": "Verzió: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Próbálja meg egy másik mappát"
   },
   "downloads": {
+    "delete": "Törlés",
+    "deleteConfirmMessage": "Később újra letöltheti.",
+    "deleteConfirmTitle": "Törli a(z) {{name}} elemet erről a tévéről?",
     "header": "Letöltések",
+    "holdToDelete": "Tartsa lenyomva az OK gombot a törléshez",
     "noDownloads": "Még nincsenek letöltések"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Hirdetések",
     "browse": "Böngészés",
+    "nowPlaying": "Most Játszott",
     "plan": "Mai Terv",
     "settings": "Beállítások"
   },
@@ -187,6 +195,8 @@
       "label": "Mai Lecke Automatikus Letöltése"
     },
     "disconnect": "Kapcsolat Bontása",
+    "disconnectConfirmMessage": "Ez a tévé nem jeleníti meg a tartalmát, beleértve a hirdetéseit sem, amíg újra nem csatlakozik.",
+    "disconnectConfirmTitle": "Leválasztja ezt: {{name}}?",
     "header": "Szolgáltató Beállításai",
     "library": {
       "description": "Mutassa a szolgáltató tartalomkönyvtárát a menüben",
@@ -254,8 +264,8 @@
       "description": "A freeplay.church oldalon erre a képernyőre ütemezett tartalom lejátszása anélkül, hogy bárkinek meg kellene nyomnia a Start gombot",
       "label": "Párosítás naptárral",
       "notPaired": "Nincs párosítva",
-      "paired": "Párosítva",
       "repair": "Párosítás másik naptárral",
+      "unnamed": "egy naptár",
       "unpair": "Párosítás bontása"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Tartalomszolgáltatók csatlakoztatása és a hirdetések mappájának kiválasztása",
       "label": "Szolgáltatók"
+    },
+    "slideTitles": {
+      "description": "Röviden jelenítse meg a címet, amikor új dia vagy videó töltődik be",
+      "label": "Diacímek Megjelenítése"
+    },
+    "tutorials": {
+      "description": "A távirányító-tippek újbóli megjelenítése az egyes részek megnyitásakor",
+      "label": "Útmutatók Visszaállítása",
+      "resetDone": "Visszaállítva"
     }
   },
   "splash": {
     "connecting": "Csatlakozás..."
+  },
+  "tutorial": {
+    "badge": "Kezdő tipp",
+    "contentBrowser": {
+      "back": "Vissza vagy menü megnyitása",
+      "navigate": "Mappák böngészése",
+      "open": "Megnyitás vagy lejátszás",
+      "title": "Tartalom Böngészése"
+    },
+    "downloads": {
+      "back": "Vissza a beállításokhoz",
+      "delete": "Elem törlése",
+      "play": "Lejátszás offline",
+      "title": "Mentett Letöltések"
+    },
+    "keys": {
+      "arrows": "Nyilak",
+      "back": "Vissza",
+      "holdOk": "OK lenyomva tartása",
+      "left": "Balra",
+      "leftRight": "Balra / Jobbra",
+      "ok": "OK",
+      "playPause": "Lejátszás / Szünet",
+      "playPauseOk": "OK / Lejátszás-Szünet",
+      "rwFf": "RW / FF",
+      "up": "Fel"
+    },
+    "player": {
+      "allSlides": "Összes dia",
+      "exit": "Kilépés a lejátszóból",
+      "playPause": "Lejátszás / Szünet",
+      "prevNext": "Előző / Következő",
+      "seek": "Ugrás 10 mp-et",
+      "title": "Lejátszó Vezérlői"
+    },
+    "providers": {
+      "connect": "Csatlakozás vagy beállítások",
+      "navigate": "Szolgáltató kiválasztása",
+      "sidebar": "Oldalsáv megnyitása",
+      "title": "Első Lépések"
+    },
+    "scheduledPlayer": {
+      "allItems": "Összes elem",
+      "menu": "Ütemezés menü",
+      "playPause": "Lejátszás / Szünet",
+      "prevNext": "Előző / Következő",
+      "title": "Ütemezett Lejátszás"
+    }
   }
 }

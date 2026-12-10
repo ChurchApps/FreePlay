@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Kanselahin",
     "comingSoon": "Malapit Nang Dumating",
     "connected": "Nakakonekta",
+    "off": "Naka-off",
+    "on": "Naka-on",
     "version": "Bersyon: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Subukan ang ibang folder"
   },
   "downloads": {
+    "delete": "Burahin",
+    "deleteConfirmMessage": "Maaari mo itong i-download muli mamaya.",
+    "deleteConfirmTitle": "Burahin ang {{name}} sa TV na ito?",
     "header": "Mga Download",
+    "holdToDelete": "Pindutin nang matagal ang OK para burahin",
     "noDownloads": "Wala pang mga download"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Mga Anunsyo",
     "browse": "Mag-browse",
+    "nowPlaying": "Kasalukuyang Pinapatugtog",
     "plan": "Plano Ngayong Araw",
     "settings": "Mga Setting"
   },
@@ -187,6 +195,8 @@
       "label": "Awtomatikong I-download ang Aralin Ngayong Araw"
     },
     "disconnect": "Idiskonekta",
+    "disconnectConfirmMessage": "Hihinto ang TV na ito sa pagpapakita ng nilalaman nito, kasama ang mga anunsyo nito, hanggang kumonekta ka muli.",
+    "disconnectConfirmTitle": "Idiskonekta ang {{name}}?",
     "header": "Mga Setting ng Provider",
     "library": {
       "description": "Ipakita ang library ng nilalaman ng provider na ito sa menu",
@@ -254,8 +264,8 @@
       "description": "I-play ang naka-iskedyul para sa screen na ito sa freeplay.church, nang walang kailangang pumindot ng Start",
       "label": "I-pair sa isang kalendaryo",
       "notPaired": "Hindi naka-pair",
-      "paired": "Naka-pair",
       "repair": "I-pair sa ibang kalendaryo",
+      "unnamed": "isang kalendaryo",
       "unpair": "I-unpair"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Ikonekta ang mga content provider at piliin ang folder ng mga anunsyo",
       "label": "Mga Provider"
+    },
+    "slideTitles": {
+      "description": "Ipakita sandali ang pamagat kapag may bagong slide o video na nag-load",
+      "label": "Ipakita ang mga Pamagat ng Slide"
+    },
+    "tutorials": {
+      "description": "Ipakita muli ang mga tip sa remote control kapag pumapasok sa bawat seksyon",
+      "label": "I-reset ang mga Tutorial",
+      "resetDone": "Na-reset"
     }
   },
   "splash": {
     "connecting": "Kumokonekta..."
+  },
+  "tutorial": {
+    "badge": "Tip para sa unang beses",
+    "contentBrowser": {
+      "back": "Bumalik o buksan ang menu",
+      "navigate": "Mag-browse ng mga folder",
+      "open": "Buksan o i-play",
+      "title": "Pag-browse ng Nilalaman"
+    },
+    "downloads": {
+      "back": "Bumalik sa mga setting",
+      "delete": "Burahin ang item",
+      "play": "I-play offline",
+      "title": "Mga Naka-save na Download"
+    },
+    "keys": {
+      "arrows": "Mga Arrow",
+      "back": "Bumalik",
+      "holdOk": "Pindutin nang matagal ang OK",
+      "left": "Kaliwa",
+      "leftRight": "Kaliwa / Kanan",
+      "ok": "OK",
+      "playPause": "I-play / I-pause",
+      "playPauseOk": "OK / I-play-I-pause",
+      "rwFf": "RW / FF",
+      "up": "Pataas"
+    },
+    "player": {
+      "allSlides": "Lahat ng slide",
+      "exit": "Lumabas sa player",
+      "playPause": "I-play / I-pause",
+      "prevNext": "Nauna / Susunod",
+      "seek": "Lumaktaw ng 10 seg",
+      "title": "Mga Kontrol ng Player"
+    },
+    "providers": {
+      "connect": "Kumonekta o mga setting",
+      "navigate": "Pumili ng provider",
+      "sidebar": "Buksan ang sidebar",
+      "title": "Pagsisimula"
+    },
+    "scheduledPlayer": {
+      "allItems": "Lahat ng item",
+      "menu": "Menu ng iskedyul",
+      "playPause": "I-play / I-pause",
+      "prevNext": "Nauna / Susunod",
+      "title": "Naka-iskedyul na Pag-playback"
+    }
   }
 }

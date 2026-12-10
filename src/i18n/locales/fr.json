@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Annuler",
     "comingSoon": "Bientôt disponible",
     "connected": "Connecté",
+    "off": "Désactivé",
+    "on": "Activé",
     "version": "Version"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Essayez un dossier différent"
   },
   "downloads": {
+    "delete": "Supprimer",
+    "deleteConfirmMessage": "Vous pourrez le télécharger à nouveau plus tard.",
+    "deleteConfirmTitle": "Supprimer {{name}} de ce téléviseur ?",
     "header": "Téléchargements",
+    "holdToDelete": "Maintenez OK pour supprimer",
     "noDownloads": "Aucun téléchargement pour le moment"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Annonces",
     "browse": "Parcourir",
+    "nowPlaying": "En Cours de Lecture",
     "plan": "Plan du Jour",
     "settings": "Paramètres"
   },
@@ -187,6 +195,8 @@
       "label": "Téléchargement Automatique de la Leçon du Jour"
     },
     "disconnect": "Déconnecter",
+    "disconnectConfirmMessage": "Ce téléviseur n'affichera plus son contenu, y compris ses annonces, jusqu'à ce que vous vous reconnectiez.",
+    "disconnectConfirmTitle": "Déconnecter {{name}} ?",
     "header": "Paramètres du Fournisseur",
     "library": {
       "description": "Afficher la bibliothèque de contenu de ce fournisseur dans le menu",
@@ -254,8 +264,8 @@
       "description": "Diffuser ce qui est programmé pour cet écran sur freeplay.church, sans que personne n'ait à appuyer sur Démarrer",
       "label": "Appairer à un calendrier",
       "notPaired": "Non appairé",
-      "paired": "Appairé",
       "repair": "Appairer à un autre calendrier",
+      "unnamed": "un calendrier",
       "unpair": "Dissocier"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Connectez des fournisseurs de contenu et choisissez le dossier des annonces",
       "label": "Fournisseurs"
+    },
+    "slideTitles": {
+      "description": "Afficher brièvement le titre lors du chargement d'une nouvelle diapositive ou vidéo",
+      "label": "Afficher les Titres des Diapositives"
+    },
+    "tutorials": {
+      "description": "Afficher à nouveau les conseils de télécommande à l'entrée de chaque section",
+      "label": "Réinitialiser les Tutoriels",
+      "resetDone": "Réinitialisé"
     }
   },
   "splash": {
     "connecting": "Connexion..."
+  },
+  "tutorial": {
+    "badge": "Conseil de démarrage",
+    "contentBrowser": {
+      "back": "Retour ou ouvrir le menu",
+      "navigate": "Parcourir les dossiers",
+      "open": "Ouvrir ou lire",
+      "title": "Parcourir le Contenu"
+    },
+    "downloads": {
+      "back": "Retour aux paramètres",
+      "delete": "Supprimer l'élément",
+      "play": "Lire hors ligne",
+      "title": "Téléchargements Enregistrés"
+    },
+    "keys": {
+      "arrows": "Flèches",
+      "back": "Retour",
+      "holdOk": "Maintenir OK",
+      "left": "Gauche",
+      "leftRight": "Gauche / Droite",
+      "ok": "OK",
+      "playPause": "Lecture / Pause",
+      "playPauseOk": "OK / Lecture-Pause",
+      "rwFf": "RW / FF",
+      "up": "Haut"
+    },
+    "player": {
+      "allSlides": "Toutes les diapositives",
+      "exit": "Quitter le lecteur",
+      "playPause": "Lecture / Pause",
+      "prevNext": "Précédent / Suivant",
+      "seek": "Avancer ou reculer de 10 s",
+      "title": "Commandes du Lecteur"
+    },
+    "providers": {
+      "connect": "Connecter ou paramètres",
+      "navigate": "Choisir un fournisseur",
+      "sidebar": "Ouvrir la barre latérale",
+      "title": "Premiers Pas"
+    },
+    "scheduledPlayer": {
+      "allItems": "Tous les éléments",
+      "menu": "Menu du programme",
+      "playPause": "Lecture / Pause",
+      "prevNext": "Précédent / Suivant",
+      "title": "Lecture Programmée"
+    }
   }
 }

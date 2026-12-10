@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Prekliči",
     "comingSoon": "Kmalu",
     "connected": "Povezano",
+    "off": "Izklopljeno",
+    "on": "Vklopljeno",
     "version": "Različica: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Poskusite drugo mapo"
   },
   "downloads": {
+    "delete": "Izbriši",
+    "deleteConfirmMessage": "Pozneje ga lahko znova prenesete.",
+    "deleteConfirmTitle": "Izbrišem {{name}} s tega televizorja?",
     "header": "Prenosi",
+    "holdToDelete": "Za brisanje pridržite OK",
     "noDownloads": "Še ni prenosov"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Obvestila",
     "browse": "Brskaj",
+    "nowPlaying": "Zdaj Predvajano",
     "plan": "Današnji Načrt",
     "settings": "Nastavitve"
   },
@@ -187,6 +195,8 @@
       "label": "Samodejno Prenesi Današnjo Lekcijo"
     },
     "disconnect": "Prekini Povezavo",
+    "disconnectConfirmMessage": "Ta televizor ne bo več prikazoval njegove vsebine, vključno z obvestili, dokler se znova ne povežete.",
+    "disconnectConfirmTitle": "Prekinem povezavo z {{name}}?",
     "header": "Nastavitve Ponudnika",
     "library": {
       "description": "Prikaži knjižnico vsebine tega ponudnika v meniju",
@@ -254,8 +264,8 @@
       "description": "Predvajajte, kar je za ta zaslon načrtovano na freeplay.church, ne da bi kdo pritisnil Začni",
       "label": "Seznani s koledarjem",
       "notPaired": "Ni seznanjeno",
-      "paired": "Seznanjeno",
       "repair": "Seznani z drugim koledarjem",
+      "unnamed": "koledar",
       "unpair": "Prekini seznanitev"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Povežite ponudnike vsebine in izberite mapo z obvestili",
       "label": "Ponudniki"
+    },
+    "slideTitles": {
+      "description": "Ob nalaganju novega diapozitiva ali videa za kratek čas prikaži naslov",
+      "label": "Prikaži Naslove Diapozitivov"
+    },
+    "tutorials": {
+      "description": "Znova prikaži nasvete za daljinski upravljalnik ob vstopu v vsak razdelek",
+      "label": "Ponastavi Vodiče",
+      "resetDone": "Ponastavljeno"
     }
   },
   "splash": {
     "connecting": "Povezovanje..."
+  },
+  "tutorial": {
+    "badge": "Nasvet za začetek",
+    "contentBrowser": {
+      "back": "Nazaj ali odpri meni",
+      "navigate": "Brskaj po mapah",
+      "open": "Odpri ali predvajaj",
+      "title": "Brskanje po Vsebini"
+    },
+    "downloads": {
+      "back": "Nazaj v nastavitve",
+      "delete": "Izbriši element",
+      "play": "Predvajaj brez povezave",
+      "title": "Shranjeni Prenosi"
+    },
+    "keys": {
+      "arrows": "Puščice",
+      "back": "Nazaj",
+      "holdOk": "Pridrži OK",
+      "left": "Levo",
+      "leftRight": "Levo / Desno",
+      "ok": "OK",
+      "playPause": "Predvajaj / Premor",
+      "playPauseOk": "OK / Predvajaj-Premor",
+      "rwFf": "RW / FF",
+      "up": "Gor"
+    },
+    "player": {
+      "allSlides": "Vsi diapozitivi",
+      "exit": "Zapri predvajalnik",
+      "playPause": "Predvajaj / Premor",
+      "prevNext": "Prejšnji / Naslednji",
+      "seek": "Preskoči 10 s",
+      "title": "Kontrolniki Predvajalnika"
+    },
+    "providers": {
+      "connect": "Poveži ali nastavitve",
+      "navigate": "Izberi ponudnika",
+      "sidebar": "Odpri stransko vrstico",
+      "title": "Prvi Koraki"
+    },
+    "scheduledPlayer": {
+      "allItems": "Vsi elementi",
+      "menu": "Meni urnika",
+      "playPause": "Predvajaj / Premor",
+      "prevNext": "Prejšnji / Naslednji",
+      "title": "Načrtovano Predvajanje"
+    }
   }
 }

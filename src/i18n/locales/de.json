@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Abbrechen",
     "comingSoon": "Demnächst verfügbar",
     "connected": "Verbunden",
+    "off": "Aus",
+    "on": "An",
     "version": "Version"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Versuchen Sie einen anderen Ordner"
   },
   "downloads": {
+    "delete": "Löschen",
+    "deleteConfirmMessage": "Sie können es später erneut herunterladen.",
+    "deleteConfirmTitle": "{{name}} von diesem Fernseher löschen?",
     "header": "Downloads",
+    "holdToDelete": "OK gedrückt halten zum Löschen",
     "noDownloads": "Noch keine Downloads"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Ankündigungen",
     "browse": "Durchsuchen",
+    "nowPlaying": "Wird Abgespielt",
     "plan": "Heutiger Plan",
     "settings": "Einstellungen"
   },
@@ -187,6 +195,8 @@
       "label": "Heutige Lektion Automatisch Herunterladen"
     },
     "disconnect": "Trennen",
+    "disconnectConfirmMessage": "Dieser Fernseher zeigt dessen Inhalte, einschließlich der Ankündigungen, nicht mehr an, bis Sie sich erneut verbinden.",
+    "disconnectConfirmTitle": "{{name}} trennen?",
     "header": "Anbietereinstellungen",
     "library": {
       "description": "Inhaltsbibliothek dieses Anbieters im Menü anzeigen",
@@ -254,8 +264,8 @@
       "description": "Abspielen, was für diesen Bildschirm auf freeplay.church geplant ist, ohne dass jemand auf Start drücken muss",
       "label": "Mit einem Kalender koppeln",
       "notPaired": "Nicht gekoppelt",
-      "paired": "Gekoppelt",
       "repair": "Mit anderem Kalender koppeln",
+      "unnamed": "einem Kalender",
       "unpair": "Entkoppeln"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Inhaltsanbieter verbinden und den Ankündigungsordner auswählen",
       "label": "Anbieter"
+    },
+    "slideTitles": {
+      "description": "Den Titel kurz anzeigen, wenn eine neue Folie oder ein neues Video geladen wird",
+      "label": "Folientitel Anzeigen"
+    },
+    "tutorials": {
+      "description": "Die Tipps zur Fernbedienung beim Öffnen jedes Bereichs erneut anzeigen",
+      "label": "Tutorials Zurücksetzen",
+      "resetDone": "Zurückgesetzt"
     }
   },
   "splash": {
     "connecting": "Verbindung wird hergestellt..."
+  },
+  "tutorial": {
+    "badge": "Erster Tipp",
+    "contentBrowser": {
+      "back": "Zurück oder Menü öffnen",
+      "navigate": "Ordner durchsuchen",
+      "open": "Öffnen oder abspielen",
+      "title": "Inhalte Durchsuchen"
+    },
+    "downloads": {
+      "back": "Zurück zu den Einstellungen",
+      "delete": "Element löschen",
+      "play": "Offline abspielen",
+      "title": "Gespeicherte Downloads"
+    },
+    "keys": {
+      "arrows": "Pfeiltasten",
+      "back": "Zurück",
+      "holdOk": "OK halten",
+      "left": "Links",
+      "leftRight": "Links / Rechts",
+      "ok": "OK",
+      "playPause": "Wiedergabe / Pause",
+      "playPauseOk": "OK / Wiedergabe-Pause",
+      "rwFf": "RW / FF",
+      "up": "Oben"
+    },
+    "player": {
+      "allSlides": "Alle Folien",
+      "exit": "Player verlassen",
+      "playPause": "Wiedergabe / Pause",
+      "prevNext": "Zurück / Weiter",
+      "seek": "10 s spulen",
+      "title": "Player-Steuerung"
+    },
+    "providers": {
+      "connect": "Verbinden oder Einstellungen",
+      "navigate": "Anbieter auswählen",
+      "sidebar": "Seitenleiste öffnen",
+      "title": "Erste Schritte"
+    },
+    "scheduledPlayer": {
+      "allItems": "Alle Elemente",
+      "menu": "Zeitplanmenü",
+      "playPause": "Wiedergabe / Pause",
+      "prevNext": "Zurück / Weiter",
+      "title": "Geplante Wiedergabe"
+    }
   }
 }

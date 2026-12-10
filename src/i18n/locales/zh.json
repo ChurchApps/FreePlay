@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "取消",
     "comingSoon": "即将推出",
     "connected": "已连接",
+    "off": "关",
+    "on": "开",
     "version": "版本"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "尝试其他文件夹"
   },
   "downloads": {
+    "delete": "删除",
+    "deleteConfirmMessage": "你可以稍后再次下载。",
+    "deleteConfirmTitle": "要从这台电视删除 {{name}} 吗？",
     "header": "下载",
+    "holdToDelete": "长按 OK 删除",
     "noDownloads": "暂无下载"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "公告",
     "browse": "浏览",
+    "nowPlaying": "正在播放",
     "plan": "今日计划",
     "settings": "设置"
   },
@@ -187,6 +195,8 @@
       "label": "自动下载今日课程"
     },
     "disconnect": "断开连接",
+    "disconnectConfirmMessage": "在你重新连接之前，这台电视将不再显示其内容，包括其公告。",
+    "disconnectConfirmTitle": "要断开 {{name}} 吗？",
     "header": "提供商设置",
     "library": {
       "description": "在菜单中显示此提供商的内容库",
@@ -254,8 +264,8 @@
       "description": "无需任何人按下开始，即可播放 freeplay.church 上为此屏幕安排的内容",
       "label": "与日历配对",
       "notPaired": "未配对",
-      "paired": "已配对",
       "repair": "与其他日历配对",
+      "unnamed": "一个日历",
       "unpair": "取消配对"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "连接内容提供商并选择公告文件夹",
       "label": "提供商"
+    },
+    "slideTitles": {
+      "description": "加载新幻灯片或视频时短暂显示标题",
+      "label": "显示幻灯片标题"
+    },
+    "tutorials": {
+      "description": "进入每个部分时再次显示遥控器使用提示",
+      "label": "重置教程",
+      "resetDone": "已重置"
     }
   },
   "splash": {
     "connecting": "正在连接..."
+  },
+  "tutorial": {
+    "badge": "首次使用提示",
+    "contentBrowser": {
+      "back": "返回或打开菜单",
+      "navigate": "浏览文件夹",
+      "open": "打开或播放",
+      "title": "浏览内容"
+    },
+    "downloads": {
+      "back": "返回设置",
+      "delete": "删除项目",
+      "play": "离线播放",
+      "title": "已保存的下载"
+    },
+    "keys": {
+      "arrows": "方向键",
+      "back": "返回",
+      "holdOk": "长按 OK",
+      "left": "左",
+      "leftRight": "左 / 右",
+      "ok": "OK",
+      "playPause": "播放 / 暂停",
+      "playPauseOk": "OK / 播放-暂停",
+      "rwFf": "RW / FF",
+      "up": "上"
+    },
+    "player": {
+      "allSlides": "所有幻灯片",
+      "exit": "退出播放器",
+      "playPause": "播放 / 暂停",
+      "prevNext": "上一个 / 下一个",
+      "seek": "快进/快退 10 秒",
+      "title": "播放器控制"
+    },
+    "providers": {
+      "connect": "连接或设置",
+      "navigate": "选择提供方",
+      "sidebar": "打开侧边栏",
+      "title": "入门"
+    },
+    "scheduledPlayer": {
+      "allItems": "所有项目",
+      "menu": "日程菜单",
+      "playPause": "播放 / 暂停",
+      "prevNext": "上一个 / 下一个",
+      "title": "定时播放"
+    }
   }
 }
