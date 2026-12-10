@@ -58,7 +58,7 @@ export const PlanDownloadScreen = (props: Props) => {
         <>
           <Text style={Styles.H2}>{plan.title || t("planDownload.fallbackName")}</Text>
           {plan.serviceDate && (
-            <Text style={Styles.H3}>{new Date(plan.serviceDate).toLocaleDateString()}</Text>
+            <Text style={Styles.H3}>{Utilities.formatServiceDate(plan.serviceDate)}</Text>
           )}
           <TouchableHighlight
             testID="plan-download-start-btn"
@@ -85,7 +85,7 @@ export const PlanDownloadScreen = (props: Props) => {
       <>
         <Text style={Styles.H2}>{plan.title || t("planDownload.fallbackName")}</Text>
         {plan.serviceDate && (
-          <Text style={Styles.H3}>{new Date(plan.serviceDate).toLocaleDateString()}</Text>
+          <Text style={Styles.H3}>{Utilities.formatServiceDate(plan.serviceDate)}</Text>
         )}
         <TouchableHighlight
           style={{
