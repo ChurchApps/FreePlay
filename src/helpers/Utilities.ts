@@ -35,4 +35,12 @@ export class Utilities {
     }
   }
 
+  // A plan's service date is a calendar day (sent as midnight UTC); show that day in the device's date format.
+  static formatServiceDate(serviceDate: string | Date) {
+    const iso = serviceDate instanceof Date ? (isNaN(serviceDate.getTime()) ? "" : serviceDate.toISOString()) : String(serviceDate);
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+    if (!match) return new Date(serviceDate).toLocaleDateString();
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])).toLocaleDateString();
+  }
+
 }

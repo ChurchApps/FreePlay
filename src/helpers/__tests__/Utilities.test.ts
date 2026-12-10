@@ -43,3 +43,16 @@ describe("Utilities.setChurch", () => {
     assert.deepEqual(a.setUserProperty.mock.calls[0].arguments, ["church_id", "CHU00000001"]);
   });
 });
+
+describe("Utilities.formatServiceDate", () => {
+  it("shows the plan's calendar day in a US time zone", () => {
+    const tz = process.env.TZ;
+    process.env.TZ = "America/Chicago";
+    try {
+      assert.equal(Utilities.formatServiceDate("2026-12-13T00:00:00.000Z"), new Date(2026, 11, 13).toLocaleDateString());
+      assert.equal(Utilities.formatServiceDate(new Date("2026-12-13T00:00:00.000Z")), new Date(2026, 11, 13).toLocaleDateString());
+    } finally {
+      process.env.TZ = tz;
+    }
+  });
+});
