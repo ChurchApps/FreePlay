@@ -60,6 +60,13 @@ export const DownloadsScreen = (props: Props) => {
     setDownloads(prev => prev.filter(d => d.downloadKey !== entry.downloadKey));
   };
 
+  const confirmDelete = (entry: DownloadedItemInterface) => {
+    Alert.alert(t("downloads.deleteConfirmTitle", { name: entry.title || t("downloads.header") }), t("downloads.deleteConfirmMessage"), [
+      { text: t("common.cancel"), style: "cancel" },
+      { text: t("downloads.delete"), style: "destructive", onPress: () => { handleDelete(entry); } }
+    ]);
+  };
+
   const getCard = (data: any) => {
     const entry = data.item as DownloadedItemInterface;
     const isFocused = focusedKey === entry.downloadKey;
@@ -72,12 +79,7 @@ export const DownloadsScreen = (props: Props) => {
         onFocus={() => { initialFocusSet.current = true; setFocusedKey(entry.downloadKey); }}
         onBlur={() => setFocusedKey(null)}
         hasTVPreferredFocus={!props.sidebarExpanded && data.index === 0 && !initialFocusSet.current}
-        onLongPress={() => {
-          Alert.alert(t("downloads.deleteConfirmTitle", { name: entry.title || t("downloads.header") }), t("downloads.deleteConfirmMessage"), [
-            { text: t("common.cancel"), style: "cancel" },
-            { text: t("downloads.delete"), style: "destructive", onPress: () => { handleDelete(entry); } }
-          ]);
-        }}
+        onLongPress={() => { confirmDelete(entry); }}
       >
         <View style={{
           width: "100%",
@@ -103,13 +105,16 @@ export const DownloadsScreen = (props: Props) => {
             {entry.description ? <Text style={{ ...Styles.smallerWhiteText, color: Colors.textLight }} numberOfLines={1}>{entry.description}</Text> : null}
           </View>
           {isFocused && (
-            <TouchableHighlight
-              style={{ position: "absolute", top: 6, right: 6, backgroundColor: "rgba(0,0,0,0.6)", borderRadius: 16, padding: 4 }}
-              underlayColor="rgba(255,0,0,0.6)"
-              onPress={() => { handleDelete(entry); }}
+            // Not a focus target: a remote cannot move onto something inside the focused card, so this points at
+            // hold-OK (the card's onLongPress). Touch and pointer taps still work and use the same confirmation.
+            <View
+              style={{ position: "absolute", top: 6, right: 6, flexDirection: "row", alignItems: "center", backgroundColor: "rgba(0,0,0,0.6)", borderRadius: 16, paddingVertical: 4, paddingHorizontal: 8 }}
+              onStartShouldSetResponder={() => true}
+              onResponderRelease={() => { confirmDelete(entry); }}
             >
               <Icon name="delete" size={DimensionHelper.wp("1.5%")} color="#fff" />
-            </TouchableHighlight>
+              <Text style={{ ...Styles.smallerWhiteText, marginLeft: 4 }}>{t("downloads.holdToDelete")}</Text>
+            </View>
           )}
         </View>
       </TouchableHighlight>

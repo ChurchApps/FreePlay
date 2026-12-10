@@ -41,6 +41,7 @@
     "deleteConfirmMessage": "You can download it again later.",
     "deleteConfirmTitle": "Delete {{name}} from this TV?",
     "header": "Downloads",
+    "holdToDelete": "Hold OK to delete",
     "noDownloads": "No downloads yet"
   },
   "menu": {
