@@ -15,6 +15,7 @@ type Props = {
   sidebarState: (state: boolean) => void;
   sidebarExpanded?: boolean;
   providerId: string;
+  refreshNav?: () => void;
 };
 
 type RowKey = "library" | "autoDownload" | "announcements" | "announcementsUpdate" | "customUpdate" | "disconnect" | "removeCustom";
@@ -59,6 +60,7 @@ export const ProviderSettingsScreen = (props: Props) => {
     const next = !libraryEnabled;
     setLibraryEnabled(next);
     await ProviderSettingsHelper.setLibraryEnabled(props.providerId, next);
+    props.refreshNav?.();
   };
 
   const toggleAutoDownload = async () => {
@@ -74,6 +76,7 @@ export const ProviderSettingsScreen = (props: Props) => {
     }
     setAnnouncements(null);
     await AnnouncementsHelper.clear();
+    props.refreshNav?.();
   };
 
   const checkAnnouncements = async () => {
