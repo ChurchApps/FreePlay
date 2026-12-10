@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "İptal",
     "comingSoon": "Yakında",
     "connected": "Bağlandı",
+    "off": "Kapalı",
+    "on": "Açık",
     "version": "Sürüm: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Farklı bir klasör deneyin"
   },
   "downloads": {
+    "delete": "Sil",
+    "deleteConfirmMessage": "Daha sonra tekrar indirebilirsiniz.",
+    "deleteConfirmTitle": "{{name}} bu TV'den silinsin mi?",
     "header": "İndirilenler",
+    "holdToDelete": "Silmek için OK'yi basılı tutun",
     "noDownloads": "Henüz indirilen yok"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Duyurular",
     "browse": "Göz At",
+    "nowPlaying": "Şimdi Oynatılıyor",
     "plan": "Bugünün Planı",
     "settings": "Ayarlar"
   },
@@ -187,6 +195,8 @@
       "label": "Bugünün Dersini Otomatik İndir"
     },
     "disconnect": "Bağlantıyı Kes",
+    "disconnectConfirmMessage": "Bu TV, siz yeniden bağlanana kadar duyuruları dahil olmak üzere içeriğini göstermeyi durdurur.",
+    "disconnectConfirmTitle": "{{name}} bağlantısı kesilsin mi?",
     "header": "Sağlayıcı Ayarları",
     "library": {
       "description": "Bu sağlayıcının içerik kitaplığını menüde göster",
@@ -254,8 +264,8 @@
       "description": "Bu ekran için freeplay.church'te planlananları, kimsenin Başlat'a basmasına gerek kalmadan oynatın",
       "label": "Bir takvimle eşleştir",
       "notPaired": "Eşleştirilmedi",
-      "paired": "Eşleştirildi",
       "repair": "Farklı bir takvimle eşleştir",
+      "unnamed": "bir takvim",
       "unpair": "Eşleştirmeyi Kaldır"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "İçerik sağlayıcılarını bağlayın ve duyurular klasörünü seçin",
       "label": "Sağlayıcılar"
+    },
+    "slideTitles": {
+      "description": "Yeni bir slayt veya video yüklendiğinde başlığı kısa süre göster",
+      "label": "Slayt Başlıklarını Göster"
+    },
+    "tutorials": {
+      "description": "Her bölüme girerken ilk kullanım kumanda ipuçlarını yeniden göster",
+      "label": "Eğitimleri Sıfırla",
+      "resetDone": "Sıfırlandı"
     }
   },
   "splash": {
     "connecting": "Bağlanıyor..."
+  },
+  "tutorial": {
+    "badge": "İlk kullanım ipucu",
+    "contentBrowser": {
+      "back": "Geri dön veya menüyü aç",
+      "navigate": "Klasörlere göz at",
+      "open": "Aç veya oynat",
+      "title": "İçeriğe Göz Atma"
+    },
+    "downloads": {
+      "back": "Ayarlara dön",
+      "delete": "Öğeyi sil",
+      "play": "Çevrimdışı oynat",
+      "title": "Kaydedilen İndirmeler"
+    },
+    "keys": {
+      "arrows": "Ok tuşları",
+      "back": "Geri",
+      "holdOk": "OK basılı tut",
+      "left": "Sol",
+      "leftRight": "Sol / Sağ",
+      "ok": "OK",
+      "playPause": "Oynat / Duraklat",
+      "playPauseOk": "OK / Oynat-Duraklat",
+      "rwFf": "RW / FF",
+      "up": "Yukarı"
+    },
+    "player": {
+      "allSlides": "Tüm slaytlar",
+      "exit": "Oynatıcıdan çık",
+      "playPause": "Oynat / Duraklat",
+      "prevNext": "Önceki / Sonraki",
+      "seek": "10 sn atla",
+      "title": "Oynatıcı Kontrolleri"
+    },
+    "providers": {
+      "connect": "Bağlan veya ayarlar",
+      "navigate": "Bir sağlayıcı seç",
+      "sidebar": "Kenar çubuğunu aç",
+      "title": "Başlarken"
+    },
+    "scheduledPlayer": {
+      "allItems": "Tüm öğeler",
+      "menu": "Program menüsü",
+      "playPause": "Oynat / Duraklat",
+      "prevNext": "Önceki / Sonraki",
+      "title": "Zamanlanmış Oynatma"
+    }
   }
 }

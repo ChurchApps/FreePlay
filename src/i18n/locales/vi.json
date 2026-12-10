@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Hủy",
     "comingSoon": "Sắp ra mắt",
     "connected": "Đã kết nối",
+    "off": "Tắt",
+    "on": "Bật",
     "version": "Phiên bản: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Hãy thử một thư mục khác"
   },
   "downloads": {
+    "delete": "Xóa",
+    "deleteConfirmMessage": "Bạn có thể tải xuống lại sau.",
+    "deleteConfirmTitle": "Xóa {{name}} khỏi TV này?",
     "header": "Tải xuống",
+    "holdToDelete": "Giữ OK để xóa",
     "noDownloads": "Chưa có tải xuống nào"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Thông báo",
     "browse": "Duyệt",
+    "nowPlaying": "Đang Phát",
     "plan": "Kế Hoạch Hôm Nay",
     "settings": "Cài đặt"
   },
@@ -187,6 +195,8 @@
       "label": "Tự Động Tải Bài Học Hôm Nay"
     },
     "disconnect": "Ngắt Kết Nối",
+    "disconnectConfirmMessage": "TV này sẽ ngừng hiển thị nội dung của nó, bao gồm cả thông báo, cho đến khi bạn kết nối lại.",
+    "disconnectConfirmTitle": "Ngắt kết nối {{name}}?",
     "header": "Cài Đặt Nhà Cung Cấp",
     "library": {
       "description": "Hiển thị thư viện nội dung của nhà cung cấp này trong menu",
@@ -254,8 +264,8 @@
       "description": "Phát nội dung đã lên lịch cho màn hình này trên freeplay.church mà không cần ai nhấn Bắt đầu",
       "label": "Ghép nối với lịch",
       "notPaired": "Chưa ghép nối",
-      "paired": "Đã ghép nối",
       "repair": "Ghép nối với lịch khác",
+      "unnamed": "một lịch",
       "unpair": "Hủy ghép nối"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Kết nối nhà cung cấp nội dung và chọn thư mục thông báo",
       "label": "Nhà cung cấp"
+    },
+    "slideTitles": {
+      "description": "Hiển thị nhanh tiêu đề khi tải trang chiếu hoặc video mới",
+      "label": "Hiển Thị Tiêu Đề Trang Chiếu"
+    },
+    "tutorials": {
+      "description": "Hiển thị lại các mẹo điều khiển từ xa khi vào từng mục",
+      "label": "Đặt Lại Hướng Dẫn",
+      "resetDone": "Đã đặt lại"
     }
   },
   "splash": {
     "connecting": "Đang kết nối..."
+  },
+  "tutorial": {
+    "badge": "Mẹo lần đầu",
+    "contentBrowser": {
+      "back": "Quay lại hoặc mở menu",
+      "navigate": "Duyệt thư mục",
+      "open": "Mở hoặc phát",
+      "title": "Duyệt Nội Dung"
+    },
+    "downloads": {
+      "back": "Quay lại cài đặt",
+      "delete": "Xóa mục",
+      "play": "Phát ngoại tuyến",
+      "title": "Tệp Tải Xuống Đã Lưu"
+    },
+    "keys": {
+      "arrows": "Phím mũi tên",
+      "back": "Quay lại",
+      "holdOk": "Giữ OK",
+      "left": "Trái",
+      "leftRight": "Trái / Phải",
+      "ok": "OK",
+      "playPause": "Phát / Tạm dừng",
+      "playPauseOk": "OK / Phát-Tạm dừng",
+      "rwFf": "RW / FF",
+      "up": "Lên"
+    },
+    "player": {
+      "allSlides": "Tất cả trang chiếu",
+      "exit": "Thoát trình phát",
+      "playPause": "Phát / Tạm dừng",
+      "prevNext": "Trước / Tiếp",
+      "seek": "Tua 10 giây",
+      "title": "Điều Khiển Trình Phát"
+    },
+    "providers": {
+      "connect": "Kết nối hoặc cài đặt",
+      "navigate": "Chọn nhà cung cấp",
+      "sidebar": "Mở thanh bên",
+      "title": "Bắt Đầu"
+    },
+    "scheduledPlayer": {
+      "allItems": "Tất cả mục",
+      "menu": "Menu lịch trình",
+      "playPause": "Phát / Tạm dừng",
+      "prevNext": "Trước / Tiếp",
+      "title": "Phát Theo Lịch"
+    }
   }
 }

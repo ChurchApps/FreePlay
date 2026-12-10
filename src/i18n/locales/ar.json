@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "إلغاء",
     "comingSoon": "قريباً",
     "connected": "متصل",
+    "off": "إيقاف",
+    "on": "تشغيل",
     "version": "الإصدار"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "جرب مجلد مختلف"
   },
   "downloads": {
+    "delete": "حذف",
+    "deleteConfirmMessage": "يمكنك تنزيله مرة أخرى لاحقًا.",
+    "deleteConfirmTitle": "حذف {{name}} من هذا التلفاز؟",
     "header": "التنزيلات",
+    "holdToDelete": "اضغط مطولاً على OK للحذف",
     "noDownloads": "لا توجد تنزيلات بعد"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "الإعلانات",
     "browse": "تصفح",
+    "nowPlaying": "قيد التشغيل الآن",
     "plan": "خطة اليوم",
     "settings": "الإعدادات"
   },
@@ -187,6 +195,8 @@
       "label": "تنزيل درس اليوم تلقائيًا"
     },
     "disconnect": "قطع الاتصال",
+    "disconnectConfirmMessage": "سيتوقف هذا التلفاز عن عرض محتواه، بما في ذلك إعلاناته، حتى تتصل مرة أخرى.",
+    "disconnectConfirmTitle": "قطع الاتصال بـ {{name}}؟",
     "header": "إعدادات المزود",
     "library": {
       "description": "إظهار مكتبة محتوى هذا المزود في القائمة",
@@ -254,8 +264,8 @@
       "description": "شغّل ما هو مجدول لهذه الشاشة على freeplay.church، دون أن يضغط أحد على بدء",
       "label": "الإقران بتقويم",
       "notPaired": "غير مقترن",
-      "paired": "مقترن",
       "repair": "الإقران بتقويم آخر",
+      "unnamed": "تقويم",
       "unpair": "إلغاء الإقران"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "ربط مزودي المحتوى واختيار مجلد الإعلانات",
       "label": "الموفرون"
+    },
+    "slideTitles": {
+      "description": "عرض العنوان لفترة وجيزة عند تحميل شريحة أو فيديو جديد",
+      "label": "إظهار عناوين الشرائح"
+    },
+    "tutorials": {
+      "description": "إظهار نصائح جهاز التحكم عن بُعد مرة أخرى عند دخول كل قسم",
+      "label": "إعادة تعيين الدروس التعليمية",
+      "resetDone": "تمت إعادة التعيين"
     }
   },
   "splash": {
     "connecting": "جارٍ الاتصال..."
+  },
+  "tutorial": {
+    "badge": "نصيحة للمرة الأولى",
+    "contentBrowser": {
+      "back": "رجوع أو فتح القائمة",
+      "navigate": "تصفح المجلدات",
+      "open": "فتح أو تشغيل",
+      "title": "تصفح المحتوى"
+    },
+    "downloads": {
+      "back": "العودة إلى الإعدادات",
+      "delete": "حذف العنصر",
+      "play": "تشغيل دون اتصال",
+      "title": "التنزيلات المحفوظة"
+    },
+    "keys": {
+      "arrows": "الأسهم",
+      "back": "رجوع",
+      "holdOk": "اضغط مطولاً على OK",
+      "left": "يسار",
+      "leftRight": "يسار / يمين",
+      "ok": "OK",
+      "playPause": "تشغيل / إيقاف مؤقت",
+      "playPauseOk": "OK / تشغيل-إيقاف مؤقت",
+      "rwFf": "RW / FF",
+      "up": "أعلى"
+    },
+    "player": {
+      "allSlides": "كل الشرائح",
+      "exit": "الخروج من المشغل",
+      "playPause": "تشغيل / إيقاف مؤقت",
+      "prevNext": "السابق / التالي",
+      "seek": "تقديم أو إرجاع 10 ثوانٍ",
+      "title": "عناصر التحكم في المشغل"
+    },
+    "providers": {
+      "connect": "اتصال أو إعدادات",
+      "navigate": "اختر مزودًا",
+      "sidebar": "فتح الشريط الجانبي",
+      "title": "البدء"
+    },
+    "scheduledPlayer": {
+      "allItems": "كل العناصر",
+      "menu": "قائمة الجدول",
+      "playPause": "تشغيل / إيقاف مؤقت",
+      "prevNext": "السابق / التالي",
+      "title": "التشغيل المجدول"
+    }
   }
 }

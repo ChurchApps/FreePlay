@@ -264,7 +264,6 @@
       "description": "Play what's scheduled for this screen at freeplay.church, with no one pressing Start",
       "label": "Pair to a calendar",
       "notPaired": "Not paired",
-      "paired": "Paired",
       "repair": "Pair to a different calendar",
       "unnamed": "a calendar",
       "unpair": "Unpair"

@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Avbryt",
     "comingSoon": "Kommer snart",
     "connected": "Ansluten",
+    "off": "Av",
+    "on": "På",
     "version": "Version: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Prova en annan mapp"
   },
   "downloads": {
+    "delete": "Ta bort",
+    "deleteConfirmMessage": "Du kan ladda ner det igen senare.",
+    "deleteConfirmTitle": "Ta bort {{name}} från den här tv:n?",
     "header": "Nedladdningar",
+    "holdToDelete": "Håll ned OK för att ta bort",
     "noDownloads": "Inga nedladdningar än"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Meddelanden",
     "browse": "Bläddra",
+    "nowPlaying": "Spelas Nu",
     "plan": "Dagens Plan",
     "settings": "Inställningar"
   },
@@ -187,6 +195,8 @@
       "label": "Ladda Ner Dagens Lektion Automatiskt"
     },
     "disconnect": "Koppla Från",
+    "disconnectConfirmMessage": "Den här tv:n slutar visa innehållet därifrån, inklusive meddelanden, tills du ansluter igen.",
+    "disconnectConfirmTitle": "Koppla från {{name}}?",
     "header": "Leverantörsinställningar",
     "library": {
       "description": "Visa denna leverantörs innehållsbibliotek i menyn",
@@ -254,8 +264,8 @@
       "description": "Spela upp det som är schemalagt för den här skärmen på freeplay.church, utan att någon behöver trycka på Start",
       "label": "Parkoppla med en kalender",
       "notPaired": "Inte parkopplad",
-      "paired": "Parkopplad",
       "repair": "Parkoppla med en annan kalender",
+      "unnamed": "en kalender",
       "unpair": "Koppla från"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Anslut innehållsleverantörer och välj mappen för meddelanden",
       "label": "Leverantörer"
+    },
+    "slideTitles": {
+      "description": "Visa titeln en kort stund när en ny bild eller video läses in",
+      "label": "Visa Bildtitlar"
+    },
+    "tutorials": {
+      "description": "Visa tips för fjärrkontrollen igen när du öppnar varje avsnitt",
+      "label": "Återställ Guider",
+      "resetDone": "Återställt"
     }
   },
   "splash": {
     "connecting": "Ansluter..."
+  },
+  "tutorial": {
+    "badge": "Första tips",
+    "contentBrowser": {
+      "back": "Tillbaka eller öppna menyn",
+      "navigate": "Bläddra i mappar",
+      "open": "Öppna eller spela upp",
+      "title": "Bläddra i Innehåll"
+    },
+    "downloads": {
+      "back": "Tillbaka till inställningar",
+      "delete": "Ta bort objekt",
+      "play": "Spela upp offline",
+      "title": "Sparade Nedladdningar"
+    },
+    "keys": {
+      "arrows": "Pilar",
+      "back": "Tillbaka",
+      "holdOk": "Håll OK",
+      "left": "Vänster",
+      "leftRight": "Vänster / Höger",
+      "ok": "OK",
+      "playPause": "Spela / Pausa",
+      "playPauseOk": "OK / Spela-Pausa",
+      "rwFf": "RW / FF",
+      "up": "Upp"
+    },
+    "player": {
+      "allSlides": "Alla bilder",
+      "exit": "Avsluta spelaren",
+      "playPause": "Spela / Pausa",
+      "prevNext": "Föregående / Nästa",
+      "seek": "Spola 10 s",
+      "title": "Spelarkontroller"
+    },
+    "providers": {
+      "connect": "Anslut eller inställningar",
+      "navigate": "Välj en leverantör",
+      "sidebar": "Öppna sidofältet",
+      "title": "Kom Igång"
+    },
+    "scheduledPlayer": {
+      "allItems": "Alla objekt",
+      "menu": "Schemameny",
+      "playPause": "Spela / Pausa",
+      "prevNext": "Föregående / Nästa",
+      "title": "Schemalagd Uppspelning"
+    }
   }
 }

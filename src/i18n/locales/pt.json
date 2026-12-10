@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Cancelar",
     "comingSoon": "Em breve",
     "connected": "Conectado",
+    "off": "Desligado",
+    "on": "Ligado",
     "version": "Versão"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Tente uma pasta diferente"
   },
   "downloads": {
+    "delete": "Excluir",
+    "deleteConfirmMessage": "Você pode baixá-lo novamente mais tarde.",
+    "deleteConfirmTitle": "Excluir {{name}} desta TV?",
     "header": "Downloads",
+    "holdToDelete": "Segure OK para excluir",
     "noDownloads": "Ainda não há downloads"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Avisos",
     "browse": "Navegar",
+    "nowPlaying": "Reproduzindo Agora",
     "plan": "Plano de Hoje",
     "settings": "Configurações"
   },
@@ -187,6 +195,8 @@
       "label": "Baixar Automaticamente a Lição de Hoje"
     },
     "disconnect": "Desconectar",
+    "disconnectConfirmMessage": "Esta TV deixará de mostrar o conteúdo dele, incluindo os avisos, até que você se conecte novamente.",
+    "disconnectConfirmTitle": "Desconectar {{name}}?",
     "header": "Configurações do Provedor",
     "library": {
       "description": "Mostrar a biblioteca de conteúdo deste provedor no menu",
@@ -254,8 +264,8 @@
       "description": "Reproduza o que está programado para esta tela em freeplay.church, sem ninguém precisar pressionar Iniciar",
       "label": "Parear com um calendário",
       "notPaired": "Não pareado",
-      "paired": "Pareado",
       "repair": "Parear com outro calendário",
+      "unnamed": "um calendário",
       "unpair": "Desparear"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Conecte provedores de conteúdo e escolha a pasta de avisos",
       "label": "Provedores"
+    },
+    "slideTitles": {
+      "description": "Mostrar brevemente o título quando um novo slide ou vídeo for carregado",
+      "label": "Mostrar Títulos dos Slides"
+    },
+    "tutorials": {
+      "description": "Mostrar novamente as dicas do controle remoto ao entrar em cada seção",
+      "label": "Redefinir Tutoriais",
+      "resetDone": "Redefinido"
     }
   },
   "splash": {
     "connecting": "Conectando..."
+  },
+  "tutorial": {
+    "badge": "Dica inicial",
+    "contentBrowser": {
+      "back": "Voltar ou abrir o menu",
+      "navigate": "Navegar pelas pastas",
+      "open": "Abrir ou reproduzir",
+      "title": "Navegar pelo Conteúdo"
+    },
+    "downloads": {
+      "back": "Voltar às configurações",
+      "delete": "Excluir item",
+      "play": "Reproduzir offline",
+      "title": "Downloads Salvos"
+    },
+    "keys": {
+      "arrows": "Setas",
+      "back": "Voltar",
+      "holdOk": "Segurar OK",
+      "left": "Esquerda",
+      "leftRight": "Esquerda / Direita",
+      "ok": "OK",
+      "playPause": "Reproduzir / Pausar",
+      "playPauseOk": "OK / Reproduzir-Pausar",
+      "rwFf": "RW / FF",
+      "up": "Para cima"
+    },
+    "player": {
+      "allSlides": "Todos os slides",
+      "exit": "Sair do player",
+      "playPause": "Reproduzir / Pausar",
+      "prevNext": "Anterior / Próximo",
+      "seek": "Avançar ou voltar 10 s",
+      "title": "Controles do Player"
+    },
+    "providers": {
+      "connect": "Conectar ou configurações",
+      "navigate": "Escolher um provedor",
+      "sidebar": "Abrir a barra lateral",
+      "title": "Primeiros Passos"
+    },
+    "scheduledPlayer": {
+      "allItems": "Todos os itens",
+      "menu": "Menu da programação",
+      "playPause": "Reproduzir / Pausar",
+      "prevNext": "Anterior / Próximo",
+      "title": "Reprodução Programada"
+    }
   }
 }

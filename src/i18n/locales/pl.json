@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Anuluj",
     "comingSoon": "Wkrótce",
     "connected": "Połączono",
+    "off": "Wył.",
+    "on": "Wł.",
     "version": "Wersja: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Spróbuj innego folderu"
   },
   "downloads": {
+    "delete": "Usuń",
+    "deleteConfirmMessage": "Możesz pobrać go ponownie później.",
+    "deleteConfirmTitle": "Usunąć {{name}} z tego telewizora?",
     "header": "Pobrane",
+    "holdToDelete": "Przytrzymaj OK, aby usunąć",
     "noDownloads": "Jeszcze brak pobranych"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Ogłoszenia",
     "browse": "Przeglądaj",
+    "nowPlaying": "Teraz Odtwarzane",
     "plan": "Dzisiejszy Plan",
     "settings": "Ustawienia"
   },
@@ -187,6 +195,8 @@
       "label": "Automatycznie Pobierz Dzisiejszą Lekcję"
     },
     "disconnect": "Rozłącz",
+    "disconnectConfirmMessage": "Ten telewizor przestanie wyświetlać jego treści, w tym ogłoszenia, dopóki nie połączysz się ponownie.",
+    "disconnectConfirmTitle": "Rozłączyć {{name}}?",
     "header": "Ustawienia Dostawcy",
     "library": {
       "description": "Pokaż bibliotekę treści tego dostawcy w menu",
@@ -254,8 +264,8 @@
       "description": "Odtwarzaj to, co zaplanowano dla tego ekranu na freeplay.church, bez potrzeby naciskania Start",
       "label": "Sparuj z kalendarzem",
       "notPaired": "Niesparowany",
-      "paired": "Sparowany",
       "repair": "Sparuj z innym kalendarzem",
+      "unnamed": "kalendarz",
       "unpair": "Rozparuj"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Połącz dostawców treści i wybierz folder ogłoszeń",
       "label": "Dostawcy"
+    },
+    "slideTitles": {
+      "description": "Krótko wyświetlaj tytuł po załadowaniu nowego slajdu lub filmu",
+      "label": "Pokazuj Tytuły Slajdów"
+    },
+    "tutorials": {
+      "description": "Ponownie pokazuj wskazówki dotyczące pilota przy wejściu do każdej sekcji",
+      "label": "Resetuj Samouczki",
+      "resetDone": "Zresetowano"
     }
   },
   "splash": {
     "connecting": "Łączenie..."
+  },
+  "tutorial": {
+    "badge": "Wskazówka na start",
+    "contentBrowser": {
+      "back": "Wstecz lub otwórz menu",
+      "navigate": "Przeglądaj foldery",
+      "open": "Otwórz lub odtwórz",
+      "title": "Przeglądanie Treści"
+    },
+    "downloads": {
+      "back": "Wróć do ustawień",
+      "delete": "Usuń element",
+      "play": "Odtwórz offline",
+      "title": "Zapisane Pobrania"
+    },
+    "keys": {
+      "arrows": "Strzałki",
+      "back": "Wstecz",
+      "holdOk": "Przytrzymaj OK",
+      "left": "W lewo",
+      "leftRight": "W lewo / W prawo",
+      "ok": "OK",
+      "playPause": "Odtwórz / Pauza",
+      "playPauseOk": "OK / Odtwórz-Pauza",
+      "rwFf": "RW / FF",
+      "up": "W górę"
+    },
+    "player": {
+      "allSlides": "Wszystkie slajdy",
+      "exit": "Zamknij odtwarzacz",
+      "playPause": "Odtwórz / Pauza",
+      "prevNext": "Poprzedni / Następny",
+      "seek": "Przewiń o 10 s",
+      "title": "Sterowanie Odtwarzaczem"
+    },
+    "providers": {
+      "connect": "Połącz lub ustawienia",
+      "navigate": "Wybierz dostawcę",
+      "sidebar": "Otwórz panel boczny",
+      "title": "Pierwsze Kroki"
+    },
+    "scheduledPlayer": {
+      "allItems": "Wszystkie elementy",
+      "menu": "Menu harmonogramu",
+      "playPause": "Odtwórz / Pauza",
+      "prevNext": "Poprzedni / Następny",
+      "title": "Zaplanowane Odtwarzanie"
+    }
   }
 }

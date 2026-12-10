@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "रद्द करें",
     "comingSoon": "जल्द आ रहा है",
     "connected": "कनेक्ट हो गया",
+    "off": "बंद",
+    "on": "चालू",
     "version": "संस्करण: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "एक भिन्न फ़ोल्डर आज़माएं"
   },
   "downloads": {
+    "delete": "हटाएँ",
+    "deleteConfirmMessage": "आप इसे बाद में फिर से डाउनलोड कर सकते हैं।",
+    "deleteConfirmTitle": "इस टीवी से {{name}} हटाएँ?",
     "header": "डाउनलोड",
+    "holdToDelete": "हटाने के लिए OK दबाकर रखें",
     "noDownloads": "अभी तक कोई डाउनलोड नहीं"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "घोषणाएँ",
     "browse": "ब्राउज़ करें",
+    "nowPlaying": "अभी चल रहा है",
     "plan": "आज की योजना",
     "settings": "सेटिंग्स"
   },
@@ -187,6 +195,8 @@
       "label": "आज का पाठ स्वचालित रूप से डाउनलोड करें"
     },
     "disconnect": "डिस्कनेक्ट करें",
+    "disconnectConfirmMessage": "जब तक आप फिर से कनेक्ट नहीं करते, यह टीवी उसकी सामग्री, उसकी घोषणाओं सहित, दिखाना बंद कर देगा।",
+    "disconnectConfirmTitle": "{{name}} को डिस्कनेक्ट करें?",
     "header": "प्रदाता सेटिंग्स",
     "library": {
       "description": "मेनू में इस प्रदाता की सामग्री लाइब्रेरी दिखाएं",
@@ -254,8 +264,8 @@
       "description": "freeplay.church पर इस स्क्रीन के लिए जो निर्धारित है उसे चलाएं, बिना किसी के प्रारंभ दबाए",
       "label": "किसी कैलेंडर से जोड़ें",
       "notPaired": "जुड़ा नहीं है",
-      "paired": "जुड़ा हुआ है",
       "repair": "किसी दूसरे कैलेंडर से जोड़ें",
+      "unnamed": "एक कैलेंडर",
       "unpair": "जोड़ी हटाएं"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "सामग्री प्रदाताओं को कनेक्ट करें और घोषणाओं का फ़ोल्डर चुनें",
       "label": "प्रदाता"
+    },
+    "slideTitles": {
+      "description": "नई स्लाइड या वीडियो लोड होने पर शीर्षक कुछ देर के लिए दिखाएँ",
+      "label": "स्लाइड शीर्षक दिखाएँ"
+    },
+    "tutorials": {
+      "description": "हर अनुभाग में जाने पर रिमोट कंट्रोल के शुरुआती सुझाव फिर से दिखाएँ",
+      "label": "ट्यूटोरियल रीसेट करें",
+      "resetDone": "रीसेट हो गया"
     }
   },
   "splash": {
     "connecting": "जुड़ रहा है..."
+  },
+  "tutorial": {
+    "badge": "शुरुआती सुझाव",
+    "contentBrowser": {
+      "back": "वापस जाएँ या मेनू खोलें",
+      "navigate": "फ़ोल्डर ब्राउज़ करें",
+      "open": "खोलें या चलाएँ",
+      "title": "सामग्री ब्राउज़ करना"
+    },
+    "downloads": {
+      "back": "सेटिंग्स पर वापस जाएँ",
+      "delete": "आइटम हटाएँ",
+      "play": "ऑफ़लाइन चलाएँ",
+      "title": "सहेजे गए डाउनलोड"
+    },
+    "keys": {
+      "arrows": "तीर कुंजियाँ",
+      "back": "वापस",
+      "holdOk": "OK दबाकर रखें",
+      "left": "बाएँ",
+      "leftRight": "बाएँ / दाएँ",
+      "ok": "OK",
+      "playPause": "चलाएँ / रोकें",
+      "playPauseOk": "OK / चलाएँ-रोकें",
+      "rwFf": "RW / FF",
+      "up": "ऊपर"
+    },
+    "player": {
+      "allSlides": "सभी स्लाइड",
+      "exit": "प्लेयर से बाहर निकलें",
+      "playPause": "चलाएँ / रोकें",
+      "prevNext": "पिछला / अगला",
+      "seek": "10 सेकंड आगे-पीछे करें",
+      "title": "प्लेयर नियंत्रण"
+    },
+    "providers": {
+      "connect": "कनेक्ट करें या सेटिंग्स",
+      "navigate": "प्रदाता चुनें",
+      "sidebar": "साइडबार खोलें",
+      "title": "शुरू करें"
+    },
+    "scheduledPlayer": {
+      "allItems": "सभी आइटम",
+      "menu": "शेड्यूल मेनू",
+      "playPause": "चलाएँ / रोकें",
+      "prevNext": "पिछला / अगला",
+      "title": "शेड्यूल किया गया प्लेबैक"
+    }
   }
 }

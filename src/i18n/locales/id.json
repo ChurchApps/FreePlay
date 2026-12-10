@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Batal",
     "comingSoon": "Segera Hadir",
     "connected": "Terhubung",
+    "off": "Mati",
+    "on": "Nyala",
     "version": "Versi: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Coba folder yang berbeda"
   },
   "downloads": {
+    "delete": "Hapus",
+    "deleteConfirmMessage": "Anda dapat mengunduhnya lagi nanti.",
+    "deleteConfirmTitle": "Hapus {{name}} dari TV ini?",
     "header": "Unduhan",
+    "holdToDelete": "Tahan OK untuk menghapus",
     "noDownloads": "Belum ada unduhan"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Pengumuman",
     "browse": "Jelajahi",
+    "nowPlaying": "Sedang Diputar",
     "plan": "Rencana Hari Ini",
     "settings": "Pengaturan"
   },
@@ -187,6 +195,8 @@
       "label": "Unduh Otomatis Pelajaran Hari Ini"
     },
     "disconnect": "Putuskan Sambungan",
+    "disconnectConfirmMessage": "TV ini berhenti menampilkan kontennya, termasuk pengumuman darinya, sampai Anda menghubungkannya lagi.",
+    "disconnectConfirmTitle": "Putuskan {{name}}?",
     "header": "Pengaturan Penyedia",
     "library": {
       "description": "Tampilkan pustaka konten penyedia ini di menu",
@@ -254,8 +264,8 @@
       "description": "Putar apa yang dijadwalkan untuk layar ini di freeplay.church, tanpa perlu ada yang menekan Mulai",
       "label": "Pasangkan ke kalender",
       "notPaired": "Belum dipasangkan",
-      "paired": "Dipasangkan",
       "repair": "Pasangkan ke kalender lain",
+      "unnamed": "sebuah kalender",
       "unpair": "Lepas Pasangan"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Hubungkan penyedia konten dan pilih folder pengumuman",
       "label": "Penyedia"
+    },
+    "slideTitles": {
+      "description": "Tampilkan judul sebentar saat slide atau video baru dimuat",
+      "label": "Tampilkan Judul Slide"
+    },
+    "tutorials": {
+      "description": "Tampilkan lagi tips remote saat memasuki setiap bagian",
+      "label": "Atur Ulang Tutorial",
+      "resetDone": "Diatur ulang"
     }
   },
   "splash": {
     "connecting": "Menghubungkan..."
+  },
+  "tutorial": {
+    "badge": "Tips pertama",
+    "contentBrowser": {
+      "back": "Kembali atau buka menu",
+      "navigate": "Jelajahi folder",
+      "open": "Buka atau putar",
+      "title": "Menjelajahi Konten"
+    },
+    "downloads": {
+      "back": "Kembali ke pengaturan",
+      "delete": "Hapus item",
+      "play": "Putar offline",
+      "title": "Unduhan Tersimpan"
+    },
+    "keys": {
+      "arrows": "Panah",
+      "back": "Kembali",
+      "holdOk": "Tahan OK",
+      "left": "Kiri",
+      "leftRight": "Kiri / Kanan",
+      "ok": "OK",
+      "playPause": "Putar / Jeda",
+      "playPauseOk": "OK / Putar-Jeda",
+      "rwFf": "RW / FF",
+      "up": "Atas"
+    },
+    "player": {
+      "allSlides": "Semua slide",
+      "exit": "Keluar dari pemutar",
+      "playPause": "Putar / Jeda",
+      "prevNext": "Sebelumnya / Berikutnya",
+      "seek": "Lompat 10 dtk",
+      "title": "Kontrol Pemutar"
+    },
+    "providers": {
+      "connect": "Hubungkan atau pengaturan",
+      "navigate": "Pilih penyedia",
+      "sidebar": "Buka bilah samping",
+      "title": "Memulai"
+    },
+    "scheduledPlayer": {
+      "allItems": "Semua item",
+      "menu": "Menu jadwal",
+      "playPause": "Putar / Jeda",
+      "prevNext": "Sebelumnya / Berikutnya",
+      "title": "Pemutaran Terjadwal"
+    }
   }
 }

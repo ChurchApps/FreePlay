@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Annuleren",
     "comingSoon": "Binnenkort beschikbaar",
     "connected": "Verbonden",
+    "off": "Uit",
+    "on": "Aan",
     "version": "Versie: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Probeer een ander mapje"
   },
   "downloads": {
+    "delete": "Verwijderen",
+    "deleteConfirmMessage": "Je kunt het later opnieuw downloaden.",
+    "deleteConfirmTitle": "{{name}} van deze tv verwijderen?",
     "header": "Downloads",
+    "holdToDelete": "Houd OK ingedrukt om te verwijderen",
     "noDownloads": "Nog geen downloads"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Mededelingen",
     "browse": "Bladeren",
+    "nowPlaying": "Nu Afgespeeld",
     "plan": "Plan van Vandaag",
     "settings": "Instellingen"
   },
@@ -187,6 +195,8 @@
       "label": "Les van Vandaag Automatisch Downloaden"
     },
     "disconnect": "Verbinding Verbreken",
+    "disconnectConfirmMessage": "Deze tv toont de inhoud ervan, inclusief mededelingen, niet meer totdat je opnieuw verbinding maakt.",
+    "disconnectConfirmTitle": "{{name}} ontkoppelen?",
     "header": "Providerinstellingen",
     "library": {
       "description": "Toon de inhoudsbibliotheek van deze provider in het menu",
@@ -254,8 +264,8 @@
       "description": "Speel af wat er op freeplay.church voor dit scherm is gepland, zonder dat iemand op Start hoeft te drukken",
       "label": "Koppelen aan een agenda",
       "notPaired": "Niet gekoppeld",
-      "paired": "Gekoppeld",
       "repair": "Koppelen aan andere agenda",
+      "unnamed": "een agenda",
       "unpair": "Ontkoppelen"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Verbind inhoudsaanbieders en kies de map voor mededelingen",
       "label": "Aanbieders"
+    },
+    "slideTitles": {
+      "description": "Toon kort de titel wanneer een nieuwe dia of video wordt geladen",
+      "label": "Diatitels Tonen"
+    },
+    "tutorials": {
+      "description": "Toon de tips voor de afstandsbediening opnieuw bij het openen van elk onderdeel",
+      "label": "Tutorials Resetten",
+      "resetDone": "Gereset"
     }
   },
   "splash": {
     "connecting": "Verbinden..."
+  },
+  "tutorial": {
+    "badge": "Eerste tip",
+    "contentBrowser": {
+      "back": "Terug of menu openen",
+      "navigate": "Mappen doorbladeren",
+      "open": "Openen of afspelen",
+      "title": "Inhoud Bladeren"
+    },
+    "downloads": {
+      "back": "Terug naar instellingen",
+      "delete": "Item verwijderen",
+      "play": "Offline afspelen",
+      "title": "Opgeslagen Downloads"
+    },
+    "keys": {
+      "arrows": "Pijlen",
+      "back": "Terug",
+      "holdOk": "OK ingedrukt houden",
+      "left": "Links",
+      "leftRight": "Links / Rechts",
+      "ok": "OK",
+      "playPause": "Afspelen / Pauzeren",
+      "playPauseOk": "OK / Afspelen-Pauzeren",
+      "rwFf": "RW / FF",
+      "up": "Omhoog"
+    },
+    "player": {
+      "allSlides": "Alle dia's",
+      "exit": "Speler afsluiten",
+      "playPause": "Afspelen / Pauzeren",
+      "prevNext": "Vorige / Volgende",
+      "seek": "10 s spoelen",
+      "title": "Spelerbediening"
+    },
+    "providers": {
+      "connect": "Verbinden of instellingen",
+      "navigate": "Kies een provider",
+      "sidebar": "Zijbalk openen",
+      "title": "Aan de Slag"
+    },
+    "scheduledPlayer": {
+      "allItems": "Alle items",
+      "menu": "Planningsmenu",
+      "playPause": "Afspelen / Pauzeren",
+      "prevNext": "Vorige / Volgende",
+      "title": "Geplande Weergave"
+    }
   }
 }

@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Annulla",
     "comingSoon": "Prossimamente",
     "connected": "Connesso",
+    "off": "Disattivato",
+    "on": "Attivato",
     "version": "Versione"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Prova una cartella diversa"
   },
   "downloads": {
+    "delete": "Elimina",
+    "deleteConfirmMessage": "Potrai scaricarlo di nuovo in seguito.",
+    "deleteConfirmTitle": "Eliminare {{name}} da questa TV?",
     "header": "Download",
+    "holdToDelete": "Tieni premuto OK per eliminare",
     "noDownloads": "Ancora nessun download"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Annunci",
     "browse": "Sfoglia",
+    "nowPlaying": "In Riproduzione",
     "plan": "Piano di Oggi",
     "settings": "Impostazioni"
   },
@@ -187,6 +195,8 @@
       "label": "Scarica Automaticamente la Lezione di Oggi"
     },
     "disconnect": "Disconnetti",
+    "disconnectConfirmMessage": "Questa TV smetterà di mostrare i suoi contenuti, inclusi i suoi annunci, finché non ti riconnetti.",
+    "disconnectConfirmTitle": "Disconnettere {{name}}?",
     "header": "Impostazioni Provider",
     "library": {
       "description": "Mostra la libreria di contenuti di questo provider nel menu",
@@ -254,8 +264,8 @@
       "description": "Riproduci ciò che è programmato per questo schermo su freeplay.church, senza che nessuno debba premere Avvia",
       "label": "Abbina a un calendario",
       "notPaired": "Non abbinato",
-      "paired": "Abbinato",
       "repair": "Abbina a un altro calendario",
+      "unnamed": "un calendario",
       "unpair": "Disabbina"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Collega i provider di contenuti e scegli la cartella degli annunci",
       "label": "Fornitori"
+    },
+    "slideTitles": {
+      "description": "Mostra brevemente il titolo quando viene caricata una nuova diapositiva o un nuovo video",
+      "label": "Mostra Titoli delle Diapositive"
+    },
+    "tutorials": {
+      "description": "Mostra di nuovo i suggerimenti per il telecomando all'ingresso di ogni sezione",
+      "label": "Reimposta Tutorial",
+      "resetDone": "Reimpostato"
     }
   },
   "splash": {
     "connecting": "Connessione in corso..."
+  },
+  "tutorial": {
+    "badge": "Suggerimento iniziale",
+    "contentBrowser": {
+      "back": "Indietro o apri il menu",
+      "navigate": "Sfoglia le cartelle",
+      "open": "Apri o riproduci",
+      "title": "Sfoglia Contenuti"
+    },
+    "downloads": {
+      "back": "Torna alle impostazioni",
+      "delete": "Elimina elemento",
+      "play": "Riproduci offline",
+      "title": "Download Salvati"
+    },
+    "keys": {
+      "arrows": "Frecce",
+      "back": "Indietro",
+      "holdOk": "Tieni premuto OK",
+      "left": "Sinistra",
+      "leftRight": "Sinistra / Destra",
+      "ok": "OK",
+      "playPause": "Riproduci / Pausa",
+      "playPauseOk": "OK / Riproduci-Pausa",
+      "rwFf": "RW / FF",
+      "up": "Su"
+    },
+    "player": {
+      "allSlides": "Tutte le diapositive",
+      "exit": "Esci dal lettore",
+      "playPause": "Riproduci / Pausa",
+      "prevNext": "Precedente / Successivo",
+      "seek": "Salta di 10 s",
+      "title": "Controlli del Lettore"
+    },
+    "providers": {
+      "connect": "Connetti o impostazioni",
+      "navigate": "Scegli un provider",
+      "sidebar": "Apri la barra laterale",
+      "title": "Per Iniziare"
+    },
+    "scheduledPlayer": {
+      "allItems": "Tutti gli elementi",
+      "menu": "Menu della programmazione",
+      "playPause": "Riproduci / Pausa",
+      "prevNext": "Precedente / Successivo",
+      "title": "Riproduzione Programmata"
+    }
   }
 }

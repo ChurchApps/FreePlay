@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Atšaukti",
     "comingSoon": "Netrukus",
     "connected": "Prisijungta",
+    "off": "Išjungta",
+    "on": "Įjungta",
     "version": "Versija: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Pabandykite kitą aplanką"
   },
   "downloads": {
+    "delete": "Ištrinti",
+    "deleteConfirmMessage": "Vėliau galėsite jį atsisiųsti iš naujo.",
+    "deleteConfirmTitle": "Ištrinti {{name}} iš šio televizoriaus?",
     "header": "Atsisiuntimai",
+    "holdToDelete": "Laikykite OK, kad ištrintumėte",
     "noDownloads": "Atsisiuntimų dar nėra"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Skelbimai",
     "browse": "Naršyti",
+    "nowPlaying": "Dabar Leidžiama",
     "plan": "Šiandienos Planas",
     "settings": "Nustatymai"
   },
@@ -187,6 +195,8 @@
       "label": "Automatiškai Atsisiųsti Šiandienos Pamoką"
     },
     "disconnect": "Atsijungti",
+    "disconnectConfirmMessage": "Šis televizorius nustos rodyti jo turinį, įskaitant skelbimus, kol vėl prisijungsite.",
+    "disconnectConfirmTitle": "Atjungti {{name}}?",
     "header": "Teikėjo Nustatymai",
     "library": {
       "description": "Rodyti šio teikėjo turinio biblioteką meniu",
@@ -254,8 +264,8 @@
       "description": "Leisti tai, kas šiam ekranui suplanuota freeplay.church, niekam nespaudžiant Pradėti",
       "label": "Susieti su kalendoriumi",
       "notPaired": "Nesusieta",
-      "paired": "Susieta",
       "repair": "Susieti su kitu kalendoriumi",
+      "unnamed": "kalendorius",
       "unpair": "Atsieti"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Prijunkite turinio tiekėjus ir pasirinkite skelbimų aplanką",
       "label": "Tiekėjai"
+    },
+    "slideTitles": {
+      "description": "Trumpai rodyti pavadinimą, kai įkeliama nauja skaidrė ar vaizdo įrašas",
+      "label": "Rodyti Skaidrių Pavadinimus"
+    },
+    "tutorials": {
+      "description": "Vėl rodyti nuotolinio valdymo patarimus atidarant kiekvieną skiltį",
+      "label": "Atkurti Mokymus",
+      "resetDone": "Atkurta"
     }
   },
   "splash": {
     "connecting": "Jungiamasi..."
+  },
+  "tutorial": {
+    "badge": "Patarimas pradedantiesiems",
+    "contentBrowser": {
+      "back": "Atgal arba atidaryti meniu",
+      "navigate": "Naršyti aplankus",
+      "open": "Atidaryti arba leisti",
+      "title": "Turinio Naršymas"
+    },
+    "downloads": {
+      "back": "Atgal į nustatymus",
+      "delete": "Ištrinti elementą",
+      "play": "Leisti neprisijungus",
+      "title": "Išsaugoti Atsisiuntimai"
+    },
+    "keys": {
+      "arrows": "Rodyklės",
+      "back": "Atgal",
+      "holdOk": "Laikyti OK",
+      "left": "Kairėn",
+      "leftRight": "Kairėn / Dešinėn",
+      "ok": "OK",
+      "playPause": "Leisti / Pristabdyti",
+      "playPauseOk": "OK / Leisti-Pristabdyti",
+      "rwFf": "RW / FF",
+      "up": "Aukštyn"
+    },
+    "player": {
+      "allSlides": "Visos skaidrės",
+      "exit": "Išeiti iš grotuvo",
+      "playPause": "Leisti / Pristabdyti",
+      "prevNext": "Ankstesnis / Kitas",
+      "seek": "Persukti 10 s",
+      "title": "Grotuvo Valdikliai"
+    },
+    "providers": {
+      "connect": "Prisijungti arba nustatymai",
+      "navigate": "Pasirinkti tiekėją",
+      "sidebar": "Atidaryti šoninę juostą",
+      "title": "Pradžia"
+    },
+    "scheduledPlayer": {
+      "allItems": "Visi elementai",
+      "menu": "Tvarkaraščio meniu",
+      "playPause": "Leisti / Pristabdyti",
+      "prevNext": "Ankstesnis / Kitas",
+      "title": "Suplanuotas Leidimas"
+    }
   }
 }

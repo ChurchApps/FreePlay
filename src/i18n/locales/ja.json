@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "キャンセル",
     "comingSoon": "近日公開",
     "connected": "接続済み",
+    "off": "オフ",
+    "on": "オン",
     "version": "バージョン"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "別のフォルダを試す"
   },
   "downloads": {
+    "delete": "削除",
+    "deleteConfirmMessage": "後で再度ダウンロードできます。",
+    "deleteConfirmTitle": "{{name}} をこのテレビから削除しますか?",
     "header": "ダウンロード",
+    "holdToDelete": "OK長押しで削除",
     "noDownloads": "ダウンロードがまだありません"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "お知らせ",
     "browse": "閲覧",
+    "nowPlaying": "再生中",
     "plan": "本日のプラン",
     "settings": "設定"
   },
@@ -187,6 +195,8 @@
       "label": "本日のレッスンを自動ダウンロード"
     },
     "disconnect": "切断",
+    "disconnectConfirmMessage": "再接続するまで、このテレビにはお知らせを含むそのコンテンツが表示されなくなります。",
+    "disconnectConfirmTitle": "{{name}} の接続を解除しますか?",
     "header": "プロバイダー設定",
     "library": {
       "description": "メニューにこのプロバイダーのコンテンツライブラリを表示",
@@ -254,8 +264,8 @@
       "description": "freeplay.church でこの画面に予定されている内容を、誰も開始を押さずに再生します",
       "label": "カレンダーとペアリング",
       "notPaired": "ペアリングされていません",
-      "paired": "ペアリング済み",
       "repair": "別のカレンダーとペアリング",
+      "unnamed": "カレンダー",
       "unpair": "ペアリング解除"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "コンテンツプロバイダーを接続し、お知らせフォルダーを選択します",
       "label": "プロバイダー"
+    },
+    "slideTitles": {
+      "description": "新しいスライドや動画の読み込み時にタイトルを短く表示します",
+      "label": "スライドのタイトルを表示"
+    },
+    "tutorials": {
+      "description": "各セクションに入ったときにリモコンの操作ヒントを再表示します",
+      "label": "チュートリアルをリセット",
+      "resetDone": "リセット済み"
     }
   },
   "splash": {
     "connecting": "接続中..."
+  },
+  "tutorial": {
+    "badge": "はじめてのヒント",
+    "contentBrowser": {
+      "back": "戻る/メニューを開く",
+      "navigate": "フォルダーを閲覧",
+      "open": "開く/再生",
+      "title": "コンテンツの閲覧"
+    },
+    "downloads": {
+      "back": "設定に戻る",
+      "delete": "項目を削除",
+      "play": "オフラインで再生",
+      "title": "保存済みのダウンロード"
+    },
+    "keys": {
+      "arrows": "矢印キー",
+      "back": "戻る",
+      "holdOk": "OK長押し",
+      "left": "左",
+      "leftRight": "左 / 右",
+      "ok": "OK",
+      "playPause": "再生 / 一時停止",
+      "playPauseOk": "OK / 再生・一時停止",
+      "rwFf": "RW / FF",
+      "up": "上"
+    },
+    "player": {
+      "allSlides": "すべてのスライド",
+      "exit": "プレーヤーを終了",
+      "playPause": "再生 / 一時停止",
+      "prevNext": "前へ / 次へ",
+      "seek": "10秒シーク",
+      "title": "プレーヤーの操作"
+    },
+    "providers": {
+      "connect": "接続/設定",
+      "navigate": "プロバイダーを選択",
+      "sidebar": "サイドバーを開く",
+      "title": "はじめに"
+    },
+    "scheduledPlayer": {
+      "allItems": "すべての項目",
+      "menu": "スケジュールメニュー",
+      "playPause": "再生 / 一時停止",
+      "prevNext": "前へ / 次へ",
+      "title": "スケジュール再生"
+    }
   }
 }

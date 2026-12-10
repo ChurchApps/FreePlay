@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "취소",
     "comingSoon": "출시 예정",
     "connected": "연결됨",
+    "off": "끔",
+    "on": "켬",
     "version": "버전: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "다른 폴더를 시도하세요"
   },
   "downloads": {
+    "delete": "삭제",
+    "deleteConfirmMessage": "나중에 다시 다운로드할 수 있습니다.",
+    "deleteConfirmTitle": "이 TV에서 {{name}}을(를) 삭제할까요?",
     "header": "다운로드",
+    "holdToDelete": "OK를 길게 눌러 삭제",
     "noDownloads": "아직 다운로드한 항목이 없습니다"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "공지",
     "browse": "찾아보기",
+    "nowPlaying": "지금 재생 중",
     "plan": "오늘의 플랜",
     "settings": "설정"
   },
@@ -187,6 +195,8 @@
       "label": "오늘의 레슨 자동 다운로드"
     },
     "disconnect": "연결 해제",
+    "disconnectConfirmMessage": "다시 연결할 때까지 이 TV에 공지를 포함한 해당 콘텐츠가 표시되지 않습니다.",
+    "disconnectConfirmTitle": "{{name}} 연결을 해제할까요?",
     "header": "제공업체 설정",
     "library": {
       "description": "메뉴에 이 제공업체의 콘텐츠 라이브러리 표시",
@@ -254,8 +264,8 @@
       "description": "아무도 시작을 누르지 않아도 freeplay.church에서 이 화면에 예약된 콘텐츠를 재생합니다",
       "label": "캘린더와 페어링",
       "notPaired": "페어링되지 않음",
-      "paired": "페어링됨",
       "repair": "다른 캘린더와 페어링",
+      "unnamed": "캘린더",
       "unpair": "페어링 해제"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "콘텐츠 공급자를 연결하고 공지 폴더를 선택합니다",
       "label": "공급자"
+    },
+    "slideTitles": {
+      "description": "새 슬라이드나 동영상이 로드될 때 제목을 잠시 표시합니다",
+      "label": "슬라이드 제목 표시"
+    },
+    "tutorials": {
+      "description": "각 섹션에 들어갈 때 리모컨 첫 사용 팁을 다시 표시합니다",
+      "label": "튜토리얼 초기화",
+      "resetDone": "초기화됨"
     }
   },
   "splash": {
     "connecting": "연결 중..."
+  },
+  "tutorial": {
+    "badge": "첫 사용 팁",
+    "contentBrowser": {
+      "back": "뒤로 또는 메뉴 열기",
+      "navigate": "폴더 탐색",
+      "open": "열기 또는 재생",
+      "title": "콘텐츠 탐색"
+    },
+    "downloads": {
+      "back": "설정으로 돌아가기",
+      "delete": "항목 삭제",
+      "play": "오프라인 재생",
+      "title": "저장된 다운로드"
+    },
+    "keys": {
+      "arrows": "화살표",
+      "back": "뒤로",
+      "holdOk": "OK 길게 누르기",
+      "left": "왼쪽",
+      "leftRight": "왼쪽 / 오른쪽",
+      "ok": "OK",
+      "playPause": "재생 / 일시정지",
+      "playPauseOk": "OK / 재생-일시정지",
+      "rwFf": "RW / FF",
+      "up": "위"
+    },
+    "player": {
+      "allSlides": "모든 슬라이드",
+      "exit": "플레이어 종료",
+      "playPause": "재생 / 일시정지",
+      "prevNext": "이전 / 다음",
+      "seek": "10초 이동",
+      "title": "플레이어 조작"
+    },
+    "providers": {
+      "connect": "연결 또는 설정",
+      "navigate": "제공자 선택",
+      "sidebar": "사이드바 열기",
+      "title": "시작하기"
+    },
+    "scheduledPlayer": {
+      "allItems": "모든 항목",
+      "menu": "일정 메뉴",
+      "playPause": "재생 / 일시정지",
+      "prevNext": "이전 / 다음",
+      "title": "예약 재생"
+    }
   }
 }

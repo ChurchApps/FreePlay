@@ -15,8 +15,11 @@
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
   "common": {
+    "cancel": "Zrušit",
     "comingSoon": "Již brzy",
     "connected": "Připojeno",
+    "off": "Vypnuto",
+    "on": "Zapnuto",
     "version": "Verze: {{version}}"
   },
   "contentBrowser": {
@@ -34,7 +37,11 @@
     "tryDifferentFolder": "Zkuste jinou složku"
   },
   "downloads": {
+    "delete": "Smazat",
+    "deleteConfirmMessage": "Později si ho můžete stáhnout znovu.",
+    "deleteConfirmTitle": "Smazat {{name}} z této televize?",
     "header": "Stažené soubory",
+    "holdToDelete": "Podržením OK smažete",
     "noDownloads": "Zatím žádné stažené soubory"
   },
   "menu": {
@@ -52,6 +59,7 @@
   "nav": {
     "announcements": "Oznámení",
     "browse": "Procházet",
+    "nowPlaying": "Právě Hraje",
     "plan": "Dnešní Plán",
     "settings": "Nastavení"
   },
@@ -187,6 +195,8 @@
       "label": "Automaticky Stáhnout Dnešní Lekci"
     },
     "disconnect": "Odpojit",
+    "disconnectConfirmMessage": "Tato televize přestane zobrazovat jeho obsah, včetně oznámení, dokud se znovu nepřipojíte.",
+    "disconnectConfirmTitle": "Odpojit {{name}}?",
     "header": "Nastavení Poskytovatele",
     "library": {
       "description": "Zobrazit knihovnu obsahu tohoto poskytovatele v nabídce",
@@ -254,8 +264,8 @@
       "description": "Přehrávat to, co je pro tuto obrazovku naplánováno na freeplay.church, aniž by kdokoli musel stisknout Spustit",
       "label": "Spárovat s kalendářem",
       "notPaired": "Nespárováno",
-      "paired": "Spárováno",
       "repair": "Spárovat s jiným kalendářem",
+      "unnamed": "kalendář",
       "unpair": "Zrušit spárování"
     },
     "downloads": {
@@ -265,9 +275,66 @@
     "providers": {
       "description": "Připojte poskytovatele obsahu a vyberte složku oznámení",
       "label": "Poskytovatelé"
+    },
+    "slideTitles": {
+      "description": "Krátce zobrazit název při načtení nového snímku nebo videa",
+      "label": "Zobrazit Názvy Snímků"
+    },
+    "tutorials": {
+      "description": "Znovu zobrazit tipy k dálkovému ovladači při vstupu do každé sekce",
+      "label": "Obnovit Návody",
+      "resetDone": "Obnoveno"
     }
   },
   "splash": {
     "connecting": "Připojování..."
+  },
+  "tutorial": {
+    "badge": "Tip pro začátek",
+    "contentBrowser": {
+      "back": "Zpět nebo otevřít nabídku",
+      "navigate": "Procházet složky",
+      "open": "Otevřít nebo přehrát",
+      "title": "Procházení Obsahu"
+    },
+    "downloads": {
+      "back": "Zpět do nastavení",
+      "delete": "Smazat položku",
+      "play": "Přehrát offline",
+      "title": "Uložená Stažení"
+    },
+    "keys": {
+      "arrows": "Šipky",
+      "back": "Zpět",
+      "holdOk": "Podržet OK",
+      "left": "Vlevo",
+      "leftRight": "Vlevo / Vpravo",
+      "ok": "OK",
+      "playPause": "Přehrát / Pozastavit",
+      "playPauseOk": "OK / Přehrát-Pozastavit",
+      "rwFf": "RW / FF",
+      "up": "Nahoru"
+    },
+    "player": {
+      "allSlides": "Všechny snímky",
+      "exit": "Ukončit přehrávač",
+      "playPause": "Přehrát / Pozastavit",
+      "prevNext": "Předchozí / Další",
+      "seek": "Posun o 10 s",
+      "title": "Ovládání Přehrávače"
+    },
+    "providers": {
+      "connect": "Připojit nebo nastavení",
+      "navigate": "Vybrat poskytovatele",
+      "sidebar": "Otevřít postranní panel",
+      "title": "Začínáme"
+    },
+    "scheduledPlayer": {
+      "allItems": "Všechny položky",
+      "menu": "Nabídka rozvrhu",
+      "playPause": "Přehrát / Pozastavit",
+      "prevNext": "Předchozí / Další",
+      "title": "Plánované Přehrávání"
+    }
   }
 }
