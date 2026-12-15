@@ -295,9 +295,10 @@ export const ContentBrowserScreen = (props: Props) => {
                 style={{
                   height: DimensionHelper.hp("25%"),
                   width: "100%",
-                  borderRadius: 12
+                  borderRadius: 12,
+                  backgroundColor: Colors.surface
                 }}
-                resizeMode="cover"
+                resizeMode="contain"
                 source={{ uri: folderImage }}
               />
             )
@@ -379,9 +380,10 @@ export const ContentBrowserScreen = (props: Props) => {
                 style={{
                   height: DimensionHelper.hp("25%"),
                   width: "100%",
-                  borderRadius: 12
+                  borderRadius: 12,
+                  backgroundColor: Colors.surface
                 }}
-                resizeMode="cover"
+                resizeMode="contain"
                 source={{ uri: file.thumbnail }}
               />
             ) : (
