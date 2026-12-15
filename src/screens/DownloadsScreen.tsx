@@ -91,8 +91,8 @@ export const DownloadsScreen = (props: Props) => {
         }}>
           {entry.image ? (
             <Image
-              style={{ height: DimensionHelper.hp("25%"), width: "100%", borderTopLeftRadius: 10, borderTopRightRadius: 10 }}
-              resizeMode="cover"
+              style={{ height: DimensionHelper.hp("25%"), width: "100%", borderTopLeftRadius: 10, borderTopRightRadius: 10, backgroundColor: Colors.surface }}
+              resizeMode="contain"
               source={{ uri: entry.image }}
             />
           ) : (
