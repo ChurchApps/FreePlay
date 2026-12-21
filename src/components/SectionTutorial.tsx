@@ -28,10 +28,10 @@ const SECTION_HINTS: Record<TutorialSection, { titleI18n: string; hints: HintSpe
   scheduledPlayer: {
     titleI18n: "tutorial.scheduledPlayer.title",
     hints: [
-      { icon: "menu", keyI18n: "tutorial.keys.ok", labelI18n: "tutorial.scheduledPlayer.menu" },
+      { icon: "play-arrow", keyI18n: "tutorial.keys.playPauseOk", labelI18n: "tutorial.scheduledPlayer.playPause" },
       { icon: "swap-horiz", keyI18n: "tutorial.keys.leftRight", labelI18n: "tutorial.scheduledPlayer.prevNext" },
       { icon: "arrow-upward", keyI18n: "tutorial.keys.up", labelI18n: "tutorial.scheduledPlayer.allItems" },
-      { icon: "play-arrow", keyI18n: "tutorial.keys.playPause", labelI18n: "tutorial.scheduledPlayer.playPause" }
+      { icon: "menu", keyI18n: "tutorial.keys.back", labelI18n: "tutorial.scheduledPlayer.menu" }
     ]
   },
   contentBrowser: {
