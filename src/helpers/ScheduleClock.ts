@@ -74,12 +74,13 @@ export class ScheduleClock {
   }
 
   // The slide overview handles its own focus, so the player ignores the remote while it is open.
+  // Center pauses like the manual player; Back opens the panel.
   static remoteAction(eventType: string, panelVisible: boolean, overviewVisible = false, eventKeyAction?: number): RemoteAction | null {
     if (eventKeyAction === 0 || overviewVisible) return null;
     if (panelVisible) return "panel";
     switch (eventType) {
-      case "select": return "panel";
       case "up": return "overview";
+      case "select":
       case "playPause": return "playPause";
       case "pause": return "pause";
       case "play": return "play";
