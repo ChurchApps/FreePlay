@@ -15,6 +15,8 @@ export type ScheduleEndBehavior = "loop" | "holdLast" | "fallback" | "teacherPac
 
 export interface ScheduleItem {
   cacheKey: string;
+  // Changes when the file behind the same cacheKey is replaced.
+  version?: string;
   title: string;
   mediaType: "video" | "image" | "audio";
   seconds: number;
@@ -36,6 +38,10 @@ export interface ScheduleOccurrence {
   end: string;
   endBehavior: ScheduleEndBehavior;
   items: ScheduleItem[];
+  // What the calendar entry points at (its target, plus this week's plan).
+  source?: string;
+  // The Api could not look this content up just now.
+  unresolved?: boolean;
 }
 
 export interface ScheduleManifest {
@@ -47,6 +53,8 @@ export interface ScheduleManifest {
   fallbackTitle?: string;
   fallback: ScheduleItem[] | null;
   occurrences: ScheduleOccurrence[];
+  // Set on the TV: events the Api could not look up and that this TV has no earlier copy of.
+  unfilled?: { title?: string; start: string; end: string }[];
 }
 
 export interface DownloadedItemInterface {

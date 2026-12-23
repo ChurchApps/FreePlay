@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, TouchableHighlight, BackHandler, ActivityIndicator, Animated, Easing, Platform } from "react-native";
 import { useTranslation } from "react-i18next";
-import { ApiHelper, CachedData, DeviceHelper, ScheduleSync, Styles, Colors, Typography, Utilities } from "../helpers";
+import { ApiHelper, CachedData, DeviceMode, DeviceHelper, ScheduleSync, Styles, Colors, Typography, Utilities } from "../helpers";
 import { SoundHelper } from "../helpers/SoundHelper";
 import { UsageHelper } from "../helpers/UsageHelper";
 import { DeviceInterface } from "../interfaces";
@@ -125,7 +125,10 @@ export const PlanPairingScreen = (props: Props) => {
         );
 
         console.log("Polling deviceId:", currentDeviceId, "status:", JSON.stringify(status));
-        if (status.paired) Utilities.setChurch(status.churchId);
+        if (status.paired) {
+          Utilities.setChurch(status.churchId);
+          await DeviceMode.remember(status.contentType, status.contentId);
+        }
 
         if (status.paired && status.contentType === "freeplayScreen") {
           UsageHelper.trackStep("tv_paired", { mode: "calendar" });

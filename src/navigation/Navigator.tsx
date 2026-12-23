@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { CachedData, Styles, ScheduleClock, ScheduleSync } from "../helpers";
+import { CachedData, DeviceHeartbeat, Styles, ScheduleClock, ScheduleSync } from "../helpers";
 import { SplashScreen, PlayerScreen, SettingsScreen, PlanPairingScreen, PlanDownloadScreen, ScheduledPlayerScreen, ContentBrowserScreen, ProviderDeviceAuthScreen, ProvidersScreen, AddProviderScreen, ProviderSettingsScreen, ProviderFormLoginScreen, ProviderOAuthScreen, ProviderDiscoveryScreen, ProviderDownloadScreen, DownloadsScreen } from "../screens";
 import { DimensionHelper } from "../helpers/DimensionHelper";
 import { UsageHelper } from "../helpers/UsageHelper";
@@ -91,6 +91,8 @@ export const Navigator = () => {
   };
 
   useEffect(init, []);
+
+  useEffect(() => DeviceHeartbeat.onSwitch(target => handleNavigate(target.page, target.data)), []);
 
   // Fire TV resumes the app on whatever screen was showing; a paired TV goes back to its schedule and refreshes.
   useEffect(() => {

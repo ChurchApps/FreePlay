@@ -1,4 +1,4 @@
-import { beforeEach, it, mock } from "node:test";
+import { beforeEach, describe, it, mock } from "node:test";
 import assert from "node:assert/strict";
 import RNFS from "react-native-fs";
 import { type AnyFn, assertCalledWithMatching, clearCalls, mocked } from "../../__tests__/assertHelpers";
@@ -86,7 +86,7 @@ it("heartbeat triggers manifest sync immediately when configHash or screen group
   assert.equal(ScheduleSync.screenGroupId, "G2");
   assert.equal(ScheduleSync.lastConfigHash, "hash2");
   assert.equal(ApiHelper.getAnonymous.mock.callCount(), 1);
-  assert.equal(ApiHelper.getAnonymous.mock.calls[0]?.arguments[0], "/screens/manifest/dev1");
+  assert.equal(ApiHelper.getAnonymous.mock.calls[0]?.arguments[0], "/screens/manifest/dev1?unresolved=1");
 });
 
 it("heartbeat triggers manifest sync after 4-hour refresh window even when configHash matches", async () => {
@@ -181,4 +181,71 @@ it("syncOnWake throttles within cooldown and syncs once cooldown has passed", as
   ScheduleSync.lastManifestSync = Date.now() - ScheduleSync.WAKE_SYNC_COOLDOWN_MS - 1000;
   await ScheduleSync.syncOnWake();
   assert.equal(ApiHelper.getAnonymous.mock.callCount(), 1);
+});
+
+const lobby = { cacheKey: "lobby-01", title: "Lobby slide", mediaType: "image", seconds: 8, loopVideo: false, url: "https://dl.example.com/l.png", resolve: "url" } as any;
+const inHours = (h: number) => new Date(Date.now() + h * 3600000).toISOString();
+const sunday = (more: object) => ({ id: "A-1", title: "Lobby", start: inHours(24), end: inHours(26), endBehavior: "loop", source: "folder:1", items: [lobby], ...more });
+const lastStatus = () => (ApiHelper.post.mock.calls.at(-1) as any).arguments[1];
+
+it("keeps the files and the event when the provider can't be reached, and says so", async () => {
+  const validUntil = inHours(160);
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => ({ ...manifest, rev: "r2", validUntil, occurrences: [sunday({})] }));
+  await ScheduleSync.sync();
+  assert.deepEqual(lastStatus().stale, []);
+
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => ({ ...manifest, rev: "r3", validUntil, occurrences: [sunday({ id: "A-2", items: [], unresolved: true })] }));
+  await ScheduleSync.sync();
+  assert.deepEqual(ScheduleSync.manifest?.occurrences[0].items, [lobby]);
+  assert.equal(ScheduleSync.isCached("lobby-01"), true);
+  assert.deepEqual(lastStatus().stale, ["Lobby"]);
+  assert.equal(lastStatus().readyThrough, validUntil);
+});
+
+it("still drops an event the church removed", async () => {
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => ({ ...manifest, rev: "r2", occurrences: [sunday({})] }));
+  await ScheduleSync.sync();
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => ({ ...manifest, rev: "r3" }));
+  await ScheduleSync.sync();
+  assert.equal(ScheduleSync.isCached("lobby-01"), false);
+});
+
+it("is only ready up to an event it has no earlier copy of", async () => {
+  const start = inHours(24);
+  ApiHelper.getAnonymous.mock.mockImplementation(async () => ({ ...manifest, rev: "r4", validUntil: inHours(160), occurrences: [sunday({ start, items: [], unresolved: true })] }));
+  await ScheduleSync.sync();
+  assert.deepEqual(ScheduleSync.manifest?.occurrences, []);
+  assert.equal(lastStatus().readyThrough, start);
+  assert.deepEqual(lastStatus().stale, ["Lobby"]);
+});
+
+describe("a file replaced under the same address", () => {
+  const withVersion = (version: string) => ({ ...slide, headers: undefined, version });
+  const serve = (version: string) => ApiHelper.getAnonymous.mock.mockImplementation(async () => ({ ...manifest, rev: "v" + version, fallback: [withVersion(version)] }));
+
+  it("is downloaded next to the old copy, which plays until the new one is complete", async () => {
+    serve("1");
+    await ScheduleSync.sync();
+    // Already on disk from before versions existed: nothing to download.
+    assert.equal(mocked(RNFS.downloadFile).mock.callCount(), 0);
+    const old = ScheduleSync.localPath(slide);
+
+    serve("2");
+    mocked(RNFS.downloadFile).mock.mockImplementationOnce(() => ({ jobId: 1, promise: Promise.resolve({ jobId: 1, statusCode: 500, bytesWritten: 0 }) }));
+    await ScheduleSync.sync();
+    assert.equal(ScheduleSync.localPath(slide), old);
+    assert.equal(ScheduleSync.isCached("kids-04"), true);
+    assert.deepEqual(ScheduleSync.missing, ["04-kids-church.png"]);
+
+    ScheduleSync.playingPath = old;
+    (RNFS as any).readDir = mock.fn(async () => [{ name: "kids-04.png", path: old, size: 1 }]);
+    await ScheduleSync.sync();
+    assert.match(ScheduleSync.localPath(slide), /kids-04-v2\.png$/);
+    assert.deepEqual(ScheduleSync.missing, []);
+    assert.ok(!mocked(RNFS.unlink).mock.calls.some(c => c.arguments[0] === old), "the copy on screen stays");
+
+    ScheduleSync.playingPath = null;
+    await ScheduleSync.sync();
+    assert.ok(mocked(RNFS.unlink).mock.calls.some(c => c.arguments[0] === old));
+  });
 });

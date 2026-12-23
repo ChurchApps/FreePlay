@@ -2,7 +2,7 @@
 import React, { useRef, useEffect, useState } from "react";
 import { View, Text, Animated, Easing } from "react-native";
 import { useTranslation } from "react-i18next";
-import { ApiHelper, CachedData, DeviceHelper, Styles, Colors, Typography, PlanSync, ScheduleSync, TutorialHelper, Utilities } from "../helpers";
+import { ApiHelper, CachedData, DeviceHeartbeat, DeviceHelper, Styles, Colors, Typography, PlanSync, ScheduleSync, TutorialHelper, Utilities } from "../helpers";
 import { ProviderAuthHelper, ProviderSettingsHelper, ProviderSyncHelper, AnnouncementsHelper } from "../helpers";
 import { getFreePlayProviders, getProvider } from "../providers";
 import { Branding, isLocked, lockedProviderId } from "../branding";
@@ -144,7 +144,10 @@ export const SplashScreen = (props: Props) => {
     Promise.all([minDisplayTime, loadData()]).then(([, connectedProviders]) => {
       navigate(connectedProviders);
       if (ScheduleSync.isScheduled()) ScheduleSync.sync();
-      else PlanSync.syncCurrentPlan();
+      else {
+        PlanSync.syncCurrentPlan();
+        DeviceHeartbeat.beat();
+      }
       AnnouncementsHelper.sync();
       ProviderSyncHelper.syncRemote();
     });
