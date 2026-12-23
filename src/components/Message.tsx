@@ -5,6 +5,7 @@ import { Colors } from "../helpers/Styles";
 import { MessageFileInterface } from "../interfaces";
 import { Image, View, Text, ActivityIndicator, StyleSheet } from "react-native";
 import { DimensionHelper } from "../helpers/DimensionHelper";
+import { PlayerHelper } from "../helpers/PlayerHelper";
 import Video from "react-native-video";
 import Icon from "react-native-vector-icons/MaterialIcons";
 
@@ -31,6 +32,12 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
   const [isLoading, setIsLoading] = React.useState(true);
   const [showLoadingOverlay, setShowLoadingOverlay] = React.useState(false);
   const errorTimer = React.useRef<NodeJS.Timeout | null>(null);
+  // Reconnecting a stream: `attempt` remounts the media, which then resumes at the last position it reached.
+  const [attempt, setAttempt] = React.useState(0);
+  const [reconnecting, setReconnecting] = React.useState(false);
+  const attemptRef = React.useRef(0);
+  const positionRef = React.useRef(0);
+  const resumeAtRef = React.useRef(0);
 
   React.useImperativeHandle(ref, () => ({ seek: (time: number) => { videoRef.current?.seek(time); } }));
 
@@ -44,6 +51,11 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
     setShowError(false);
     setIsLoading(true);
     setShowLoadingOverlay(false);
+    setAttempt(0);
+    setReconnecting(false);
+    attemptRef.current = 0;
+    positionRef.current = 0;
+    resumeAtRef.current = 0;
     return () => { if (errorTimer.current) clearTimeout(errorTimer.current); errorTimer.current = null; };
   }, [props.file]);
 
@@ -68,10 +80,24 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
     let cancelled = false;
     CachedData.remoteSource(sourceUrl).then((source) => { if (!cancelled) setRemoteSource(source); });
     return () => { cancelled = true; };
-  }, [needsRemoteSource, sourceUrl]);
+  }, [needsRemoteSource, sourceUrl, attempt]);
 
   const handleVideoError = (_error: any) => {
     if (errorTimer.current) return;
+    const isStream = !props.downloaded && /^https?:/i.test(sourceUrl);
+    const delay = isStream ? PlayerHelper.reconnectDelay(attemptRef.current, positionRef.current > 0) : null;
+    if (delay !== null) {
+      setReconnecting(true);
+      setIsLoading(true);
+      errorTimer.current = setTimeout(() => {
+        errorTimer.current = null;
+        attemptRef.current++;
+        resumeAtRef.current = positionRef.current;
+        setReconnecting(false);
+        setAttempt(attemptRef.current);
+      }, delay);
+      return;
+    }
     setIsLoading(false);
     setHasError(true);
     setShowError(true);
@@ -85,7 +111,7 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
 
   // Safety timeout: if video hasn't loaded within 15 seconds, auto-advance
   React.useEffect(() => {
-    if (!isLoading || hasError) return;
+    if (!isLoading || hasError || reconnecting) return;
     const url = props.file.url || "";
     const isVideo = props.file.fileType === "video" || props.file.fileType === "audio"
       || /\.(mp4|webm|mp3|m4a)$/i.test(url.split("?")[0])
@@ -98,7 +124,35 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
     }, 15000);
 
     return () => clearTimeout(safetyTimer);
-  }, [isLoading, hasError, props.file]);
+  }, [isLoading, hasError, props.file, reconnecting, attempt]);
+
+  const handleLoad = () => {
+    setIsLoading(false);
+    if (resumeAtRef.current > 0) videoRef.current?.seek(resumeAtRef.current);
+  };
+
+  // The stream came back by itself while a reconnect was waiting.
+  const handleBuffer = (isBuffering: boolean) => {
+    if (!isBuffering && reconnecting && errorTimer.current) {
+      clearTimeout(errorTimer.current);
+      errorTimer.current = null;
+      setReconnecting(false);
+    }
+    setIsLoading(isBuffering);
+  };
+
+  const handleProgress = (data: { currentTime: number; playableDuration: number }) => {
+    // Ignore the moment at the start before the resume seek lands.
+    if (data.currentTime >= resumeAtRef.current) {
+      positionRef.current = data.currentTime;
+      if (data.currentTime > resumeAtRef.current + 5) attemptRef.current = 0;
+    } else if (resumeAtRef.current > 0 && data.currentTime > 5) {
+      // Rewound by hand.
+      resumeAtRef.current = 0;
+      positionRef.current = data.currentTime;
+    }
+    props.onProgress?.(data);
+  };
 
   const getMessageType = (): "image" | "video" => {
     if (props.file.fileType === "video" || props.file.fileType === "audio") return "video";
@@ -124,6 +178,7 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
   const getVideo = () => {
     if (!resolvedSource) return <View style={{ width: DimensionHelper.wp("100%"), height: DimensionHelper.hp("100%") }} />;
     return (<Video
+      key={attempt}
       ref={videoRef}
       source={resolvedSource}
       repeat={props.file.loopVideo}
@@ -132,9 +187,9 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
       paused={internalPaused}
       playInBackground={false}
       playWhenInactive={false}
-      onProgress={props.onProgress}
-      onLoad={() => setIsLoading(false)}
-      onBuffer={({ isBuffering }) => setIsLoading(isBuffering)}
+      onProgress={handleProgress}
+      onLoad={handleLoad}
+      onBuffer={({ isBuffering }) => handleBuffer(isBuffering)}
       onEnd={props.file.loopVideo ? undefined : props.onEnd}
       onError={handleVideoError}
       controls={false}
@@ -146,6 +201,7 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
   const getImage = () => {
     if (!resolvedSource) return <View style={{ width: DimensionHelper.wp("100%"), height: DimensionHelper.hp("100%") }} />;
     return (<Image
+      key={attempt}
       source={resolvedSource}
       style={{ width: DimensionHelper.wp("100%"), height: DimensionHelper.hp("100%") }}
       onLoad={() => setIsLoading(false)}
@@ -155,13 +211,13 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
 
   const content = React.useMemo(() => {
     return getMessageType() === "video" ? getVideo() : getImage();
-  }, [props.file, internalPaused, resolvedSource]);
+  }, [props.file, internalPaused, resolvedSource, attempt, reconnecting]);
 
   const loadingOverlay = (
     <View style={styles.loadingOverlay}>
       <ActivityIndicator size="large" color={Colors.primary} />
       <Text style={styles.loadingSubtitle}>
-        {getMessageType() === "video" ? t("message.loadingVideo") : t("message.loadingImage")}
+        {reconnecting || attempt > 0 ? t("message.reconnecting") : getMessageType() === "video" ? t("message.loadingVideo") : t("message.loadingImage")}
       </Text>
     </View>
   );

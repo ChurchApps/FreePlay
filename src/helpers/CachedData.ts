@@ -2,7 +2,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { MessageFileInterface, CurrentPlan, ContentFolder } from "@churchapps/content-providers";
 import RNFS from "react-native-fs";
 import * as Sentry from "@sentry/react-native";
+import { ErrorHelper } from "./ErrorHelper";
 import { ProviderAuthHelper } from "./ProviderAuthHelper";
+
+const VERSIONS_KEY = "fileVersions";
 
 export class CachedData {
   static messageFiles: MessageFileInterface[];
@@ -95,11 +98,16 @@ export class CachedData {
     }
   }
 
+  // Links whose last download failed; the player streams these instead of looking for a file that isn't there.
+  static notDownloaded = new Set<string>();
+
+  // Resolves with the files that could not be downloaded.
   static async prefetch(
     files: MessageFileInterface[],
     changeCallback: (cached: number, total: number) => void,
     fileProgressCallback?: (progress: number) => void
-  ) {
+  ): Promise<MessageFileInterface[]> {
+    const failed: MessageFileInterface[] = [];
     this.cachedItems = 0;
     this.downloadedBytes = 0;
     this.totalBytes = 0;
@@ -121,7 +129,11 @@ export class CachedData {
           continue;
         }
         await this.load(f, fileProgressCallback);
+        this.notDownloaded.delete(f.url);
       } catch (e) {
+        failed.push(f);
+        this.notDownloaded.add(f.url);
+        ErrorHelper.reportDownload(f.url, e);
         const errorMessage = e instanceof Error ? e.message : String(e);
         console.log("Download Failed: " + errorMessage);
 
@@ -129,7 +141,7 @@ export class CachedData {
         if (!errorMessage.includes("abort") && !errorMessage.includes("cancelled")) {
           Sentry.addBreadcrumb({
             category: "download",
-            message: `Download failed for ${f.url}: ${errorMessage}`,
+            message: `Download failed: ${errorMessage}`,
             level: "warning"
           });
         }
@@ -138,6 +150,7 @@ export class CachedData {
       this.cachedItems = i;
       changeCallback(this.cachedItems, this.totalCachableItems);
     }
+    return failed;
   }
 
   static googleDriveFileId(url: string): string {
@@ -188,7 +201,7 @@ export class CachedData {
 
   static async remoteSource(url: string): Promise<{ uri: string; headers?: Record<string, string> }> {
     if (this.isGoogleDriveUrl(url)) {
-      const auth = await ProviderAuthHelper.getAuth("googledrive");
+      const auth = await ProviderAuthHelper.refreshIfNeeded("googledrive") || await ProviderAuthHelper.getAuth("googledrive");
       return { uri: this.googleDriveMediaUrl(url), headers: auth?.access_token ? { Authorization: `Bearer ${auth.access_token}` } : undefined };
     }
     if (this.oneDriveItemId(url)) return { uri: await this.oneDriveDownloadUrl(url) };
@@ -218,7 +231,48 @@ export class CachedData {
     return dataUrl;
   }
 
+  // Which copy of a replaceable file is on disk, by the path it has without a version. `old` is a replaced copy still to delete.
+  // Paths are relative to the cache folder, which iOS can move when the app updates.
+  private static versions: Record<string, { version: string; path: string; old?: string }> = {};
+
+  // Lessons.church and ChurchApps storage keep a file's address when it is replaced and only change `?dt=<upload time>`.
+  // On any other host the query string is a signature or token that says nothing about the file.
+  static fileVersion(url: string | undefined): string {
+    return /^https:\/\/content\.(?:lessons\.church|churchapps\.org)\/[^?#]*\?(?:[^#]*&)?dt=(\d+)(?:[&#]|$)/i.exec(url || "")?.[1] || "";
+  }
+
+  static async loadFileVersions(): Promise<void> {
+    this.versions = await this.getAsyncStorage(VERSIONS_KEY) || {};
+    const replaced = Object.values(this.versions).filter(v => v.old);
+    for (const v of replaced) {
+      await RNFS.unlink(RNFS.CachesDirectoryPath + decodeURIComponent(v.old)).catch(() => {});
+      delete v.old;
+    }
+    if (replaced.length > 0) await this.setAsyncStorage(VERSIONS_KEY, this.versions);
+  }
+
+  // Same file and same copy of it, whatever the link's signature.
+  static fileKey(file: MessageFileInterface): string {
+    return this.basePath(file.url || "", file.fileType) + "|" + this.fileVersion(file.url);
+  }
+
   static getFilePath(url: string, fileType?: string) {
+    const base = this.basePath(url, fileType);
+    const copy = this.versions[this.relative(base)]?.path;
+    return copy ? RNFS.CachesDirectoryPath + copy : base;
+  }
+
+  private static relative(path: string): string {
+    return path.startsWith(RNFS.CachesDirectoryPath) ? path.slice(RNFS.CachesDirectoryPath.length) : path;
+  }
+
+  // An older link, such as one in a saved plan, never brings an older copy back.
+  private static wasReplaced(file: MessageFileInterface): boolean {
+    const known = this.versions[this.relative(this.basePath(file.url, file.fileType))]?.version;
+    return !!known && Number(this.fileVersion(file.url)) > Number(known);
+  }
+
+  private static basePath(url: string, fileType?: string) {
     if (!url) return "";
     const freeShowPath = this.freeShowImagePath(url);
     if (freeShowPath) return freeShowPath;
@@ -245,12 +299,44 @@ export class CachedData {
   // A second request for a file that is still downloading waits for that download instead of treating the partial file as cached.
   static load(file: MessageFileInterface, fileProgressCallback?: (progress: number) => void): Promise<void> {
     if (!file.url) return Promise.resolve();
-    const fullPath = decodeURIComponent(this.getFilePath(file.url, file.fileType));
-    const pending = this.inFlight.get(fullPath);
+    const key = this.fileKey(file);
+    const pending = this.inFlight.get(key);
     if (pending) return pending;
-    const job = this.loadOnce(file, fullPath, fileProgressCallback).finally(() => this.inFlight.delete(fullPath));
-    this.inFlight.set(fullPath, job);
+    const job = this.loadLatest(file, fileProgressCallback).finally(() => this.inFlight.delete(key));
+    this.inFlight.set(key, job);
     return job;
+  }
+
+  private static async loadLatest(file: MessageFileInterface, fileProgressCallback?: (progress: number) => void) {
+    const current = this.getFilePath(file.url, file.fileType);
+    const version = this.fileVersion(file.url);
+    if (!version) return this.loadOnce(file, decodeURIComponent(current), fileProgressCallback);
+    const base = this.basePath(file.url, file.fileType);
+    if (!this.wasReplaced(file)) {
+      // A file downloaded before versions were kept counts as current, so an app update doesn't download everything again.
+      await this.loadOnce(file, decodeURIComponent(current), fileProgressCallback);
+      if (!this.versions[this.relative(base)]) await this.setVersion(base, { version, path: current });
+      return;
+    }
+    const next = base.replace(/(\.\w+)?$/, "-v" + version + "$1");
+    const hadOld = await RNFS.exists(decodeURIComponent(current));
+    try {
+      await this.loadOnce(file, decodeURIComponent(next), fileProgressCallback);
+    } catch (e) {
+      if (!hadOld) throw e;
+      // The earlier copy still plays; the next download tries again.
+      ErrorHelper.reportDownload(file.url, e);
+      return;
+    }
+    // The old copy may be on screen, so leave it until the next launch.
+    const inUse = this.currentScreen === "player";
+    if (hadOld && !inUse) await RNFS.unlink(decodeURIComponent(current)).catch(() => {});
+    await this.setVersion(base, { version, path: next, ...(hadOld && inUse ? { old: current } : {}) });
+  }
+
+  private static async setVersion(base: string, value: { version: string; path: string; old?: string }) {
+    this.versions[this.relative(base)] = { version: value.version, path: this.relative(value.path), ...(value.old ? { old: this.relative(value.old) } : {}) };
+    await this.setAsyncStorage(VERSIONS_KEY, this.versions);
   }
 
   // Download to a .part file and move it into place only when complete, so an interrupted download is never mistaken for a cached file.
@@ -325,6 +411,7 @@ export class CachedData {
       let fullPath = this.getFilePath(f.url, f.fileType);
       fullPath = decodeURIComponent(fullPath);
       if (!await RNFS.exists(fullPath)) return false;
+      if (this.wasReplaced(f)) return false;
     }
     return true;
   }

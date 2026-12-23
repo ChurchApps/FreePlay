@@ -8,6 +8,7 @@ import LinearGradient from "react-native-linear-gradient";
 import { ContentFolder } from "../interfaces";
 import { getProvider } from "../providers";
 import { SvgUri } from "react-native-svg";
+import { IncompleteDownload } from "../components/IncompleteDownload";
 
 type Props = {
   navigateTo(page: string, data?: any): void;
@@ -25,7 +26,8 @@ export const ProviderDownloadScreen = (props: Props) => {
   const [cachedItems, setCachedItems] = React.useState(CachedData.cachedItems);
   const [currentFileProgress, setCurrentFileProgress] = React.useState(0);
   const [ready, setReady] = React.useState(false);
-  const [mode, setMode] = React.useState<"choosing" | "downloading" | "ready">("choosing");
+  const [mode, setMode] = React.useState<"choosing" | "downloading" | "incomplete" | "ready">("choosing");
+  const [failedCount, setFailedCount] = React.useState(0);
   const [focusedBtn, setFocusedBtn] = React.useState<"download" | "stream">("download");
   const buttonFadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -78,6 +80,7 @@ export const ProviderDownloadScreen = (props: Props) => {
   };
 
   const handleDownload = () => {
+    setFailedCount(0);
     setMode("downloading");
     startDownload();
   };
@@ -100,6 +103,13 @@ export const ProviderDownloadScreen = (props: Props) => {
             <Text style={Styles.smallWhiteText} numberOfLines={1}>{t("providerDownload.stream")}</Text>
           </TouchableHighlight>
         </View>
+      </>);
+    }
+
+    if (mode === "incomplete") {
+      return (<>
+        <Text style={Styles.H2}>{props.title || t("providerDownload.fallbackTitle")}</Text>
+        <IncompleteDownload failed={failedCount} total={totalItems} onRetry={handleDownload} onPlay={handleStart} />
       </>);
     }
 
@@ -147,7 +157,9 @@ export const ProviderDownloadScreen = (props: Props) => {
     if (files && files.length > 0) {
       setReady(false);
       await StorageManager.ensureFreeSpace([downloadKey]);
-      CachedData.prefetch(files, updateCounts, updateFileProgress).then(() => {
+      CachedData.prefetch(files, updateCounts, updateFileProgress).then(failed => {
+        setFailedCount(failed.length);
+        if (failed.length > 0) setMode("incomplete");
         setReady(true);
         DownloadIndex.addEntry({
           downloadKey,
@@ -195,7 +207,7 @@ export const ProviderDownloadScreen = (props: Props) => {
 
   useEffect(init, []);
   useEffect(() => {
-    if (ready && cachedItems === totalItems && mode === "downloading") {
+    if (ready && cachedItems === totalItems && mode === "downloading" && failedCount === 0) {
       setMode("ready");
       Animated.timing(buttonFadeAnim, {
         toValue: 1,

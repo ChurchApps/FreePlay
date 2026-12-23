@@ -64,6 +64,13 @@ export class PlayerHelper {
     return this.slideSeconds(file);
   }
 
+  // How long to wait before reconnecting a stream that stalled, or null to give up. Something that was already playing gets
+  // one to two minutes; something that never started is more likely broken, so it gets two quick tries.
+  static reconnectDelay(attempt: number, hasPlayed: boolean): number | null {
+    if (attempt >= (hasPlayed ? 6 : 2)) return null;
+    return Math.min(1000 * 2 ** attempt, 15000);
+  }
+
   // Duration is 0 or missing until the video reports it, so only clamp at the end once it is known.
   static seekTarget(position: number, delta: number, duration?: number): number {
     const target = Math.max(0, position + delta);

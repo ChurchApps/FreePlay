@@ -19,6 +19,7 @@ export const SplashScreen = (props: Props) => {
   const [showConnecting, setShowConnecting] = useState(false);
 
   const loadData = async () => {
+    await CachedData.loadFileVersions();
     CachedData.resolution = await CachedData.getAsyncStorage("resolution") || "720";
 
     CachedData.providerId = await CachedData.getAsyncStorage("providerId");
