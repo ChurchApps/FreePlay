@@ -36,6 +36,8 @@ mock.module("../../helpers", {
   exports: {
     Styles: styles.Styles,
     Typography: styles.Typography,
+    Colors: styles.Colors,
+    ProviderReach: {},
     CachedData: { fileKey: (f: any) => f.url },
     DownloadIndex: { generateKey: () => "key" },
     ProviderAuthHelper: {},
@@ -43,13 +45,14 @@ mock.module("../../helpers", {
     Utilities: { formatServiceDate: (d: string) => d }
   }
 });
+mock.module("../../components/CantConnect", { exports: { CantConnect: "CantConnect" } });
 mock.module("../../components/IncompleteDownload", { exports: { IncompleteDownload: "IncompleteDownload" } });
 
 const { PlanDownloadScreen } = await import("../PlanDownloadScreen");
 
 const plan = { id: "p1", title: "Sunday", files: [{ url: "https://a.com/1.mp4" }, { url: "https://a.com/2.mp4" }] };
 
-// State order: plan, totalItems, cachedItems, ready, failedCount, refreshKey, loadFailed, loading, offlineCheck
+// State order: plan, totalItems, cachedItems, ready, failedCount, refreshKey, loadFailed, loading, offlineCheck, cantConnect
 function render(values: any[]) {
   state = values;
   call = 0;
@@ -70,6 +73,20 @@ describe("PlanDownloadScreen", () => {
     assert.match(render([
       null, 0, 0, false, 0, "", true, false, true
     ]), /plan-download-load-failed/);
+  });
+
+  it("says it can't connect, not that no plan is scheduled, when the provider is down", () => {
+    const tree = render([
+      null, 0, 0, false, 0, "", true, false, true, true
+    ]);
+    assert.match(tree, /"CantConnect"/);
+    assert.doesNotMatch(tree, /planDownload\.loadFailed/);
+  });
+
+  it("keeps offering the saved plan while the provider is down", () => {
+    assert.match(render([
+      plan, 2, 2, true, 0, "", true, false, true, true
+    ]), /plan-download-start-btn/);
   });
 
   it("does not offer a plain Start when files are missing", () => {

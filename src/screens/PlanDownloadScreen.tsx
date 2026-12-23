@@ -2,12 +2,13 @@ import React, { useEffect, useRef } from "react";
 import { View, Text, TouchableHighlight, ActivityIndicator, BackHandler, ImageBackground } from "react-native";
 import { useTranslation } from "react-i18next";
 import Icon from "react-native-vector-icons/MaterialIcons";
-import { CachedData, Styles, DownloadIndex, ProviderAuthHelper, StorageManager, Typography, Utilities } from "../helpers";
+import { CachedData, Styles, DownloadIndex, ProviderAuthHelper, ProviderReach, StorageManager, Typography, Utilities } from "../helpers";
 import { Colors } from "../helpers/Styles";
 import { DimensionHelper } from "../helpers/DimensionHelper";
 import { CurrentPlan } from "@churchapps/content-providers";
 import { getProvider } from "../providers";
 import LinearGradient from "react-native-linear-gradient";
+import { CantConnect } from "../components/CantConnect";
 import { IncompleteDownload } from "../components/IncompleteDownload";
 
 type Props = {
@@ -27,6 +28,7 @@ export const PlanDownloadScreen = (props: Props) => {
   const [loadFailed, setLoadFailed] = React.useState(false);
   const [loading, setLoading] = React.useState(true);
   const [offlineCheck, setOfflineCheck] = React.useState(false);
+  const [cantConnect, setCantConnect] = React.useState(false);
 
   const updateCounts = (cached: number, total: number): void => {
     setCachedItems(cached);
@@ -127,6 +129,7 @@ export const PlanDownloadScreen = (props: Props) => {
   const loadData = async () => {
     setLoading(true);
     setLoadFailed(false);
+    setCantConnect(false);
 
     // The saved plan starts right away and stays playable when the newest one can't be loaded, unless this TV was paired to another plan type since.
     const pairing = JSON.stringify([CachedData.providerId, CachedData.pairingData]);
@@ -142,8 +145,8 @@ export const PlanDownloadScreen = (props: Props) => {
       const provider = getProvider(providerId);
       if (!provider?.getCurrentPlan) { setLoadFailed(true); setLoading(false); return; }
 
-      const auth = await ProviderAuthHelper.refreshIfNeeded(providerId);
-      const currentPlan = await provider.getCurrentPlan(auth);
+      const { result: currentPlan, unreachable } = await ProviderReach.watch(async () => provider.getCurrentPlan(await ProviderAuthHelper.refreshIfNeeded(providerId)));
+      setCantConnect(unreachable);
       if (!currentPlan) { setLoadFailed(true); setLoading(false); return; }
 
       setPlan(currentPlan);
@@ -152,9 +155,6 @@ export const PlanDownloadScreen = (props: Props) => {
       await CachedData.setAsyncStorage("currentPlanPairing", pairing);
     } catch (ex) {
       console.error("Error loading plan:", ex);
-      if (!cachedPlan && ex.toString().indexOf("Network request failed") > -1) {
-        props.navigateTo("offline");
-      }
       setLoadFailed(true);
     } finally {
       setLoading(false);
@@ -228,6 +228,16 @@ export const PlanDownloadScreen = (props: Props) => {
     if (offlineCheck && loading && !hasSavedPlan.current) props.navigateTo("offline");
   }, [offlineCheck]);
 
+  const retry = () => { setLoadFailed(false); setRefreshKey(new Date().getTime().toString()); };
+
+  if (loadFailed && !plan && cantConnect) {
+    return (
+      <View style={{ ...Styles.menuScreen, flex: 1, width: DimensionHelper.wp("100%") }}>
+        <CantConnect name={getProvider(CachedData.providerId)?.name} onRetry={retry} onOpenDownloads={() => props.navigateTo("downloads")} />
+      </View>
+    );
+  }
+
   if (loadFailed && !plan) {
     return (
       <View testID="plan-download-load-failed" style={{ ...Styles.menuScreen, flex: 1, width: DimensionHelper.wp("100%"), justifyContent: "center", alignItems: "center" }}>
@@ -241,7 +251,7 @@ export const PlanDownloadScreen = (props: Props) => {
         <TouchableHighlight
           style={{ backgroundColor: Colors.primaryDark, paddingVertical: DimensionHelper.hp("1.5%"), paddingHorizontal: DimensionHelper.wp("3%"), marginTop: DimensionHelper.hp("3%"), borderRadius: 12 }}
           underlayColor={Colors.primary}
-          onPress={() => { setLoadFailed(false); setRefreshKey(new Date().getTime().toString()); }}
+          onPress={retry}
           hasTVPreferredFocus={true}
         >
           <Text style={Styles.smallWhiteText}>{t("planDownload.tryAgain")}</Text>

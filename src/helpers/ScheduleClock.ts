@@ -34,6 +34,12 @@ export class ScheduleClock {
     return upcoming[0] || null;
   }
 
+  // Nothing to show because the schedule, or what is scheduled now, could not be loaded, rather than because nothing is scheduled.
+  static cantConnect(manifest: ScheduleManifest | null, now: number, unreachable: boolean): boolean {
+    if (!manifest || this.isExpired(manifest, now)) return unreachable;
+    return (manifest.unfilled || []).some(o => time(o.start) <= now && now < time(o.end));
+  }
+
   // "Play once, then hold the last slide" is retired. A saved holdLast row plays as teacher paced.
   static playbackBehavior(behavior: ScheduleEndBehavior): ScheduleEndBehavior {
     return behavior === "holdLast" ? "teacherPaced" : behavior;

@@ -38,19 +38,25 @@ mock.module("react-i18next", { exports: { useTranslation: () => ({ t: (key: stri
 mock.module("react-native-vector-icons/MaterialIcons", { exports: { default: "Icon" } });
 mock.module("react-native-svg", { exports: { SvgUri: "SvgUri" } });
 const styles = await import("../../helpers/Styles");
+const { ProviderReach } = await import("../../helpers/ProviderReach");
+let downloads: any[] = [];
+const provider = { name: "Test Provider", logos: { dark: "" }, requiresAuth: true, authTypes: ["device_flow"], getPlaylist: async (): Promise<any> => null };
 mock.module("../../helpers", {
   exports: {
     Styles: styles.Styles,
     Colors: styles.Colors,
     Typography: styles.Typography,
     CachedData: { lastFocusedIndex: {}, savedFocusIndex: () => undefined },
-    ProviderAuthHelper: {},
+    ProviderAuthHelper: { refreshIfNeeded: async () => ({ access_token: "t" }), getAuth: async () => ({}) },
+    ProviderReach,
+    DownloadIndex: { generateKey: (_: string, ids: any) => ids.providerId + ":" + ids.title, getVerifiedEntries: async () => downloads },
     ProviderSettingsHelper: {},
     AnnouncementsHelper: {}
   }
 });
-mock.module("../../components", { exports: { MenuHeader: "MenuHeader", SkeletonCard: "SkeletonCard", EmptyState: "EmptyState", SectionTutorial: "SectionTutorial" } });
-mock.module("../../providers", { exports: { getProvider: () => ({ name: "Test Provider", logos: { dark: "" }, requiresAuth: true, authTypes: ["device_flow"] }) } });
+mock.module("../../interfaces", { exports: { ContentItem: undefined, ContentFolder: undefined, ContentFile: undefined, isContentFolder: (i: any) => i.type === "folder", isContentFile: (i: any) => i.type === "file" } });
+mock.module("../../components", { exports: { CantConnect: "CantConnect", MenuHeader: "MenuHeader", SkeletonCard: "SkeletonCard", EmptyState: "EmptyState", SectionTutorial: "SectionTutorial" } });
+mock.module("../../providers", { exports: { getProvider: () => provider } });
 
 const { default: React } = await import("react");
 const { ContentBrowserScreen } = await import("../ContentBrowserScreen");
@@ -106,5 +112,32 @@ describe("ContentBrowserScreen after the server refuses the pairing", () => {
     assert.equal(findText(button, "contentBrowser.pairAgain"), true);
     button.props.onPress();
     assertCalledWith(navigateTo, "providerDeviceAuth", { providerId: "test" });
+  });
+});
+
+describe("ContentBrowserScreen when the provider is down", () => {
+  it("says it can't connect instead of showing an empty folder", () => {
+    const tree = render([[], false, false, null, false, {}]);
+    assert.equal(findType(tree, "CantConnect").props.name, "Test Provider");
+    assert.equal(findText(tree, "contentBrowser.noContent"), false);
+  });
+
+  const openLesson = async () => {
+    const folder = { type: "folder", id: "f1", title: "Week 1", path: "/lessons/week1", isLeaf: true };
+    const navigateTo = mock.fn<(page: string, data?: any) => void>();
+    const list = findType(render([[folder], false], navigateTo), "FlatList");
+    list.props.renderItem({ item: folder, index: 0 }).props.onPress();
+    await new Promise(resolve => setTimeout(resolve, 20));
+    return navigateTo.mock.calls.map(c => c.arguments[0]);
+  };
+
+  it("opens a lesson that is already downloaded", async () => {
+    const fetchMock = mock.method(globalThis, "fetch", async () => { throw new TypeError("Network request failed"); });
+    provider.getPlaylist = async () => { await fetch("https://provider.test").catch(() => {}); return null; };
+    downloads = [{ downloadKey: "test:/lessons/week1", messageFiles: [{ url: "https://a.com/1.mp4" }] }];
+    assert.deepEqual(await openLesson(), ["providerDownload"]);
+    downloads = [];
+    assert.deepEqual(await openLesson(), []);
+    fetchMock.mock.restore();
   });
 });

@@ -221,3 +221,21 @@ describe("ScheduleClock.returnsToSchedule", () => {
     assert.equal(ScheduleClock.returnsToSchedule(true, "contentBrowser", "active", "background"), false);
   });
 });
+
+describe("ScheduleClock.cantConnect", () => {
+  it("is true when the schedule itself never loaded or ran out while offline", () => {
+    assert.equal(ScheduleClock.cantConnect(null, at("09:00"), true), true);
+    assert.equal(ScheduleClock.cantConnect({ ...manifest, validUntil: "2026-10-18T08:00:00Z" }, at("09:00"), true), true);
+    assert.equal(ScheduleClock.cantConnect(null, at("09:00"), false), false);
+  });
+
+  it("is true while an event whose content could not be looked up is on", () => {
+    const outage = { ...manifest, occurrences: [], unfilled: [{ title: "Kids", start: "2026-10-18T09:00:00Z", end: "2026-10-18T10:00:00Z" }] };
+    assert.equal(ScheduleClock.cantConnect(outage, at("09:30"), false), true);
+    assert.equal(ScheduleClock.cantConnect(outage, at("10:00"), false), false);
+  });
+
+  it("is false when a loaded schedule simply has nothing on", () => {
+    assert.equal(ScheduleClock.cantConnect(manifest, at("12:00"), true), false);
+  });
+});

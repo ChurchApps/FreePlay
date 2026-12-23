@@ -44,6 +44,25 @@ const failVideo = (downloaded: boolean) => {
   return onError.mock.callCount();
 };
 
+describe("Message progress", () => {
+  const progressAfter = (load: any, progress: any) => {
+    const onProgress = mock.fn<(data: any) => void>();
+    const tree = (Message as any).render({ file: { url: "https://a.com/a.mp4", fileType: "video" }, downloaded: false, paused: false, onProgress }, null);
+    const video = findVideo(tree);
+    if (load) video.props.onLoad(load);
+    video.props.onProgress(progress);
+    return onProgress.mock.calls[0].arguments[0];
+  };
+
+  it("reports the video's full length, not how much has buffered", () => {
+    assert.deepEqual(progressAfter({ duration: 300 }, { currentTime: 30, playableDuration: 45, seekableDuration: 300 }), { currentTime: 30, duration: 300 });
+  });
+
+  it("falls back to the seekable length when the load event had none", () => {
+    assert.deepEqual(progressAfter(null, { currentTime: 30, playableDuration: 45, seekableDuration: 300 }), { currentTime: 30, duration: 300 });
+  });
+});
+
 describe("Message when a video fails", () => {
   beforeEach(() => mock.timers.enable({ apis: ["setTimeout"] }));
   afterEach(() => mock.timers.reset());

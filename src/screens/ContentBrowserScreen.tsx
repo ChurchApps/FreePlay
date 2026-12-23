@@ -19,8 +19,8 @@ import {
   isContentFolder,
   isContentFile
 } from "../interfaces";
-import { Styles, CachedData, ProviderAuthHelper, ProviderSettingsHelper, AnnouncementsHelper, Colors, Typography } from "../helpers";
-import { MenuHeader, SkeletonCard, EmptyState, SectionTutorial } from "../components";
+import { Styles, CachedData, ProviderAuthHelper, ProviderSettingsHelper, ProviderReach, DownloadIndex, AnnouncementsHelper, Colors, Typography } from "../helpers";
+import { CantConnect, MenuHeader, SkeletonCard, EmptyState, SectionTutorial } from "../components";
 import { getProvider } from "../providers";
 
 const toMessageFile = (f: ContentFile) => ({
@@ -52,6 +52,10 @@ export const ContentBrowserScreen = (props: Props) => {
   const [fetching, setFetching] = React.useState(false);
   const [focusedItemId, setFocusedItemId] = React.useState<string | null>(null);
   const [connectionExpired, setConnectionExpired] = React.useState(false);
+  // Set when the provider could not be reached; `folder` is the tile that was being opened, if any.
+  const [cantConnect, setCantConnect] = React.useState<{ folder?: ContentFolder } | null>(null);
+  const cantConnectRef = React.useRef(cantConnect);
+  cantConnectRef.current = cantConnect;
   const initialFocusSet = React.useRef(false);
   const focusedIndexRef = React.useRef<number>(0);
   const listRef = React.useRef<FlatList>(null);
@@ -105,17 +109,21 @@ export const ContentBrowserScreen = (props: Props) => {
 
     const version = ++requestVersionRef.current;
     setLoading(true);
+    setCantConnect(null);
 
-    const auth = await ProviderAuthHelper.refreshIfNeeded(props.providerId);
+    const { result, unreachable } = await ProviderReach.watch(async () => {
+      const auth = await ProviderAuthHelper.refreshIfNeeded(props.providerId);
+      if (await pairingLost(auth)) return "expired" as const;
+      return provider.browse(currentFolder?.path ?? null, auth);
+    });
     if (version !== requestVersionRef.current) return;
-    if (await pairingLost(auth)) {
+    if (result === "expired") {
       setConnectionExpired(true);
       setLoading(false);
       return;
     }
-
-    const data = await provider.browse(currentFolder?.path ?? null, auth);
-    if (version !== requestVersionRef.current) return;
+    if (unreachable) setCantConnect({});
+    const data = result || [];
 
     // Go's Small Group guides are text-only — nothing to present on a TV
     setItems(props.providerId === "gocurriculum" ? data.filter(i => i.id !== "small-group") : data);
@@ -130,6 +138,23 @@ export const ContentBrowserScreen = (props: Props) => {
     props.navigateTo("providerSettings", { providerId: props.providerId });
   };
 
+  // The provider can't be reached, but this lesson may already be on the TV.
+  const openDownloaded = async (folder: ContentFolder): Promise<boolean> => {
+    const downloadKey = DownloadIndex.generateKey("provider", { providerId: props.providerId, title: folder.path || folder.title });
+    const entry = (await DownloadIndex.getVerifiedEntries()).find(e => e.downloadKey === downloadKey);
+    if (!entry) return false;
+    CachedData.messageFiles = entry.messageFiles;
+    props.navigateTo("providerDownload", { providerId: props.providerId, coverImage: folder.thumbnail, title: folder.title, startIndex: 0, folderStack: [...folderStack, folder] });
+    return true;
+  };
+
+  const retryConnection = () => {
+    const folder = cantConnect?.folder;
+    setCantConnect(null);
+    if (folder) handleSelectFolder(folder);
+    else loadData();
+  };
+
   const handleSelectFolder = async (folder: ContentFolder) => {
     if (!provider || fetching) return;
 
@@ -142,18 +167,25 @@ export const ContentBrowserScreen = (props: Props) => {
         return;
       }
 
-      const auth = await ProviderAuthHelper.refreshIfNeeded(props.providerId);
+      const { result, unreachable } = await ProviderReach.watch(async () => {
+        const auth = await ProviderAuthHelper.refreshIfNeeded(props.providerId);
+        if (await pairingLost(auth)) return "expired" as const;
+        if (folder.isLeaf) return provider.getPlaylist ? provider.getPlaylist(folder.path, auth) : null;
+        return provider.browse(folder.path, auth);
+      });
       if (version !== requestVersionRef.current) return;
-      if (await pairingLost(auth)) {
+      if (result === "expired") {
         setConnectionExpired(true);
+        return;
+      }
+      if (unreachable) {
+        if (props.pickAnnouncements || !(await openDownloaded(folder))) setCantConnect({ folder });
         return;
       }
 
       if (folder.isLeaf) {
-        console.log(`[ContentBrowser] handleSelectFolder: leaf folder "${folder.title}" path=${folder.path}`);
-        const files = provider.getPlaylist ? await provider.getPlaylist(folder.path, auth) : null;
-        console.log(`[ContentBrowser] handleSelectFolder: getPlaylist returned ${files ? files.length + " files" : "null"}`);
-        if (version !== requestVersionRef.current) return;
+        const files = result as ContentFile[] | null;
+        console.log(`[ContentBrowser] handleSelectFolder: leaf folder "${folder.title}" path=${folder.path} returned ${files ? files.length + " files" : "null"}`);
 
         if (files && files.length > 0) {
           CachedData.messageFiles = files.map(toMessageFile);
@@ -176,9 +208,7 @@ export const ContentBrowserScreen = (props: Props) => {
         return;
       }
 
-      const contents = await provider.browse(folder.path, auth);
-      if (version !== requestVersionRef.current) return;
-
+      const contents: ContentItem[] = result || [];
       const files = contents.filter((item): item is ContentFile => item.type === "file");
 
       if (files.length > 0 && props.pickAnnouncements) {
@@ -500,6 +530,8 @@ export const ContentBrowserScreen = (props: Props) => {
       );
     }
 
+    if (cantConnect) return <CantConnect name={provider?.name} onRetry={retryConnection} onOpenDownloads={() => props.navigateTo("downloads")} />;
+
     if (items.length === 0) {
       return <EmptyState icon="folder-open" message={t("contentBrowser.noContent")} subMessage={t("contentBrowser.tryDifferentFolder")} />;
     }
@@ -530,6 +562,12 @@ export const ContentBrowserScreen = (props: Props) => {
   };
 
   const handleBack = () => {
+    if (cantConnectRef.current?.folder) {
+      // Opening a folder failed; the list it is in is still loaded.
+      initialFocusSet.current = false;
+      setCantConnect(null);
+      return;
+    }
     if (folderStack.length > 0) {
       // Go up one level
       props.navigateTo("contentBrowser", {

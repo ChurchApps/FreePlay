@@ -53,6 +53,8 @@ export class ScheduleSync {
   static manifest: ScheduleManifest | null = null;
   static lastChecked = 0;
   static lastManifestSync = 0;
+  // The last try to load the schedule got no answer.
+  static unreachable = false;
   static lastConfigHash: string | null = null;
   static missing: string[] = [];
   static nowPlaying: { occurrenceId: string | null; cacheKey: string; title: string; thumbnail?: string } | null = null;
@@ -191,6 +193,7 @@ export class ScheduleSync {
       res = await this.sendStatus(deviceId, headers);
     } catch (err) {
       console.log("[ScheduleSync] heartbeat failed:", err?.message);
+      this.unreachable = true;
       const transition = await this.checkPairingTransition(deviceId);
       if (transition === "unpaired") return this.unpair();
       if (transition && typeof transition === "object") return this.unpair(transition);
@@ -249,6 +252,7 @@ export class ScheduleSync {
       this.lastChecked = now;
       this.lastManifestSync = now;
       manifestFetched = true;
+      this.unreachable = false;
       if (manifest) {
         const changed = manifest.rev !== this.manifest?.rev;
         // Always refresh validUntil / metadata even when rev matches so readyThrough & expiry keep sliding forward.
@@ -266,6 +270,7 @@ export class ScheduleSync {
       const transition = await this.checkPairingTransition(deviceId);
       if (transition === "unpaired") return this.unpair();
       if (transition && typeof transition === "object") return this.unpair(transition);
+      this.unreachable = true;
     }
 
     const items = this.allItems();

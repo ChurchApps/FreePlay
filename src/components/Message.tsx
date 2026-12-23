@@ -14,7 +14,7 @@ type Props = {
   file: MessageFileInterface,
   downloaded: boolean,
   paused: boolean,
-  onProgress?: (data: { currentTime: number; playableDuration: number }) => void,
+  onProgress?: (data: { currentTime: number; duration: number }) => void,
   onEnd?: () => void,
   onError?: () => void
 };
@@ -38,6 +38,7 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
   const attemptRef = React.useRef(0);
   const positionRef = React.useRef(0);
   const resumeAtRef = React.useRef(0);
+  const durationRef = React.useRef(0);
 
   React.useImperativeHandle(ref, () => ({ seek: (time: number) => { videoRef.current?.seek(time); } }));
 
@@ -56,6 +57,7 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
     attemptRef.current = 0;
     positionRef.current = 0;
     resumeAtRef.current = 0;
+    durationRef.current = 0;
     return () => { if (errorTimer.current) clearTimeout(errorTimer.current); errorTimer.current = null; };
   }, [props.file]);
 
@@ -126,7 +128,8 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
     return () => clearTimeout(safetyTimer);
   }, [isLoading, hasError, props.file, reconnecting, attempt]);
 
-  const handleLoad = () => {
+  const handleLoad = (data?: { duration?: number }) => {
+    if (data?.duration > 0) durationRef.current = data.duration;
     setIsLoading(false);
     UsageHelper.trackStep("first_playback");
     if (resumeAtRef.current > 0) videoRef.current?.seek(resumeAtRef.current);
@@ -142,7 +145,7 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
     setIsLoading(isBuffering);
   };
 
-  const handleProgress = (data: { currentTime: number; playableDuration: number }) => {
+  const handleProgress = (data: { currentTime: number; seekableDuration?: number }) => {
     // Ignore the moment at the start before the resume seek lands.
     if (data.currentTime >= resumeAtRef.current) {
       positionRef.current = data.currentTime;
@@ -152,7 +155,8 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
       resumeAtRef.current = 0;
       positionRef.current = data.currentTime;
     }
-    props.onProgress?.(data);
+    // playableDuration is only how far the stream has buffered, so it is not the video's length.
+    props.onProgress?.({ currentTime: data.currentTime, duration: durationRef.current || data.seekableDuration || 0 });
   };
 
   const getMessageType = (): "image" | "video" => {
@@ -205,7 +209,7 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
       key={attempt}
       source={resolvedSource}
       style={{ width: DimensionHelper.wp("100%"), height: DimensionHelper.hp("100%") }}
-      onLoad={handleLoad}
+      onLoad={() => handleLoad()}
       onError={() => handleVideoError({ error: "image load failed" })}
     />);
   };
