@@ -3,6 +3,7 @@ import React, { useRef, useEffect, useState } from "react";
 import { View, Text, Animated, Easing } from "react-native";
 import { useTranslation } from "react-i18next";
 import { ApiHelper, CachedData, DeviceHeartbeat, DeviceHelper, Styles, Colors, Typography, PlanSync, ScheduleSync, TutorialHelper, Utilities } from "../helpers";
+import { AppUpdater } from "../helpers/AppUpdater";
 import { ProviderAuthHelper, ProviderSettingsHelper, ProviderSyncHelper, AnnouncementsHelper } from "../helpers";
 import { getFreePlayProviders, getProvider } from "../providers";
 import { Branding, isLocked, lockedProviderId } from "../branding";
@@ -17,6 +18,8 @@ export const SplashScreen = (props: Props) => {
   const scaleAnim = useRef(new Animated.Value(0.95)).current;
   const dotOpacity = useRef(new Animated.Value(0)).current;
   const [showConnecting, setShowConnecting] = useState(false);
+
+  const updateResumeScreen = useRef<string | null>(null);
 
   const loadData = async () => {
     await CachedData.loadFileVersions();
@@ -48,6 +51,7 @@ export const SplashScreen = (props: Props) => {
     }
     CachedData.connectedProviders = connectedProviders;
     if (ScheduleSync.isScheduled() || CachedData.providerId) identifyChurch();
+    updateResumeScreen.current = await AppUpdater.takeResumeScreen();
     return connectedProviders;
   };
 
@@ -64,6 +68,11 @@ export const SplashScreen = (props: Props) => {
   const navigate = (connectedProviders: string[]) => {
     if (ScheduleSync.isScheduled()) {
       props.navigateTo("scheduledPlayer");
+      return;
+    }
+    // An update restarted the app while it waited on the plan screen; go back there, not to the library.
+    if (updateResumeScreen.current === "planDownload" && CachedData.providerId) {
+      props.navigateTo("planDownload");
       return;
     }
     if (connectedProviders.length > 0) {

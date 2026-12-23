@@ -62,6 +62,7 @@ export class ScheduleSync {
   static holding: ScheduleItem[] = [];
   // The file on screen now; a replaced copy must not be deleted while it plays.
   static playingPath: string | null = null;
+  static downloading = false;
   private static cached = new Set<string>();
   // Which copy of a replaceable file is on disk, by cacheKey.
   private static versions: Record<string, { version: string; name: string }> = {};
@@ -271,7 +272,7 @@ export class ScheduleSync {
     for (const providerId of new Set(items.map(i => i.providerId).filter(Boolean))) Utilities.trackCurriculum(providerId, "schedule");
     // Files downloaded before versions existed count as current, so an app update does not download everything again.
     for (const i of items) if (i.version && this.cached.has(i.cacheKey) && !this.versions[i.cacheKey]) this.versions[i.cacheKey] = { version: i.version, name: this.fileName(i) };
-    const downloadedCount = items.some(i => !this.cached.has(i.cacheKey) || this.isOutdated(i)) ? await this.downloadAll(items) : 0;
+    const downloadedCount = items.some(i => !this.cached.has(i.cacheKey) || this.isOutdated(i)) ? await this.downloadAll(items).finally(() => { this.downloading = false; }) : 0;
     if (downloadedCount > 0) this.recordEvent(`Downloaded ${downloadedCount} file${downloadedCount === 1 ? "" : "s"}`);
     await this.evict(items.concat(this.holding));
     await CachedData.setAsyncStorage(VERSIONS_KEY, this.versions);
@@ -303,6 +304,7 @@ export class ScheduleSync {
   // Returns how many files were downloaded.
   private static async downloadAll(items: ScheduleItem[]): Promise<number> {
     let downloaded = 0;
+    this.downloading = true;
     if (!await RNFS.exists(folder())) await RNFS.mkdir(folder()).catch(() => {});
     const lanPlaylists = new Map<string, Promise<ContentFile[]>>();
     for (const item of items) {

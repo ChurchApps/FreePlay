@@ -2,11 +2,14 @@ import React, { useEffect, useRef } from "react";
 import { CachedData, DeviceHeartbeat, Styles, ScheduleClock, ScheduleSync } from "../helpers";
 import { SplashScreen, PlayerScreen, SettingsScreen, PlanPairingScreen, PlanDownloadScreen, ScheduledPlayerScreen, ContentBrowserScreen, ProviderDeviceAuthScreen, ProvidersScreen, AddProviderScreen, ProviderSettingsScreen, ProviderFormLoginScreen, ProviderOAuthScreen, ProviderDiscoveryScreen, ProviderDownloadScreen, DownloadsScreen } from "../screens";
 import { DimensionHelper } from "../helpers/DimensionHelper";
+import { AppUpdater } from "../helpers/AppUpdater";
 import { UsageHelper } from "../helpers/UsageHelper";
-import { View, Platform, TVEventControl, Animated, AppState } from "react-native";
+import { View, Platform, TVEventControl, Animated, AppState, useTVEventHandler } from "react-native";
 import { NavWrapper } from "./NavWrapper";
 import { OfflineScreen } from "../screens/OfflineScreen";
 import PrivacyPolicyScreen from "../screens/PrivacyPolicyScreen";
+
+const noteRemoteUse = () => AppUpdater.touch();
 
 export const Navigator = () => {
   const [currentScreen, setCurrentScreen] = React.useState("splash");
@@ -18,6 +21,7 @@ export const Navigator = () => {
   const appState = useRef(AppState.currentState as string);
 
   const handleNavigate = (page: string, data?:any) => {
+    AppUpdater.touch();
     if (data) setCurrentData(data); else setCurrentData(null);
     setCurrentScreen(page);
     CachedData.currentScreen = page;
@@ -35,6 +39,8 @@ export const Navigator = () => {
   const sidebarState = (state: boolean = true) => {
     setSidebarState(state);
   };
+
+  useTVEventHandler(noteRemoteUse);
 
   // The sidebar reads CachedData while it renders; screens that change what it lists call this so it redraws now.
   const refreshNav = () => setNavVersion(v => v + 1);

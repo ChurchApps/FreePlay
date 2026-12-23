@@ -296,6 +296,10 @@ export class CachedData {
 
   private static inFlight = new Map<string, Promise<void>>();
 
+  static isDownloading(): boolean {
+    return this.inFlight.size > 0;
+  }
+
   // A second request for a file that is still downloading waits for that download instead of treating the partial file as cached.
   static load(file: MessageFileInterface, fileProgressCallback?: (progress: number) => void): Promise<void> {
     if (!file.url) return Promise.resolve();
