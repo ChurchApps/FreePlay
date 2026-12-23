@@ -12,6 +12,7 @@ export { DeviceMode } from "./DeviceMode";
 export { ProviderAuthHelper } from "./ProviderAuthHelper";
 export { ProviderSettingsHelper } from "./ProviderSettingsHelper";
 export { ProviderSyncHelper, type SavedCustomProvider } from "./ProviderSyncHelper";
+export { ProviderReach } from "./ProviderReach";
 export { DownloadIndex } from "./DownloadIndex";
 export { StorageManager } from "./StorageManager";
 export { PlanSync } from "./PlanSync";

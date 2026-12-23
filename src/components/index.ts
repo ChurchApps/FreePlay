@@ -1,3 +1,4 @@
+export { CantConnect } from "./CantConnect";
 export { MenuHeader } from "./MenuHeader";
 export { Message } from "./Message";
 export type { MessageHandle } from "./Message";

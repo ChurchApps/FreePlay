@@ -325,7 +325,8 @@ export const ScheduledPlayerScreen = (props: Props) => {
   );
 
   const placeholder = () => {
-    if (!manifest) {
+    const cantConnect = slot.items.length === 0 && ScheduleClock.cantConnect(manifest, Date.now(), ScheduleSync.unreachable);
+    if (!manifest && !cantConnect) {
       return (
         <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
           <ActivityIndicator size="large" color={Colors.primary} />
@@ -333,7 +334,7 @@ export const ScheduledPlayerScreen = (props: Props) => {
         </View>
       );
     }
-    const text = slot.items.length === 0 ? t("schedule.nothingScheduled") : t("schedule.waitingForFiles", { count: cachedCount, total: allItems.length });
+    const text = cantConnect ? t("schedule.cantConnect") : slot.items.length === 0 ? t("schedule.nothingScheduled") : t("schedule.waitingForFiles", { count: cachedCount, total: allItems.length });
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
         <Text style={{ color: Colors.textDimmed, fontSize: Typography.bodySmall }}>{text}</Text>
