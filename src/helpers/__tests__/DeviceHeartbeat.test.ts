@@ -11,6 +11,7 @@ mock.module("../../providers", { exports: { getProvider: () => null } });
 
 const { CachedData } = await import("../CachedData");
 const { DeviceHeartbeat } = await import("../DeviceHeartbeat");
+const { DeviceMode } = await import("../DeviceMode");
 const { ScheduleSync } = await import("../ScheduleSync");
 
 const serve = (contentType: string | null, contentId = "") => ApiHelper.post.mock.mockImplementation(async () => ({ contentType, contentId }));
@@ -22,7 +23,7 @@ describe("DeviceHeartbeat", () => {
     await AsyncStorage.clear();
     ScheduleSync.mode = null;
     ScheduleSync.screenGroupId = null;
-    Object.assign(DeviceHeartbeat, { stopped: false });
+    DeviceMode.stopped = false;
     CachedData.currentScreen = "contentBrowser";
     CachedData.connectedProviders = [];
     CachedData.pairingData = null;
@@ -55,7 +56,7 @@ describe("DeviceHeartbeat", () => {
 
   it("follows a change from a plan to Manual", async () => {
     CachedData.pairingData = { planTypeId: "PT1" };
-    await DeviceHeartbeat.remember("lessonschurch", "PT1");
+    await DeviceMode.remember("lessonschurch", "PT1");
     serve("b1church");
     await DeviceHeartbeat.beat();
     assert.equal(CachedData.pairingData, null);

@@ -4,7 +4,7 @@ import { ContentFile, FreeShowProvider, networkInstanceToAuth } from "@churchapp
 import { ScheduleItem, ScheduleManifest } from "../interfaces";
 import { ApiHelper } from "./ApiHelper";
 import { CachedData } from "./CachedData";
-import { DeviceHeartbeat } from "./DeviceHeartbeat";
+import { DeviceMode } from "./DeviceMode";
 import { DeviceHelper } from "./DeviceHelper";
 import { ProviderAuthHelper } from "./ProviderAuthHelper";
 import { ScheduleClock } from "./ScheduleClock";
@@ -145,7 +145,7 @@ export class ScheduleSync {
   }
 
   static async unpair(switchTarget: { page: string; data?: any } | null = null): Promise<void> {
-    if (!switchTarget && this.screenGroupId) await DeviceHeartbeat.remember("freeplayScreen", this.screenGroupId);
+    if (!switchTarget && this.screenGroupId) await DeviceMode.remember("freeplayScreen", this.screenGroupId);
     this.mode = null;
     this.screenGroupId = null;
     this.manifest = null;
@@ -292,8 +292,8 @@ export class ScheduleSync {
       Utilities.setChurch(status.churchId);
       if (status.contentType === "freeplayScreen") return null;
       // Switched to a plan or to Manual in FreePlayAdmin: leave the schedule without calling enrollAnon (preserves church pairing).
-      await DeviceHeartbeat.remember(status.contentType, status.contentId);
-      return DeviceHeartbeat.destination(status.contentType, status.contentId);
+      await DeviceMode.remember(status.contentType, status.contentId);
+      return DeviceMode.destination(status.contentType, status.contentId);
     } catch {
       return null;
     }
