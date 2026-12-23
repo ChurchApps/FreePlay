@@ -1,5 +1,6 @@
 export { Styles, Colors, Typography, Spacing } from "./Styles";
 export { CachedData } from "./CachedData";
+export { UsageHelper } from "./UsageHelper";
 export { Utilities } from "./Utilities";
 export { ApiHelper } from "./ApiHelper";
 export { DimensionHelper } from "./DimensionHelper";

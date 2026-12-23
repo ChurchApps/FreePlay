@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ContentProviderAuthData, ContentProviderConfig, getProvider, toAuthData } from "@churchapps/content-providers";
+import { UsageHelper } from "./UsageHelper";
 import { readOAuthRelayError, refreshRelayToken, usesServerTokenExchange } from "./OAuthRelay";
 
 // OAuth errors that mean this refresh token will never work again, so retrying is pointless.
@@ -82,6 +83,7 @@ export class ProviderAuthHelper {
       const states = await this.getConnectionStates();
       states[providerId] = connected;
       await AsyncStorage.setItem(this.CONNECTION_STATE_KEY, JSON.stringify(states));
+      if (connected) UsageHelper.trackStep("first_provider_connected");
     } catch (error) {
       console.error(`Error setting connection state for provider ${providerId}:`, error);
     }

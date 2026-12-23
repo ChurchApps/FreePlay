@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { CachedData, Styles, ScheduleClock, ScheduleSync } from "../helpers";
 import { SplashScreen, PlayerScreen, SettingsScreen, PlanPairingScreen, PlanDownloadScreen, ScheduledPlayerScreen, ContentBrowserScreen, ProviderDeviceAuthScreen, ProvidersScreen, AddProviderScreen, ProviderSettingsScreen, ProviderFormLoginScreen, ProviderOAuthScreen, ProviderDiscoveryScreen, ProviderDownloadScreen, DownloadsScreen } from "../screens";
 import { DimensionHelper } from "../helpers/DimensionHelper";
+import { UsageHelper } from "../helpers/UsageHelper";
 import { View, Platform, TVEventControl, Animated, AppState } from "react-native";
 import { NavWrapper } from "./NavWrapper";
 import { OfflineScreen } from "../screens/OfflineScreen";
@@ -63,6 +64,8 @@ export const Navigator = () => {
 
     case "PrivacyPolicy": screen = (<PrivacyPolicyScreen navigateTo={handleNavigate} /> ); break;
   }
+
+  useEffect(() => { UsageHelper.trackScreen(currentScreen); }, [currentScreen]);
 
   const viewStyle = {};
 

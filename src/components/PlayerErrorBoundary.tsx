@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, TouchableHighlight, BackHandler } from "react-native";
+import * as Sentry from "@sentry/react-native";
 import { withTranslation, WithTranslation } from "react-i18next";
 import { Colors, Typography } from "../helpers";
 import { DimensionHelper } from "../helpers/DimensionHelper";
@@ -21,6 +22,7 @@ class PlayerErrorBoundaryInner extends React.Component<Props, State> {
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
     console.error("PlayerErrorBoundary caught:", error, info?.componentStack);
+    Sentry.captureException(error, { tags: { area: "player" }, contexts: { react: { componentStack: info?.componentStack } } });
   }
 
   componentDidMount() {
