@@ -3,6 +3,7 @@ import { View, Text, TouchableHighlight, BackHandler, ActivityIndicator, Animate
 import { useTranslation } from "react-i18next";
 import { ApiHelper, CachedData, DeviceMode, DeviceHelper, ScheduleSync, Styles, Colors, Typography, Utilities } from "../helpers";
 import { SoundHelper } from "../helpers/SoundHelper";
+import { UsageHelper } from "../helpers/UsageHelper";
 import { DeviceInterface } from "../interfaces";
 import { getProvider } from "../providers";
 import { DimensionHelper } from "../helpers/DimensionHelper";
@@ -130,6 +131,7 @@ export const PlanPairingScreen = (props: Props) => {
         }
 
         if (status.paired && status.contentType === "freeplayScreen") {
+          UsageHelper.trackStep("tv_paired", { mode: "calendar" });
           await ScheduleSync.setPaired(status.contentId || "");
           ScheduleSync.sync();
           pollGenerationRef.current += 1;
@@ -139,6 +141,7 @@ export const PlanPairingScreen = (props: Props) => {
         } else if (status.paired && status.contentType) {
           // The Api echoes the pairing claim as contentType (providerId) + contentId (plan type).
           // Manual mode in FreePlayAdmin pairs with contentType="b1church" and an empty contentId.
+          UsageHelper.trackStep("tv_paired", { mode: status.contentId ? "plan" : "manual" });
           if (ScheduleSync.isScheduled()) await ScheduleSync.unpair();
           pollGenerationRef.current += 1;
           setSuccess(true);

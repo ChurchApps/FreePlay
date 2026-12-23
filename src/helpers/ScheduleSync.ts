@@ -6,6 +6,7 @@ import { ApiHelper } from "./ApiHelper";
 import { CachedData } from "./CachedData";
 import { DeviceMode } from "./DeviceMode";
 import { DeviceHelper } from "./DeviceHelper";
+import { ErrorHelper } from "./ErrorHelper";
 import { ProviderAuthHelper } from "./ProviderAuthHelper";
 import { ScheduleClock } from "./ScheduleClock";
 import { StorageManager } from "./StorageManager";
@@ -330,6 +331,7 @@ export class ScheduleSync {
         this.emit();
       } catch (err) {
         console.log("[ScheduleSync] download failed:", item.cacheKey, err?.message);
+        ErrorHelper.reportDownload(item.url, err);
         await RNFS.unlink(part).catch(() => {});
       }
     }

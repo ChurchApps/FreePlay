@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { CachedData } from "../helpers";
+import { CachedData, UsageHelper } from "../helpers";
 import { Colors } from "../helpers/Styles";
 import { MessageFileInterface } from "../interfaces";
 import { Image, View, Text, ActivityIndicator, StyleSheet } from "react-native";
@@ -128,6 +128,7 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
 
   const handleLoad = () => {
     setIsLoading(false);
+    UsageHelper.trackStep("first_playback");
     if (resumeAtRef.current > 0) videoRef.current?.seek(resumeAtRef.current);
   };
 
@@ -204,7 +205,7 @@ export const Message = React.forwardRef<MessageHandle, Props>((props, ref) => {
       key={attempt}
       source={resolvedSource}
       style={{ width: DimensionHelper.wp("100%"), height: DimensionHelper.hp("100%") }}
-      onLoad={() => setIsLoading(false)}
+      onLoad={handleLoad}
       onError={() => handleVideoError({ error: "image load failed" })}
     />);
   };

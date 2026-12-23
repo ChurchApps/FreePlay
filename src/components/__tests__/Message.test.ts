@@ -26,7 +26,7 @@ mock.module("react-native", {
 mock.module("react-i18next", { exports: { useTranslation: () => ({ t: (key: string) => key }) } });
 mock.module("react-native-vector-icons/MaterialIcons", { exports: { default: "Icon" } });
 mock.module("react-native-video", { exports: { default: "Video" } });
-mock.module("../../helpers", { exports: { CachedData: { needsRemoteSource: () => false, getFilePath: () => "/cache/a.mp4" } } });
+mock.module("../../helpers", { exports: { CachedData: { needsRemoteSource: () => false, getFilePath: () => "/cache/a.mp4" }, UsageHelper: { trackStep: () => {} } } });
 
 const { Message } = await import("../Message");
 
