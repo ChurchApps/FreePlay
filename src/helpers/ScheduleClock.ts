@@ -127,12 +127,34 @@ export class ScheduleClock {
     return Math.min(Math.max(index, 0), slot.items.length - 1);
   }
 
+  // An event the Api could not look up keeps the files this TV already has for it, as long as it still points at the same content.
+  static keepUnresolved(next: ScheduleManifest, previous: ScheduleManifest | null): ScheduleManifest {
+    if (!(next.occurrences || []).some(o => o.unresolved)) return next;
+    const entryId = (o: ScheduleOccurrence) => o.id.replace(/-\d+$/, "");
+    const unfilled: ScheduleManifest["unfilled"] = [];
+    const occurrences = next.occurrences.flatMap(occ => {
+      if (!occ.unresolved) return [occ];
+      const kept = (previous?.occurrences || []).find(o => entryId(o) === entryId(occ) && o.items?.length && (!o.source || o.source === occ.source));
+      if (kept) return [{ ...occ, title: kept.title || occ.title, items: kept.items }];
+      if (occ.items?.length) return [occ];
+      unfilled.push({ title: occ.title, start: occ.start, end: occ.end });
+      return [];
+    });
+    return { ...next, occurrences, unfilled };
+  }
+
+  // Upcoming events playing an earlier copy, or nothing, because their content could not be looked up.
+  static staleTitles(manifest: ScheduleManifest | null, now: number): string[] {
+    const stale = [...(manifest?.occurrences || []).filter(o => o.unresolved), ...(manifest?.unfilled || [])].filter(o => time(o.end) > now);
+    return [...new Set(stale.map(o => o.title || ""))];
+  }
+
   static readyThrough(manifest: ScheduleManifest | null, isCached: (cacheKey: string) => boolean, now: number): string | null {
     if (!manifest) return null;
     const ready = (items: ScheduleItem[] | null) => (items || []).every(i => isCached(i.cacheKey));
     if (!ready(manifest.fallback)) return null;
     const pending = (manifest.occurrences || []).filter(o => time(o.end) > now).sort((a, b) => time(a.start) - time(b.start));
-    const gap = pending.find(o => !ready(o.items));
+    const gap = [...pending.filter(o => !ready(o.items)), ...(manifest.unfilled || []).filter(o => time(o.end) > now)].sort((a, b) => time(a.start) - time(b.start))[0];
     if (!gap) return manifest.validUntil;
     return new Date(Math.max(now, time(gap.start))).toISOString();
   }
