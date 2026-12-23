@@ -17,7 +17,6 @@ type Props = { navigateTo(page: string, data?: any): void; };
 
 const PANEL_SECONDS = 8;
 const SEEK_SECONDS = 10;
-const HEARTBEAT_MINUTES = 5;
 
 const formatTime = (iso: string, timeZone?: string) => {
   const options: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" };
@@ -131,6 +130,7 @@ export const ScheduledPlayerScreen = (props: Props) => {
   useEffect(() => {
     ScheduleSync.nowPlaying = item ? { occurrenceId: slot.occurrence?.id || null, cacheKey: item.cacheKey, title: item.title, thumbnail: item.thumbnail } : null;
     if (slideTimer.current) clearTimeout(slideTimer.current);
+    ScheduleSync.playingPath = file?.url?.replace("file://", "") || null;
     const seconds = PlayerHelper.scheduledSlideSeconds(file);
     if (file && ScheduleClock.autoAdvance(overviewVisible, paused, slot.behavior, seconds > 0)) slideTimer.current = setTimeout(advance, seconds * 1000);
     return () => { if (slideTimer.current) clearTimeout(slideTimer.current); };
@@ -230,7 +230,6 @@ export const ScheduledPlayerScreen = (props: Props) => {
   useEffect(() => {
     tick();
     const clock = setInterval(tick, 1000);
-    const heartbeat = setInterval(() => ScheduleSync.heartbeat(), HEARTBEAT_MINUTES * 60 * 1000);
     const unsubscribe = ScheduleSync.subscribe(() => {
       if (!ScheduleSync.isScheduled()) {
         const target = ScheduleSync.switchTarget;
@@ -248,7 +247,7 @@ export const ScheduledPlayerScreen = (props: Props) => {
     });
     return () => {
       clearInterval(clock);
-      clearInterval(heartbeat);
+      ScheduleSync.playingPath = null;
       unsubscribe();
       backHandler.remove();
       if (panelTimer.current) clearTimeout(panelTimer.current);

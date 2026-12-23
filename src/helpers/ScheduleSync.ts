@@ -4,6 +4,7 @@ import { ContentFile, FreeShowProvider, networkInstanceToAuth } from "@churchapp
 import { ScheduleItem, ScheduleManifest } from "../interfaces";
 import { ApiHelper } from "./ApiHelper";
 import { CachedData } from "./CachedData";
+import { DeviceHeartbeat } from "./DeviceHeartbeat";
 import { DeviceHelper } from "./DeviceHelper";
 import { ProviderAuthHelper } from "./ProviderAuthHelper";
 import { ScheduleClock } from "./ScheduleClock";
@@ -14,6 +15,7 @@ import { getProvider } from "../providers";
 const MODE_KEY = "playMode";
 const GROUP_KEY = "screenGroupId";
 const MANIFEST_KEY = "scheduleManifest";
+const VERSIONS_KEY = "scheduleFileVersions";
 const PREFETCH_HOURS = 72;
 const MIN_FREE_BYTES = 300 * 1024 * 1024;
 
@@ -57,7 +59,11 @@ export class ScheduleSync {
   static switchTarget: { page: string; data?: any } | null = null;
   // Files of a teacher paced lesson still on screen past its end time; kept out of eviction until it lets go.
   static holding: ScheduleItem[] = [];
+  // The file on screen now; a replaced copy must not be deleted while it plays.
+  static playingPath: string | null = null;
   private static cached = new Set<string>();
+  // Which copy of a replaceable file is on disk, by cacheKey.
+  private static versions: Record<string, { version: string; name: string }> = {};
   private static listeners = new Set<() => void>();
 
   static recordEvent(message: string) {
@@ -79,7 +85,16 @@ export class ScheduleSync {
   }
 
   static localPath(item: ScheduleItem) {
-    return folder() + "/" + item.cacheKey.replace(/[^\w-]/g, "_") + extensionFor(item);
+    return folder() + "/" + (this.versions[item.cacheKey]?.name || this.fileName(item));
+  }
+
+  private static fileName(item: ScheduleItem, version?: string) {
+    return item.cacheKey.replace(/[^\w-]/g, "_") + (version ? "-v" + version : "") + extensionFor(item);
+  }
+
+  // The file was replaced since this TV downloaded it. The old copy keeps playing until the new one is complete.
+  private static isOutdated(item: ScheduleItem) {
+    return !!item.version && this.cached.has(item.cacheKey) && this.versions[item.cacheKey]?.version !== item.version;
   }
 
   static isCached(cacheKey: string) {
@@ -112,6 +127,7 @@ export class ScheduleSync {
     this.mode = await CachedData.getAsyncStorage(MODE_KEY);
     this.screenGroupId = await CachedData.getAsyncStorage(GROUP_KEY);
     this.manifest = await CachedData.getAsyncStorage(MANIFEST_KEY);
+    this.versions = await CachedData.getAsyncStorage(VERSIONS_KEY) || {};
     for (const item of this.allItems()) {
       if (await RNFS.exists(this.localPath(item))) this.cached.add(item.cacheKey);
     }
@@ -129,13 +145,15 @@ export class ScheduleSync {
   }
 
   static async unpair(switchTarget: { page: string; data?: any } | null = null): Promise<void> {
+    if (!switchTarget && this.screenGroupId) await DeviceHeartbeat.remember("freeplayScreen", this.screenGroupId);
     this.mode = null;
     this.screenGroupId = null;
     this.manifest = null;
     this.lastConfigHash = null;
     this.lastManifestSync = 0;
     this.switchTarget = switchTarget;
-    await AsyncStorage.multiRemove([MODE_KEY, GROUP_KEY, MANIFEST_KEY]);
+    this.versions = {};
+    await AsyncStorage.multiRemove([MODE_KEY, GROUP_KEY, MANIFEST_KEY, VERSIONS_KEY]);
     await this.evict([]);
     this.emit();
   }
@@ -208,8 +226,9 @@ export class ScheduleSync {
     const configChanged = res.configHash === null || res.configHash !== this.lastConfigHash;
     const syncDue = !this.manifest || !this.lastManifestSync || (now - this.lastManifestSync >= refreshIntervalMs);
     const hasMissing = this.missing.length > 0;
+    const retryStale = ScheduleClock.staleTitles(this.manifest, now).length > 0 && now - this.lastManifestSync >= this.PROVIDER_FOLDER_SYNC_MS;
 
-    if (groupChanged || configChanged || syncDue || hasMissing) {
+    if (groupChanged || configChanged || syncDue || hasMissing || retryStale) {
       await this.runSync(res.configHash ?? null);
       return;
     }
@@ -222,7 +241,8 @@ export class ScheduleSync {
     const headers = { "x-device-secret": await DeviceHelper.getSecret() };
     let manifestFetched = false;
     try {
-      const manifest: ScheduleManifest = await ApiHelper.getAnonymous(`/screens/manifest/${deviceId}`, "DoingApi", headers);
+      const fetched: ScheduleManifest = await ApiHelper.getAnonymous(`/screens/manifest/${deviceId}?unresolved=1`, "DoingApi", headers);
+      const manifest = fetched && ScheduleClock.keepUnresolved(fetched, this.manifest);
       const now = Date.now();
       this.lastChecked = now;
       this.lastManifestSync = now;
@@ -234,6 +254,8 @@ export class ScheduleSync {
           this.manifest = manifest;
           await CachedData.setAsyncStorage(MANIFEST_KEY, manifest);
           if (changed) this.recordEvent(manifest.screenGroupName ? `Updated schedule (${manifest.screenGroupName})` : "Updated schedule");
+          const stale = ScheduleClock.staleTitles(manifest, now);
+          if (changed && stale.length > 0) this.recordEvent(`Couldn't update from the provider, keeping the last version: ${stale.join(", ")}`);
           this.emit();
         }
       }
@@ -246,20 +268,18 @@ export class ScheduleSync {
 
     const items = this.allItems();
     for (const providerId of new Set(items.map(i => i.providerId).filter(Boolean))) Utilities.trackCurriculum(providerId, "schedule");
-    const beforeCached = this.cached.size;
-    if (items.some(i => !this.cached.has(i.cacheKey))) await this.downloadAll(items);
-    const downloadedCount = this.cached.size - beforeCached;
+    // Files downloaded before versions existed count as current, so an app update does not download everything again.
+    for (const i of items) if (i.version && this.cached.has(i.cacheKey) && !this.versions[i.cacheKey]) this.versions[i.cacheKey] = { version: i.version, name: this.fileName(i) };
+    const downloadedCount = items.some(i => !this.cached.has(i.cacheKey) || this.isOutdated(i)) ? await this.downloadAll(items) : 0;
     if (downloadedCount > 0) this.recordEvent(`Downloaded ${downloadedCount} file${downloadedCount === 1 ? "" : "s"}`);
     await this.evict(items.concat(this.holding));
-    this.missing = items.filter(i => !this.cached.has(i.cacheKey)).map(i => i.title || i.cacheKey);
+    await CachedData.setAsyncStorage(VERSIONS_KEY, this.versions);
+    this.missing = items.filter(i => !this.cached.has(i.cacheKey) || this.isOutdated(i)).map(i => i.title || i.cacheKey);
+    if (manifestFetched && expectedConfigHash !== undefined) this.lastConfigHash = expectedConfigHash;
     this.emit();
     const statusRes = await this.postStatus(deviceId, headers);
-    if (manifestFetched) {
-      if (expectedConfigHash !== undefined) {
-        this.lastConfigHash = expectedConfigHash;
-      } else if (statusRes && typeof statusRes === "object" && "configHash" in statusRes) {
-        this.lastConfigHash = statusRes.configHash ?? null;
-      }
+    if (manifestFetched && expectedConfigHash === undefined && statusRes && typeof statusRes === "object" && "configHash" in statusRes) {
+      this.lastConfigHash = statusRes.configHash ?? null;
     }
   }
 
@@ -271,36 +291,27 @@ export class ScheduleSync {
       if (!status.paired) return "unpaired";
       Utilities.setChurch(status.churchId);
       if (status.contentType === "freeplayScreen") return null;
-      if (status.contentType && status.contentId) {
-        CachedData.providerId = status.contentType;
-        CachedData.pairingData = { planTypeId: status.contentId };
-        await CachedData.setAsyncStorage("providerId", CachedData.providerId);
-        await CachedData.setAsyncStorage("pairingData", CachedData.pairingData);
-        getProvider(CachedData.providerId)?.setPairingData?.(CachedData.pairingData);
-        return { page: "planDownload" };
-      }
-      // Switched to Manual mode in FreePlayAdmin: leave schedule without calling enrollAnon (preserves church pairing).
-      const firstProvider = CachedData.connectedProviders[0];
-      if (firstProvider) {
-        CachedData.activeProvider = firstProvider;
-        return { page: "contentBrowser", data: { providerId: firstProvider, folderStack: [] } };
-      }
-      return { page: "providers" };
+      // Switched to a plan or to Manual in FreePlayAdmin: leave the schedule without calling enrollAnon (preserves church pairing).
+      await DeviceHeartbeat.remember(status.contentType, status.contentId);
+      return DeviceHeartbeat.destination(status.contentType, status.contentId);
     } catch {
       return null;
     }
   }
 
-  private static async downloadAll(items: ScheduleItem[]) {
+  // Returns how many files were downloaded.
+  private static async downloadAll(items: ScheduleItem[]): Promise<number> {
+    let downloaded = 0;
     if (!await RNFS.exists(folder())) await RNFS.mkdir(folder()).catch(() => {});
     const lanPlaylists = new Map<string, Promise<ContentFile[]>>();
     for (const item of items) {
-      if (this.cached.has(item.cacheKey)) continue;
+      if (this.cached.has(item.cacheKey) && !this.isOutdated(item)) continue;
       if (await StorageManager.getFreeBytes() < MIN_FREE_BYTES) {
         await StorageManager.ensureFreeSpace();
-        if (await StorageManager.getFreeBytes() < MIN_FREE_BYTES) return;
+        if (await StorageManager.getFreeBytes() < MIN_FREE_BYTES) return downloaded;
       }
-      const target = this.localPath(item);
+      const name = this.fileName(item, item.version);
+      const target = folder() + "/" + name;
       const part = target + ".part";
       try {
         const url = item.resolve === "lan" ? await this.lanUrl(item, lanPlaylists) : item.url;
@@ -312,13 +323,17 @@ export class ScheduleSync {
           await CachedData.download({ url, fileType: item.mediaType }, part);
         }
         await RNFS.moveFile(part, target);
+        if (item.version) this.versions[item.cacheKey] = { version: item.version, name };
+        else delete this.versions[item.cacheKey];
         this.cached.add(item.cacheKey);
+        downloaded++;
         this.emit();
       } catch (err) {
         console.log("[ScheduleSync] download failed:", item.cacheKey, err?.message);
         await RNFS.unlink(part).catch(() => {});
       }
     }
+    return downloaded;
   }
 
   private static async lanUrl(item: ScheduleItem, playlists: Map<string, Promise<ContentFile[]>>): Promise<string> {
@@ -342,8 +357,10 @@ export class ScheduleSync {
   private static async evict(keep: ScheduleItem[]) {
     const keys = new Set(keep.map(i => i.cacheKey));
     this.cached.forEach(key => { if (!keys.has(key)) this.cached.delete(key); });
+    for (const key of Object.keys(this.versions)) if (!keys.has(key)) delete this.versions[key];
     if (!await RNFS.exists(folder())) return;
     const names = new Set(keep.map(i => this.localPath(i).split("/").pop()));
+    if (this.playingPath) names.add(this.playingPath.split("/").pop());
     for (const entry of await RNFS.readDir(folder())) {
       if (!names.has(entry.name)) await RNFS.unlink(entry.path).catch(() => {});
     }
@@ -372,6 +389,8 @@ export class ScheduleSync {
       manifestRev: this.manifest?.rev ?? null,
       readyThrough: ScheduleClock.readyThrough(this.manifest, k => this.cached.has(k), Date.now()),
       missing: this.missing,
+      stale: ScheduleClock.staleTitles(this.manifest, Date.now()),
+      configHash: this.lastConfigHash,
       freeBytes: Number.isFinite(free) ? free : null,
       usedBytes: used,
       nowPlaying: this.nowPlaying,

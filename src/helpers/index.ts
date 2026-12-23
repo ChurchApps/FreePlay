@@ -6,6 +6,7 @@ export { DimensionHelper } from "./DimensionHelper";
 export { StyleConstants } from "./StyleConstants";
 export { ErrorHelper } from "./ErrorHelper";
 export { DeviceHelper } from "./DeviceHelper";
+export { DeviceHeartbeat } from "./DeviceHeartbeat";
 export { ProviderAuthHelper } from "./ProviderAuthHelper";
 export { ProviderSettingsHelper } from "./ProviderSettingsHelper";
 export { ProviderSyncHelper, type SavedCustomProvider } from "./ProviderSyncHelper";
