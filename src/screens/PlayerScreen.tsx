@@ -1,7 +1,7 @@
 import React, { useCallback, useRef } from "react";
 import { HWEvent, BackHandler, useTVEventHandler, Pressable, Platform, View, StyleSheet, Animated, Dimensions } from "react-native";
 import Icon from "react-native-vector-icons/MaterialIcons";
-import { ContentFolder } from "../interfaces";
+import { ContentFolder, MessageFileInterface } from "../interfaces";
 import { CachedData, Utilities } from "../helpers";
 import { PlayerHelper } from "../helpers/PlayerHelper";
 import { SoundHelper } from "../helpers/SoundHelper";
@@ -191,10 +191,12 @@ export const PlayerScreen = (props: Props) => {
     }
   };
 
+  const isDownloaded = (file: MessageFileInterface) => !props.streaming && !CachedData.notDownloaded.has(file.url);
+
   // An image that will not decode is likely a damaged download; delete it so the next plan download fetches it again.
   const handleMediaError = () => {
     const file = CachedData.messageFiles?.[messageIndex];
-    if (!props.streaming && file && !PlayerHelper.isVideoFile(file)) CachedData.discard(file);
+    if (file && isDownloaded(file) && !PlayerHelper.isVideoFile(file)) CachedData.discard(file);
     handleVideoEnd();
   };
 
@@ -265,7 +267,7 @@ export const PlayerScreen = (props: Props) => {
           <Message
             ref={messageRef}
             file={currentFile}
-            downloaded={!props.streaming}
+            downloaded={isDownloaded(currentFile)}
             paused={paused}
             onProgress={handleProgress}
             onEnd={handleVideoEnd}

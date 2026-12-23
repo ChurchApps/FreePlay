@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 const actualReact = (await import("react")).default;
 const reactMock = {
   ...actualReact,
-  useState: (init: any) => [init, () => {}],
+  useState: (init: any) => [init, init === "choosing" ? mockSetMode : () => {}],
   useRef: (init: any) => ({ current: init }),
   useMemo: (fn: () => any) => fn(),
   useEffect: () => {}
@@ -34,6 +34,8 @@ mock.module("react-native-svg", { exports: { SvgUri: "SvgUri" } });
 mock.module("../../providers", { exports: { getProvider: () => ({ name: "Lessons.church", logos: { dark: "https://example.com/logo.svg" } }) } });
 
 const files = [{ id: "f1", url: "https://example.com/a.mp4", name: "a" }];
+let failedFiles: any[] = [];
+const mockSetMode = mock.fn();
 const mockAddEntry = mock.fn(async (_entry: any) => {});
 const styles = await import("../../helpers/Styles");
 const { DownloadIndex } = await import("../../helpers/DownloadIndex");
@@ -41,7 +43,7 @@ mock.module("../../helpers", {
   exports: {
     Styles: styles.Styles,
     Colors: styles.Colors,
-    CachedData: { messageFiles: files, totalCachableItems: 1, cachedItems: 0, prefetch: async () => {}, allFilesCached: async () => false },
+    CachedData: { messageFiles: files, totalCachableItems: 1, cachedItems: 0, prefetch: async () => failedFiles, allFilesCached: async () => false },
     DownloadIndex: { generateKey: DownloadIndex.generateKey, addEntry: mockAddEntry },
     StorageManager: { ensureFreeSpace: async () => {}, touchEntry: () => {} }
   }
@@ -130,5 +132,24 @@ describe("ProviderDownloadScreen saved download entry", () => {
     assert.equal(entry.title, "2024");
     assert.equal(entry.description, "Notes");
     assert.equal(entry.image, "https://example.com/sermons.png");
+  });
+});
+
+// A failed file used to be counted as done, so the screen offered Start as if everything was on the TV.
+describe("ProviderDownloadScreen with a failed file", () => {
+  const modes = () => mockSetMode.mock.calls.map(c => c.arguments[0]);
+
+  it("says the download is incomplete", async () => {
+    failedFiles = files;
+    mockSetMode.mock.resetCalls();
+    await download(lessonStack("Better to Give Week 1", "week1"));
+    assert.deepEqual(modes(), ["downloading", "incomplete"]);
+  });
+
+  it("does not when every file downloaded", async () => {
+    failedFiles = [];
+    mockSetMode.mock.resetCalls();
+    await download(lessonStack("Better to Give Week 1", "week1"));
+    assert.deepEqual(modes(), ["downloading"]);
   });
 });

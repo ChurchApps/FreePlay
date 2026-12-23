@@ -8,6 +8,7 @@ import { DimensionHelper } from "../helpers/DimensionHelper";
 import { CurrentPlan } from "@churchapps/content-providers";
 import { getProvider } from "../providers";
 import LinearGradient from "react-native-linear-gradient";
+import { IncompleteDownload } from "../components/IncompleteDownload";
 
 type Props = {
   navigateTo(page: string): void;
@@ -21,6 +22,7 @@ export const PlanDownloadScreen = (props: Props) => {
   const [totalItems, setTotalItems] = React.useState(0);
   const [cachedItems, setCachedItems] = React.useState(0);
   const [ready, setReady] = React.useState(false);
+  const [failedCount, setFailedCount] = React.useState(0);
   const [refreshKey, setRefreshKey] = React.useState("");
   const [loadFailed, setLoadFailed] = React.useState(false);
   const [loading, setLoading] = React.useState(true);
@@ -42,6 +44,8 @@ export const PlanDownloadScreen = (props: Props) => {
     props.navigateTo("player");
   };
 
+  const retryNote = loadFailed ? <Text style={{ ...Styles.smallerWhiteText, color: "#CCCCCC" }}>{t("planDownload.showingSaved")}</Text> : null;
+
   const getVersion = () => {
     const pkg = require("../../package.json");
     return (
@@ -53,6 +57,19 @@ export const PlanDownloadScreen = (props: Props) => {
 
   const getContent = () => {
     if (!plan) return <ActivityIndicator size="small" color="gray" animating={true} />;
+    if (ready && failedCount > 0) {
+      return (
+        <>
+          <Text style={Styles.H2}>{plan.title || t("planDownload.fallbackName")}</Text>
+          {plan.serviceDate && (
+            <Text style={Styles.H3}>{Utilities.formatServiceDate(plan.serviceDate)}</Text>
+          )}
+          {retryNote}
+          <IncompleteDownload failed={failedCount} total={totalItems} onRetry={startDownload} onPlay={handleStart} />
+          {getVersion()}
+        </>
+      );
+    }
     if (ready && cachedItems === totalItems) {
       return (
         <>
@@ -60,6 +77,7 @@ export const PlanDownloadScreen = (props: Props) => {
           {plan.serviceDate && (
             <Text style={Styles.H3}>{Utilities.formatServiceDate(plan.serviceDate)}</Text>
           )}
+          {retryNote}
           <TouchableHighlight
             testID="plan-download-start-btn"
             style={{
@@ -108,9 +126,14 @@ export const PlanDownloadScreen = (props: Props) => {
 
   const loadData = async () => {
     setLoading(true);
+    setLoadFailed(false);
 
-    const cachedPlan = await CachedData.getAsyncStorage("currentPlan");
-    if (cachedPlan) setPlan(cachedPlan);
+    // The saved plan starts right away and stays playable when the newest one can't be loaded, unless this TV was paired to another plan type since.
+    const pairing = JSON.stringify([CachedData.providerId, CachedData.pairingData]);
+    const savedFor = await CachedData.getAsyncStorage("currentPlanPairing");
+    const cachedPlan = !savedFor || savedFor === pairing ? await CachedData.getAsyncStorage("currentPlan") : null;
+    hasSavedPlan.current = !!cachedPlan;
+    setPlan(cachedPlan);
 
     try {
       const providerId = CachedData.providerId;
@@ -126,9 +149,10 @@ export const PlanDownloadScreen = (props: Props) => {
       setPlan(currentPlan);
       CachedData.currentPlan = currentPlan;
       await CachedData.setAsyncStorage("currentPlan", currentPlan);
+      await CachedData.setAsyncStorage("currentPlanPairing", pairing);
     } catch (ex) {
       console.error("Error loading plan:", ex);
-      if (ex.toString().indexOf("Network request failed") > -1) {
+      if (!cachedPlan && ex.toString().indexOf("Network request failed") > -1) {
         props.navigateTo("offline");
       }
       setLoadFailed(true);
@@ -139,8 +163,12 @@ export const PlanDownloadScreen = (props: Props) => {
 
   // The stored plan and the freshly fetched one can both start a download; only the latest one may mark the plan ready.
   const downloadRun = useRef(0);
+  const hasSavedPlan = useRef(false);
+  const planRef = useRef(plan);
+  planRef.current = plan;
 
   const startDownload = async () => {
+    const plan = planRef.current;
     if (!plan) return;
     const run = ++downloadRun.current;
     const files = plan.files || [];
@@ -152,9 +180,13 @@ export const PlanDownloadScreen = (props: Props) => {
     CachedData.messageFiles = files;
     await CachedData.setAsyncStorage("messageFiles", files);
     setReady(false);
+    setFailedCount(0);
     await StorageManager.ensureFreeSpace([downloadKey]);
-    CachedData.prefetch(files, updateCounts).then(() => {
+    CachedData.prefetch(files, updateCounts).then(failed => {
       if (run !== downloadRun.current) return;
+      // The saved plan's links can be too old to download from; the newest plan arrived meanwhile, so use its links.
+      if (failed.length > 0 && planRef.current !== plan) { startDownload(); return; }
+      setFailedCount(failed.length);
       setReady(true);
       DownloadIndex.addEntry({
         downloadKey,
@@ -190,12 +222,13 @@ export const PlanDownloadScreen = (props: Props) => {
 
   useEffect(init, []);
   useEffect(() => { loadData(); }, [refreshKey]);
-  useEffect(() => { if (plan && plan.files) startDownload(); }, [plan?.id, plan?.files?.length]);
+  useEffect(() => { if (plan && plan.files) startDownload(); }, [plan?.id, (plan?.files || []).map(f => CachedData.fileKey(f)).join("\n")]);
+  useEffect(() => { if (failedCount > 0) startDownload(); }, [plan]);
   useEffect(() => {
-    if (offlineCheck && loading) props.navigateTo("offline");
+    if (offlineCheck && loading && !hasSavedPlan.current) props.navigateTo("offline");
   }, [offlineCheck]);
 
-  if (loadFailed) {
+  if (loadFailed && !plan) {
     return (
       <View testID="plan-download-load-failed" style={{ ...Styles.menuScreen, flex: 1, width: DimensionHelper.wp("100%"), justifyContent: "center", alignItems: "center" }}>
         <Icon name="error-outline" size={DimensionHelper.wp("4%")} color={Colors.error} />

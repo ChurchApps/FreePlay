@@ -44,6 +44,12 @@
     "holdToDelete": "Hold OK to delete",
     "noDownloads": "No downloads yet"
   },
+  "incompleteDownload": {
+    "playAnyway": "Play Anyway",
+    "retry": "Retry Download",
+    "summary_one": "{{count}} of {{total}} files didn't download. It will only play while this TV is online.",
+    "summary_other": "{{count}} of {{total}} files didn't download. They will only play while this TV is online."
+  },
   "menu": {
     "back": "Back"
   },
@@ -53,6 +59,7 @@
     "loadingVideo": "Loading video...",
     "playbackFailed": "Playback failed",
     "playbackFailedSub": "Press back to return",
+    "reconnecting": "Reconnecting...",
     "skippingNext": "Skipping to next item...",
     "videoFailed": "Video failed to load"
   },
@@ -75,6 +82,7 @@
     "fallbackName": "Service Plan",
     "loadFailed": "The plan could not be loaded.",
     "loadFailedSub": "Make sure a plan is scheduled for this plan type.",
+    "showingSaved": "Couldn't check for a newer plan. This is the one saved on this TV.",
     "startPlan": "Start Plan",
     "tryAgain": "Try Again"
   },

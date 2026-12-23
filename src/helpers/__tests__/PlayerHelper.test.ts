@@ -76,3 +76,16 @@ describe("PlayerHelper.remoteAction", () => {
     assert.equal(PlayerHelper.remoteAction("unknown"), null);
   });
 });
+
+describe("PlayerHelper.reconnectDelay", () => {
+  const delays = (hasPlayed: boolean) => {
+    const out: number[] = [];
+    for (let d = PlayerHelper.reconnectDelay(0, hasPlayed); d !== null; d = PlayerHelper.reconnectDelay(out.length, hasPlayed)) out.push(d);
+    return out;
+  };
+
+  it("keeps trying longer for a stream that was already playing", () => {
+    assert.deepEqual(delays(true), [1000, 2000, 4000, 8000, 15000, 15000]);
+    assert.deepEqual(delays(false), [1000, 2000]);
+  });
+});

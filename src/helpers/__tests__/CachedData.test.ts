@@ -1,4 +1,4 @@
-import { beforeEach, describe, it, mock } from "node:test";
+import { after, beforeEach, describe, it, mock } from "node:test";
 import assert from "node:assert/strict";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import RNFS from "react-native-fs";
@@ -132,10 +132,12 @@ describe("CachedData.prefetch", () => {
     const ok = { promise: Promise.resolve({ statusCode: 200 }) };
     queueOnce(mocked(RNFS.downloadFile), () => failed, () => ok);
     const progress: number[][] = [];
-    await CachedData.prefetch(
+    const result = await CachedData.prefetch(
       [{ url: "https://a.com/x/y/bad.mp4" }, { url: "https://a.com/x/y/good.mp4" }] as any,
       (c, t) => progress.push([c, t])
     );
+    assert.deepEqual(result.map(f => f.url), ["https://a.com/x/y/bad.mp4"]);
+    assert.deepEqual([...CachedData.notDownloaded], ["https://a.com/x/y/bad.mp4"]);
     assert.deepEqual(progress[progress.length - 1], [2, 2]);
     assert.equal(mocked(RNFS.downloadFile).mock.callCount(), 2);
   });
@@ -193,6 +195,70 @@ describe("CachedData.prefetch", () => {
     queueOnce(mocked(RNFS.exists), async () => true);
     await CachedData.prefetch([{ url: "https://a.com/x/y/f.mp4" }] as any, () => {});
     assert.equal(mocked(RNFS.downloadFile).mock.callCount(), 0);
+  });
+});
+
+// Lessons.church keeps a file's address when it is replaced, so the TV went on playing the first copy.
+describe("CachedData replaced files", () => {
+  const disk = new Set<string>();
+  const link = (dt: number) => ({ url: `https://content.lessons.church/files/a/intro.mp4?dt=${dt}` }) as any;
+  const downloads = () => mocked(RNFS.downloadFile).mock.callCount();
+
+  beforeEach(async () => {
+    clearCalls(RNFS, getProvider);
+    disk.clear();
+    CachedData.currentScreen = "";
+    await AsyncStorage.removeItem("fileVersions");
+    await CachedData.loadFileVersions();
+    mocked(RNFS.exists).mock.mockImplementation(async (p: string) => disk.has(p));
+    mocked(RNFS.moveFile).mock.mockImplementation(async (_from: string, to: string) => { disk.add(to); });
+    mocked(RNFS.unlink).mock.mockImplementation(async (p: string) => { disk.delete(p); });
+  });
+  after(() => {
+    mocked(RNFS.exists).mock.mockImplementation(async () => false);
+    mocked(RNFS.moveFile).mock.mockImplementation(async () => {});
+    mocked(RNFS.unlink).mock.mockImplementation(async () => {});
+  });
+
+  it("treats a file from before versions were kept as current", async () => {
+    disk.add("/cache/files/a/intro.mp4");
+    await CachedData.load(link(100));
+    assert.equal(downloads(), 0);
+  });
+
+  it("downloads the new copy, plays it and removes the old one", async () => {
+    await CachedData.load(link(100));
+    assert.equal(await CachedData.allFilesCached([link(200)]), false);
+    await CachedData.load(link(200));
+    assert.equal(downloads(), 2);
+    assert.equal(CachedData.getFilePath(link(200).url), "/cache/files/a/intro-v200.mp4");
+    assert.deepEqual([...disk], ["/cache/files/a/intro-v200.mp4"]);
+    await CachedData.loadFileVersions();
+    assert.equal(CachedData.getFilePath(link(200).url), "/cache/files/a/intro-v200.mp4");
+    await CachedData.load(link(100));
+    assert.equal(downloads(), 2);
+  });
+
+  it("keeps the old copy when the new one fails to download", async () => {
+    await CachedData.load(link(100));
+    queueOnce(mocked(RNFS.downloadFile), () => ({ promise: Promise.resolve({ statusCode: 500 }) }));
+    assert.deepEqual(await CachedData.prefetch([link(200)], () => {}), []);
+    assert.equal(CachedData.getFilePath(link(200).url), "/cache/files/a/intro.mp4");
+    assert.deepEqual([...disk], ["/cache/files/a/intro.mp4"]);
+  });
+
+  it("leaves the old copy on disk while the player is open", async () => {
+    await CachedData.load(link(100));
+    CachedData.currentScreen = "player";
+    await CachedData.load(link(200));
+    assert.equal(disk.has("/cache/files/a/intro.mp4"), true);
+    await CachedData.loadFileVersions();
+    assert.deepEqual([...disk], ["/cache/files/a/intro-v200.mp4"]);
+  });
+
+  it("ignores query strings on other hosts", async () => {
+    assert.equal(CachedData.fileVersion("https://cdn.example.com/a.mp4?dt=5"), "");
+    assert.equal(CachedData.fileVersion("https://content.churchapps.org/a.mp4?x=1&dt=5"), "5");
   });
 });
 
