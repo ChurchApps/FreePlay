@@ -7,7 +7,7 @@ import { ErrorHelper } from "./src/helpers/ErrorHelper";
 import { PlanSync } from "./src/helpers/PlanSync";
 import { DeviceHeartbeat } from "./src/helpers/DeviceHeartbeat";
 import { ScheduleSync } from "./src/helpers/ScheduleSync";
-import * as Updates from "expo-updates";
+import { AppUpdater } from "./src/helpers/AppUpdater";
 import * as Sentry from "@sentry/react-native";
 import "./src/i18n";
 
@@ -29,28 +29,15 @@ Sentry.init({
 
 EnvironmentHelper.init();
 
-const checkForUpdates = async () => {
-  if (__DEV__) return;
-  try {
-    const update = await Updates.checkForUpdateAsync();
-    if (update.isAvailable) {
-      await Updates.fetchUpdateAsync();
-      await Updates.reloadAsync();
-    }
-  } catch (error) {
-    console.log("Error checking for updates:", error);
-  }
-};
-
 const App = () => {
   LogBox.ignoreLogs(["new NativeEventEmitter"]);
 
   useEffect(() => {
     ErrorHelper.init();
-    checkForUpdates();
+    const stopUpdater = AppUpdater.start();
     const planSyncInterval = setInterval(() => { if (!ScheduleSync.isScheduled()) PlanSync.syncCurrentPlan(); }, PLAN_SYNC_INTERVAL_MS);
     const heartbeatInterval = setInterval(() => { if (ScheduleSync.isScheduled()) ScheduleSync.heartbeat(); else DeviceHeartbeat.beat(); }, HEARTBEAT_INTERVAL_MS);
-    return () => { clearInterval(planSyncInterval); clearInterval(heartbeatInterval); };
+    return () => { stopUpdater(); clearInterval(planSyncInterval); clearInterval(heartbeatInterval); };
   }, []);
 
   return <Navigator />;

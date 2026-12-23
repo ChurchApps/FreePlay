@@ -158,4 +158,9 @@ export class ScheduleClock {
     if (!gap) return manifest.validUntil;
     return new Date(Math.max(now, time(gap.start))).toISOString();
   }
+
+  // Something is scheduled now or starts within `ms`, counting events whose content could not be looked up yet.
+  static busyWithin(manifest: ScheduleManifest, now: number, ms: number): boolean {
+    return [...(manifest.occurrences || []), ...(manifest.unfilled || [])].some(o => time(o.start) <= now + ms && time(o.end) > now);
+  }
 }
