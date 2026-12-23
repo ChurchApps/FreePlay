@@ -5,7 +5,7 @@ const { getSentryExpoConfig } = require('@sentry/react-native/metro');
 const fs = require('fs');
 const contentProvidersPath = path.resolve(__dirname, '../Packages/content-providers');
 
-const config = getSentryExpoConfig(__dirname);
+const config = getSentryExpoConfig(__dirname, { includeWebReplay: false });
 
 config.resolver.unstable_enablePackageExports = true;
 
