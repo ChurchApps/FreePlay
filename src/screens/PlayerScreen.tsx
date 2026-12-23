@@ -111,8 +111,7 @@ export const PlayerScreen = (props: Props) => {
   const handleRight = () => {
     const currentFile = CachedData.messageFiles?.[messageIndex];
     if (PlayerHelper.isVideoFile(currentFile)) {
-      const newTime = Math.min(durationRef.current, currentTimeRef.current + 10);
-      messageRef.current?.seek(newTime);
+      messageRef.current?.seek(PlayerHelper.seekTarget(currentTimeRef.current, 10, durationRef.current));
     } else {
       stopTimer(); goForward(); startTimer();
     }
@@ -212,11 +211,14 @@ export const PlayerScreen = (props: Props) => {
   React.useEffect(() => { pausedRef.current = paused; }, [paused]);
   React.useEffect(() => { if (!paused) startTimer(); else stopTimer(); }, [messageIndex, paused]);
 
-  const handleProgress = (data: { currentTime: number, playableDuration: number }) => {
-    const { currentTime, playableDuration } = data;
+  // A new item starts from zero instead of showing the last video's position and length until it loads.
+  React.useEffect(() => { currentTimeRef.current = 0; durationRef.current = 0; setProgress(0); }, [messageIndex]);
+
+  const handleProgress = (data: { currentTime: number, duration: number }) => {
+    const { currentTime, duration } = data;
     currentTimeRef.current = currentTime;
-    durationRef.current = playableDuration;
-    if (playableDuration > 0) setProgress(currentTime / playableDuration);
+    durationRef.current = duration;
+    if (duration > 0) setProgress(Math.min(1, currentTime / duration));
   };
 
   // Check if we have valid files to play

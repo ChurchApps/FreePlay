@@ -204,9 +204,9 @@ export const ScheduledPlayerScreen = (props: Props) => {
     messageRef.current?.seek(PlayerHelper.seekTarget(positionRef.current, delta, durationRef.current));
   };
 
-  const handleProgress = (data: { currentTime: number; playableDuration: number }) => {
+  const handleProgress = (data: { currentTime: number; duration: number }) => {
     positionRef.current = data.currentTime;
-    durationRef.current = data.playableDuration;
+    durationRef.current = data.duration;
   };
 
   const handleRemoteEvent = (evt: HWEvent) => {
