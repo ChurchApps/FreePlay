@@ -14,6 +14,12 @@
     "urlLabel": "URL du JSON de configuration du fournisseur",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Vérifiez la connexion Internet de ce téléviseur. Si d'autres applications fonctionnent, {{name}} est peut-être indisponible. Réessayez dans quelques minutes.",
+    "openDownloads": "Ouvrir les téléchargements",
+    "title": "Impossible de se connecter à {{name}}",
+    "tryAgain": "Réessayer"
+  },
   "common": {
     "cancel": "Annuler",
     "comingSoon": "Bientôt disponible",
@@ -44,6 +50,12 @@
     "holdToDelete": "Maintenez OK pour supprimer",
     "noDownloads": "Aucun téléchargement pour le moment"
   },
+  "incompleteDownload": {
+    "playAnyway": "Lire quand même",
+    "retry": "Relancer le téléchargement",
+    "summary_one": "{{count}} fichier sur {{total}} n'a pas été téléchargé. Il ne sera lu que lorsque ce téléviseur est en ligne.",
+    "summary_other": "{{count}} fichiers sur {{total}} n'ont pas été téléchargés. Ils ne seront lus que lorsque ce téléviseur est en ligne."
+  },
   "menu": {
     "back": "Retour"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Chargement de la vidéo...",
     "playbackFailed": "Échec de la lecture",
     "playbackFailedSub": "Appuyez sur retour pour revenir",
+    "reconnecting": "Reconnexion...",
     "skippingNext": "Passage à l'élément suivant...",
     "videoFailed": "Échec du chargement de la vidéo"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Plan de service",
     "loadFailed": "Le plan n'a pas pu être chargé.",
     "loadFailedSub": "Assurez-vous qu'un plan est programmé pour ce type de plan.",
+    "showingSaved": "Impossible de vérifier s'il existe un plan plus récent. Voici celui enregistré sur ce téléviseur.",
     "startPlan": "Démarrer le plan",
     "tryAgain": "Réessayer"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Parcourir le contenu",
     "cancel": "Annuler",
+    "cantConnect": "Impossible de se connecter pour charger ce qui est programmé en ce moment. Ce téléviseur continuera d'essayer.",
     "defaultLoop": "Boucle par défaut",
     "filesDownloaded": "{{count}} fichiers sur {{total}} téléchargés",
     "instructions": "Scannez avec votre téléphone ou rendez-vous sur",

@@ -14,6 +14,12 @@
     "urlLabel": "プロバイダー設定 JSON の URL",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "このテレビのインターネット接続を確認してください。他のアプリが動作する場合は、{{name}} が停止している可能性があります。数分後にもう一度お試しください。",
+    "openDownloads": "ダウンロードを開く",
+    "title": "{{name}} に接続できません",
+    "tryAgain": "再試行"
+  },
   "common": {
     "cancel": "キャンセル",
     "comingSoon": "近日公開",
@@ -44,6 +50,12 @@
     "holdToDelete": "OK長押しで削除",
     "noDownloads": "ダウンロードがまだありません"
   },
+  "incompleteDownload": {
+    "playAnyway": "このまま再生",
+    "retry": "ダウンロードを再試行",
+    "summary_one": "{{total}} 件中 {{count}} 件のファイルをダウンロードできませんでした。このテレビがオンラインのときのみ再生されます。",
+    "summary_other": "{{total}} 件中 {{count}} 件のファイルをダウンロードできませんでした。これらはこのテレビがオンラインのときのみ再生されます。"
+  },
   "menu": {
     "back": "戻る"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "動画を読み込み中...",
     "playbackFailed": "再生に失敗しました",
     "playbackFailedSub": "戻るには「戻る」を押してください",
+    "reconnecting": "再接続中...",
     "skippingNext": "次の項目にスキップ中...",
     "videoFailed": "動画の読み込みに失敗しました"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "礼拝計画",
     "loadFailed": "計画を読み込めませんでした。",
     "loadFailedSub": "この計画タイプの計画が予定されていることを確認してください。",
+    "showingSaved": "新しい計画を確認できませんでした。これはこのテレビに保存されている計画です。",
     "startPlan": "計画を開始",
     "tryAgain": "再試行"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "コンテンツを閲覧",
     "cancel": "キャンセル",
+    "cantConnect": "接続できないため、現在予定されている内容を読み込めません。このテレビは引き続き接続を試みます。",
     "defaultLoop": "デフォルトのループ",
     "filesDownloaded": "{{total}}個中{{count}}個のファイルをダウンロード済み",
     "instructions": "スマートフォンでスキャンするか、",

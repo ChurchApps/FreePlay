@@ -14,6 +14,12 @@
     "urlLabel": "Teikėjo konfigūracijos JSON URL",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Patikrinkite šio televizoriaus interneto ryšį. Jei kitos programos veikia, gali neveikti {{name}}. Bandykite dar kartą po kelių minučių.",
+    "openDownloads": "Atidaryti atsisiuntimus",
+    "title": "Nepavyksta prisijungti prie {{name}}",
+    "tryAgain": "Bandyti dar kartą"
+  },
   "common": {
     "cancel": "Atšaukti",
     "comingSoon": "Netrukus",
@@ -44,6 +50,12 @@
     "holdToDelete": "Laikykite OK, kad ištrintumėte",
     "noDownloads": "Atsisiuntimų dar nėra"
   },
+  "incompleteDownload": {
+    "playAnyway": "Vis tiek leisti",
+    "retry": "Bandyti atsisiųsti dar kartą",
+    "summary_one": "Neatsisiųsta failų: {{count}} iš {{total}}. Bus leidžiama tik tada, kai šis televizorius prisijungęs prie interneto.",
+    "summary_other": "Neatsisiųsta failų: {{count}} iš {{total}}. Jie bus leidžiami tik tada, kai šis televizorius prisijungęs prie interneto."
+  },
   "menu": {
     "back": "Atgal"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Įkeliamas vaizdo įrašas...",
     "playbackFailed": "Atkūrimas nepavyko",
     "playbackFailedSub": "Paspauskite atgal, kad grįžtumėte",
+    "reconnecting": "Jungiamasi iš naujo...",
     "skippingNext": "Praleidžiama į kitą elementą...",
     "videoFailed": "Nepavyko įkelti vaizdo įrašo"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Pamaldų planas",
     "loadFailed": "Nepavyko įkelti plano.",
     "loadFailedSub": "Įsitikinkite, kad šiam plano tipui suplanuotas planas.",
+    "showingSaved": "Nepavyko patikrinti, ar yra naujesnis planas. Tai šiame televizoriuje išsaugotas planas.",
     "startPlan": "Pradėti planą",
     "tryAgain": "Bandyti dar kartą"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Naršyti turinį",
     "cancel": "Atšaukti",
+    "cantConnect": "Nepavyksta prisijungti ir įkelti to, kas dabar suplanuota. Šis televizorius bandys toliau.",
     "defaultLoop": "Numatytasis ciklas",
     "filesDownloaded": "Atsisiųsta failų: {{count}} iš {{total}}",
     "instructions": "Nuskenuokite telefonu arba eikite į",

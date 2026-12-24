@@ -14,6 +14,12 @@
     "urlLabel": "URL till leverantörens JSON-konfiguration",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Kontrollera den här tv:ns internetanslutning. Om andra appar fungerar kan {{name}} ligga nere. Försök igen om några minuter.",
+    "openDownloads": "Öppna nedladdningar",
+    "title": "Det går inte att ansluta till {{name}}",
+    "tryAgain": "Försök igen"
+  },
   "common": {
     "cancel": "Avbryt",
     "comingSoon": "Kommer snart",
@@ -44,6 +50,12 @@
     "holdToDelete": "Håll ned OK för att ta bort",
     "noDownloads": "Inga nedladdningar än"
   },
+  "incompleteDownload": {
+    "playAnyway": "Spela upp ändå",
+    "retry": "Försök ladda ner igen",
+    "summary_one": "{{count}} av {{total}} filer laddades inte ner. Den spelas bara upp när den här tv:n är online.",
+    "summary_other": "{{count}} av {{total}} filer laddades inte ner. De spelas bara upp när den här tv:n är online."
+  },
   "menu": {
     "back": "Tillbaka"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Laddar video...",
     "playbackFailed": "Uppspelning misslyckades",
     "playbackFailedSub": "Tryck tillbaka för att återgå",
+    "reconnecting": "Återansluter...",
     "skippingNext": "Hoppar till nästa objekt...",
     "videoFailed": "Videon kunde inte laddas"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Gudstjänstplan",
     "loadFailed": "Planen kunde inte laddas.",
     "loadFailedSub": "Se till att en plan är schemalagd för denna plantyp.",
+    "showingSaved": "Det gick inte att söka efter en nyare plan. Det här är den som är sparad på den här tv:n.",
     "startPlan": "Starta plan",
     "tryAgain": "Försök igen"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Bläddra i innehåll",
     "cancel": "Avbryt",
+    "cantConnect": "Det går inte att ansluta för att läsa in det som är schemalagt just nu. Den här tv:n fortsätter att försöka.",
     "defaultLoop": "Standardslinga",
     "filesDownloaded": "{{count}} av {{total}} filer nedladdade",
     "instructions": "Skanna med din telefon, eller gå till",

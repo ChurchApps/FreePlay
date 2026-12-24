@@ -14,6 +14,12 @@
     "urlLabel": "URL til udbyderens JSON-konfiguration",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Tjek dette tv's internetforbindelse. Hvis andre apps virker, kan {{name}} være nede. Prøv igen om et par minutter.",
+    "openDownloads": "Åbn Downloads",
+    "title": "Kan ikke oprette forbindelse til {{name}}",
+    "tryAgain": "Prøv igen"
+  },
   "common": {
     "cancel": "Annuller",
     "comingSoon": "Kommer snart",
@@ -44,6 +50,12 @@
     "holdToDelete": "Hold OK nede for at slette",
     "noDownloads": "Ingen downloads endnu"
   },
+  "incompleteDownload": {
+    "playAnyway": "Afspil alligevel",
+    "retry": "Prøv download igen",
+    "summary_one": "{{count}} af {{total}} filer blev ikke downloadet. Den afspilles kun, når dette tv er online.",
+    "summary_other": "{{count}} af {{total}} filer blev ikke downloadet. De afspilles kun, når dette tv er online."
+  },
   "menu": {
     "back": "Tilbage"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Indlæser video...",
     "playbackFailed": "Afspilning mislykkedes",
     "playbackFailedSub": "Tryk tilbage for at vende tilbage",
+    "reconnecting": "Opretter forbindelse igen...",
     "skippingNext": "Springer til næste element...",
     "videoFailed": "Videoen kunne ikke indlæses"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Gudstjenesteplan",
     "loadFailed": "Planen kunne ikke indlæses.",
     "loadFailedSub": "Sørg for, at en plan er planlagt for denne plantype.",
+    "showingSaved": "Kunne ikke tjekke, om der er en nyere plan. Dette er den, der er gemt på dette tv.",
     "startPlan": "Start plan",
     "tryAgain": "Prøv igen"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Gennemse indhold",
     "cancel": "Annuller",
+    "cantConnect": "Kan ikke oprette forbindelse for at indlæse det, der er planlagt lige nu. Dette tv bliver ved med at prøve.",
     "defaultLoop": "Standardloop",
     "filesDownloaded": "{{count}} af {{total}} filer downloadet",
     "instructions": "Scan med din telefon, eller gå til",

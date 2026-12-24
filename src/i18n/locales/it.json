@@ -14,6 +14,12 @@
     "urlLabel": "URL JSON di configurazione del provider",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Controlla la connessione a Internet di questa TV. Se le altre app funzionano, {{name}} potrebbe non essere disponibile. Riprova tra qualche minuto.",
+    "openDownloads": "Apri Download",
+    "title": "Impossibile connettersi a {{name}}",
+    "tryAgain": "Riprova"
+  },
   "common": {
     "cancel": "Annulla",
     "comingSoon": "Prossimamente",
@@ -44,6 +50,12 @@
     "holdToDelete": "Tieni premuto OK per eliminare",
     "noDownloads": "Ancora nessun download"
   },
+  "incompleteDownload": {
+    "playAnyway": "Riproduci comunque",
+    "retry": "Riprova download",
+    "summary_one": "{{count}} file su {{total}} non è stato scaricato. Verrà riprodotto solo quando questa TV è online.",
+    "summary_other": "{{count}} file su {{total}} non sono stati scaricati. Verranno riprodotti solo quando questa TV è online."
+  },
   "menu": {
     "back": "Indietro"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Caricamento video...",
     "playbackFailed": "Riproduzione non riuscita",
     "playbackFailedSub": "Premi indietro per tornare",
+    "reconnecting": "Riconnessione...",
     "skippingNext": "Passaggio al prossimo elemento...",
     "videoFailed": "Caricamento video non riuscito"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Piano del servizio",
     "loadFailed": "Impossibile caricare il piano.",
     "loadFailedSub": "Assicurati che sia programmato un piano per questo tipo di piano.",
+    "showingSaved": "Impossibile verificare se esiste un piano più recente. Questo è quello salvato su questa TV.",
     "startPlan": "Avvia piano",
     "tryAgain": "Riprova"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Sfoglia contenuti",
     "cancel": "Annulla",
+    "cantConnect": "Impossibile connettersi per caricare ciò che è programmato in questo momento. Questa TV continuerà a riprovare.",
     "defaultLoop": "Loop predefinito",
     "filesDownloaded": "{{count}} di {{total}} file scaricati",
     "instructions": "Scansiona con il telefono oppure vai su",

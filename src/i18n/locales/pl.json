@@ -14,6 +14,12 @@
     "urlLabel": "Adres URL pliku JSON z konfiguracją dostawcy",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Sprawdź połączenie tego telewizora z internetem. Jeśli inne aplikacje działają, {{name}} może mieć awarię. Spróbuj ponownie za kilka minut.",
+    "openDownloads": "Otwórz pobrane",
+    "title": "Nie można połączyć się z {{name}}",
+    "tryAgain": "Spróbuj ponownie"
+  },
   "common": {
     "cancel": "Anuluj",
     "comingSoon": "Wkrótce",
@@ -44,6 +50,12 @@
     "holdToDelete": "Przytrzymaj OK, aby usunąć",
     "noDownloads": "Jeszcze brak pobranych"
   },
+  "incompleteDownload": {
+    "playAnyway": "Odtwórz mimo to",
+    "retry": "Ponów pobieranie",
+    "summary_one": "Nie pobrano {{count}} z {{total}} plików. Będzie odtwarzany tylko wtedy, gdy ten telewizor jest online.",
+    "summary_other": "Liczba niepobranych plików: {{count}} z {{total}}. Będą odtwarzane tylko wtedy, gdy ten telewizor jest online."
+  },
   "menu": {
     "back": "Wstecz"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Ładowanie wideo...",
     "playbackFailed": "Odtwarzanie nie powiodło się",
     "playbackFailedSub": "Naciśnij wstecz, aby powrócić",
+    "reconnecting": "Ponowne łączenie...",
     "skippingNext": "Przechodzenie do następnego elementu...",
     "videoFailed": "Nie udało się załadować wideo"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Plan nabożeństwa",
     "loadFailed": "Nie można załadować planu.",
     "loadFailedSub": "Upewnij się, że dla tego typu planu zaplanowano plan.",
+    "showingSaved": "Nie udało się sprawdzić, czy jest nowszy plan. To jest plan zapisany na tym telewizorze.",
     "startPlan": "Rozpocznij plan",
     "tryAgain": "Spróbuj ponownie"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Przeglądaj treści",
     "cancel": "Anuluj",
+    "cantConnect": "Nie można się połączyć, aby wczytać to, co jest teraz zaplanowane. Ten telewizor będzie próbował dalej.",
     "defaultLoop": "Domyślna pętla",
     "filesDownloaded": "Pobrano {{count}} z {{total}} plików",
     "instructions": "Zeskanuj telefonem lub przejdź do",

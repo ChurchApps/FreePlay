@@ -14,6 +14,12 @@
     "urlLabel": "URL konfiguracije JSON ponudnika",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Preverite internetno povezavo tega televizorja. Če druge aplikacije delujejo, {{name}} morda ne deluje. Poskusite znova čez nekaj minut.",
+    "openDownloads": "Odpri prenose",
+    "title": "Povezave z {{name}} ni mogoče vzpostaviti",
+    "tryAgain": "Poskusi znova"
+  },
   "common": {
     "cancel": "Prekliči",
     "comingSoon": "Kmalu",
@@ -44,6 +50,12 @@
     "holdToDelete": "Za brisanje pridržite OK",
     "noDownloads": "Še ni prenosov"
   },
+  "incompleteDownload": {
+    "playAnyway": "Vseeno predvajaj",
+    "retry": "Poskusi znova prenesti",
+    "summary_one": "Število datotek, ki se niso prenesle: {{count}} od {{total}}. Predvajanje bo mogoče le, ko je ta televizor povezan s spletom.",
+    "summary_other": "Število datotek, ki se niso prenesle: {{count}} od {{total}}. Predvajale se bodo le, ko je ta televizor povezan s spletom."
+  },
   "menu": {
     "back": "Nazaj"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Nalaganje videa...",
     "playbackFailed": "Predvajanje ni uspelo",
     "playbackFailedSub": "Pritisnite nazaj za vrnitev",
+    "reconnecting": "Ponovno povezovanje...",
     "skippingNext": "Preskakovanje na naslednji element...",
     "videoFailed": "Videa ni bilo mogoče naložiti"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Načrt bogoslužja",
     "loadFailed": "Načrta ni bilo mogoče naložiti.",
     "loadFailedSub": "Prepričajte se, da je za to vrsto načrta načrtovan načrt.",
+    "showingSaved": "Ni bilo mogoče preveriti, ali obstaja novejši načrt. To je načrt, shranjen v tem televizorju.",
     "startPlan": "Začni načrt",
     "tryAgain": "Poskusi znova"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Brskaj po vsebini",
     "cancel": "Prekliči",
+    "cantConnect": "Povezave za nalaganje trenutno načrtovane vsebine ni mogoče vzpostaviti. Ta televizor bo poskušal še naprej.",
     "defaultLoop": "Privzeta zanka",
     "filesDownloaded": "Prenesenih {{count}} od {{total}} datotek",
     "instructions": "Skenirajte s telefonom ali obiščite",

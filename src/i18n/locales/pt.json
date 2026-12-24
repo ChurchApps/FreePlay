@@ -14,6 +14,12 @@
     "urlLabel": "URL do JSON de configuração do provedor",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Verifique a conexão desta TV com a internet. Se outros aplicativos funcionarem, {{name}} pode estar fora do ar. Tente novamente em alguns minutos.",
+    "openDownloads": "Abrir downloads",
+    "title": "Não é possível conectar a {{name}}",
+    "tryAgain": "Tentar novamente"
+  },
   "common": {
     "cancel": "Cancelar",
     "comingSoon": "Em breve",
@@ -44,6 +50,12 @@
     "holdToDelete": "Segure OK para excluir",
     "noDownloads": "Ainda não há downloads"
   },
+  "incompleteDownload": {
+    "playAnyway": "Reproduzir mesmo assim",
+    "retry": "Tentar baixar novamente",
+    "summary_one": "{{count}} de {{total}} arquivos não foi baixado. Ele só será reproduzido enquanto esta TV estiver online.",
+    "summary_other": "{{count}} de {{total}} arquivos não foram baixados. Eles só serão reproduzidos enquanto esta TV estiver online."
+  },
   "menu": {
     "back": "Voltar"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Carregando vídeo...",
     "playbackFailed": "Falha na reprodução",
     "playbackFailedSub": "Pressione voltar para retornar",
+    "reconnecting": "Reconectando...",
     "skippingNext": "Pulando para o próximo item...",
     "videoFailed": "Falha ao carregar o vídeo"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Plano de serviço",
     "loadFailed": "Não foi possível carregar o plano.",
     "loadFailedSub": "Certifique-se de que há um plano programado para este tipo de plano.",
+    "showingSaved": "Não foi possível verificar se há um plano mais recente. Este é o que está salvo nesta TV.",
     "startPlan": "Iniciar plano",
     "tryAgain": "Tentar novamente"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Navegar pelo conteúdo",
     "cancel": "Cancelar",
+    "cantConnect": "Não é possível conectar para carregar o que está programado agora. Esta TV continuará tentando.",
     "defaultLoop": "Loop padrão",
     "filesDownloaded": "{{count}} de {{total}} arquivos baixados",
     "instructions": "Leia com o telefone ou acesse",

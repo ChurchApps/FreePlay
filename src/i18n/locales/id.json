@@ -14,6 +14,12 @@
     "urlLabel": "URL JSON Konfigurasi Penyedia",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Periksa koneksi internet TV ini. Jika aplikasi lain berfungsi, {{name}} mungkin sedang mengalami gangguan. Coba lagi dalam beberapa menit.",
+    "openDownloads": "Buka Unduhan",
+    "title": "Tidak dapat terhubung ke {{name}}",
+    "tryAgain": "Coba Lagi"
+  },
   "common": {
     "cancel": "Batal",
     "comingSoon": "Segera Hadir",
@@ -44,6 +50,12 @@
     "holdToDelete": "Tahan OK untuk menghapus",
     "noDownloads": "Belum ada unduhan"
   },
+  "incompleteDownload": {
+    "playAnyway": "Tetap Putar",
+    "retry": "Coba Unduh Lagi",
+    "summary_one": "{{count}} dari {{total}} file tidak terunduh. File ini hanya akan diputar saat TV ini online.",
+    "summary_other": "{{count}} dari {{total}} file tidak terunduh. File-file ini hanya akan diputar saat TV ini online."
+  },
   "menu": {
     "back": "Kembali"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Memuat video...",
     "playbackFailed": "Pemutaran gagal",
     "playbackFailedSub": "Tekan kembali untuk kembali",
+    "reconnecting": "Menghubungkan kembali...",
     "skippingNext": "Melompat ke item berikutnya...",
     "videoFailed": "Video gagal dimuat"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Rencana Ibadah",
     "loadFailed": "Rencana tidak dapat dimuat.",
     "loadFailedSub": "Pastikan ada rencana yang dijadwalkan untuk jenis rencana ini.",
+    "showingSaved": "Tidak dapat memeriksa rencana yang lebih baru. Ini adalah rencana yang tersimpan di TV ini.",
     "startPlan": "Mulai Rencana",
     "tryAgain": "Coba Lagi"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Jelajahi Konten",
     "cancel": "Batal",
+    "cantConnect": "Tidak dapat terhubung untuk memuat yang dijadwalkan saat ini. TV ini akan terus mencoba.",
     "defaultLoop": "Loop default",
     "filesDownloaded": "{{count}} dari {{total}} file diunduh",
     "instructions": "Pindai dengan ponsel Anda, atau buka",
