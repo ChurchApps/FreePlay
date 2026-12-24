@@ -14,6 +14,12 @@
     "urlLabel": "URL konfiguračního souboru JSON poskytovatele",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Zkontrolujte připojení této televize k internetu. Pokud ostatní aplikace fungují, může mít {{name}} výpadek. Zkuste to znovu za několik minut.",
+    "openDownloads": "Otevřít stažené soubory",
+    "title": "Nelze se připojit k {{name}}",
+    "tryAgain": "Zkusit znovu"
+  },
   "common": {
     "cancel": "Zrušit",
     "comingSoon": "Již brzy",
@@ -44,6 +50,12 @@
     "holdToDelete": "Podržením OK smažete",
     "noDownloads": "Zatím žádné stažené soubory"
   },
+  "incompleteDownload": {
+    "playAnyway": "Přesto přehrát",
+    "retry": "Zkusit stáhnout znovu",
+    "summary_one": "Nestáhl se {{count}} z {{total}} souborů. Přehraje se, jen když je tato televize online.",
+    "summary_other": "Počet souborů, které se nestáhly: {{count}} z {{total}}. Přehrají se, jen když je tato televize online."
+  },
   "menu": {
     "back": "Zpět"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Načítání videa...",
     "playbackFailed": "Přehrávání selhalo",
     "playbackFailedSub": "Stiskněte zpět pro návrat",
+    "reconnecting": "Obnovování připojení...",
     "skippingNext": "Přeskakování na další položku...",
     "videoFailed": "Video se nepodařilo načíst"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Plán bohoslužby",
     "loadFailed": "Plán se nepodařilo načíst.",
     "loadFailedSub": "Ujistěte se, že je pro tento typ plánu naplánován plán.",
+    "showingSaved": "Nepodařilo se zjistit, zda existuje novější plán. Toto je plán uložený v této televizi.",
     "startPlan": "Spustit plán",
     "tryAgain": "Zkusit znovu"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Procházet obsah",
     "cancel": "Zrušit",
+    "cantConnect": "Nelze se připojit a načíst, co je právě naplánováno. Tato televize to bude zkoušet dál.",
     "defaultLoop": "Výchozí smyčka",
     "filesDownloaded": "Staženo {{count}} z {{total}} souborů",
     "instructions": "Naskenujte telefonem nebo přejděte na",

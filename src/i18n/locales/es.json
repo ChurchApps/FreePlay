@@ -14,6 +14,12 @@
     "urlLabel": "URL del JSON de configuración del proveedor",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Comprueba la conexión a internet de este televisor. Si otras aplicaciones funcionan, es posible que {{name}} no esté disponible. Inténtalo de nuevo en unos minutos.",
+    "openDownloads": "Abrir descargas",
+    "title": "No se puede conectar con {{name}}",
+    "tryAgain": "Intentar de nuevo"
+  },
   "common": {
     "cancel": "Cancelar",
     "comingSoon": "Próximamente",
@@ -44,6 +50,12 @@
     "holdToDelete": "Mantén OK para eliminar",
     "noDownloads": "Aún no hay descargas"
   },
+  "incompleteDownload": {
+    "playAnyway": "Reproducir de todos modos",
+    "retry": "Reintentar descarga",
+    "summary_one": "{{count}} de {{total}} archivos no se descargó. Solo se reproducirá mientras este televisor esté en línea.",
+    "summary_other": "{{count}} de {{total}} archivos no se descargaron. Solo se reproducirán mientras este televisor esté en línea."
+  },
   "menu": {
     "back": "Atrás"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Cargando video...",
     "playbackFailed": "Reproducción fallida",
     "playbackFailedSub": "Presiona atrás para volver",
+    "reconnecting": "Reconectando...",
     "skippingNext": "Saltando al siguiente elemento...",
     "videoFailed": "Error al cargar el video"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Plan de servicio",
     "loadFailed": "No se pudo cargar el plan.",
     "loadFailedSub": "Asegúrese de que haya un plan programado para este tipo de plan.",
+    "showingSaved": "No se pudo comprobar si hay un plan más reciente. Este es el que está guardado en este televisor.",
     "startPlan": "Iniciar plan",
     "tryAgain": "Intentar de nuevo"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Explorar contenido",
     "cancel": "Cancelar",
+    "cantConnect": "No se puede conectar para cargar lo que está programado en este momento. Este televisor seguirá intentándolo.",
     "defaultLoop": "Bucle predeterminado",
     "filesDownloaded": "{{count}} de {{total}} archivos descargados",
     "instructions": "Escanee con su teléfono o visite",

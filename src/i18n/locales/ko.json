@@ -14,6 +14,12 @@
     "urlLabel": "제공자 구성 JSON URL",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "이 TV의 인터넷 연결을 확인하세요. 다른 앱이 작동한다면 {{name}} 서비스가 중단된 것일 수 있습니다. 몇 분 후에 다시 시도하세요.",
+    "openDownloads": "다운로드 열기",
+    "title": "{{name}}에 연결할 수 없음",
+    "tryAgain": "다시 시도"
+  },
   "common": {
     "cancel": "취소",
     "comingSoon": "출시 예정",
@@ -44,6 +50,12 @@
     "holdToDelete": "OK를 길게 눌러 삭제",
     "noDownloads": "아직 다운로드한 항목이 없습니다"
   },
+  "incompleteDownload": {
+    "playAnyway": "그래도 재생",
+    "retry": "다운로드 다시 시도",
+    "summary_one": "파일 {{total}}개 중 {{count}}개가 다운로드되지 않았습니다. 이 파일은 이 TV가 온라인일 때만 재생됩니다.",
+    "summary_other": "파일 {{total}}개 중 {{count}}개가 다운로드되지 않았습니다. 이 파일들은 이 TV가 온라인일 때만 재생됩니다."
+  },
   "menu": {
     "back": "뒤로"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "동영상 로드 중...",
     "playbackFailed": "재생 실패",
     "playbackFailedSub": "뒤로 눌러서 돌아가기",
+    "reconnecting": "다시 연결 중...",
     "skippingNext": "다음 항목으로 건너뛰는 중...",
     "videoFailed": "동영상 로드 실패"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "예배 계획",
     "loadFailed": "계획을 로드할 수 없습니다.",
     "loadFailedSub": "이 계획 유형에 계획이 예약되어 있는지 확인하세요.",
+    "showingSaved": "더 새로운 계획을 확인할 수 없습니다. 이것은 이 TV에 저장된 계획입니다.",
     "startPlan": "계획 시작",
     "tryAgain": "다시 시도"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "콘텐츠 찾아보기",
     "cancel": "취소",
+    "cantConnect": "연결할 수 없어 현재 예약된 항목을 불러올 수 없습니다. 이 TV에서 계속 시도합니다.",
     "defaultLoop": "기본 반복",
     "filesDownloaded": "파일 {{total}}개 중 {{count}}개 다운로드됨",
     "instructions": "휴대폰으로 스캔하거나",

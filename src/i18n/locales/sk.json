@@ -14,6 +14,12 @@
     "urlLabel": "URL konfiguračného súboru JSON poskytovateľa",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Skontrolujte pripojenie tohto televízora na internet. Ak ostatné aplikácie fungujú, {{name}} môže mať výpadok. Skúste to znova o niekoľko minút.",
+    "openDownloads": "Otvoriť stiahnuté súbory",
+    "title": "Nedá sa pripojiť k {{name}}",
+    "tryAgain": "Skúsiť znova"
+  },
   "common": {
     "cancel": "Zrušiť",
     "comingSoon": "Už čoskoro",
@@ -44,6 +50,12 @@
     "holdToDelete": "Podržaním OK odstránite",
     "noDownloads": "Zatiaľ žiadne stiahnuté súbory"
   },
+  "incompleteDownload": {
+    "playAnyway": "Aj tak prehrať",
+    "retry": "Skúsiť stiahnuť znova",
+    "summary_one": "Nestiahol sa {{count}} z {{total}} súborov. Prehrá sa, iba keď je tento televízor online.",
+    "summary_other": "Počet súborov, ktoré sa nestiahli: {{count}} z {{total}}. Prehrajú sa, iba keď je tento televízor online."
+  },
   "menu": {
     "back": "Späť"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Načítava sa video...",
     "playbackFailed": "Prehrávanie zlyhalo",
     "playbackFailedSub": "Stlačte späť pre návrat",
+    "reconnecting": "Obnovuje sa pripojenie...",
     "skippingNext": "Preskakovanie na ďalšiu položku...",
     "videoFailed": "Video sa nepodarilo načítať"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Plán bohoslužby",
     "loadFailed": "Plán sa nepodarilo načítať.",
     "loadFailedSub": "Uistite sa, že pre tento typ plánu je naplánovaný plán.",
+    "showingSaved": "Nepodarilo sa zistiť, či existuje novší plán. Toto je plán uložený v tomto televízore.",
     "startPlan": "Spustiť plán",
     "tryAgain": "Skúsiť znova"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Prehliadať obsah",
     "cancel": "Zrušiť",
+    "cantConnect": "Nedá sa pripojiť a načítať, čo je práve naplánované. Tento televízor to bude skúšať ďalej.",
     "defaultLoop": "Predvolená slučka",
     "filesDownloaded": "Stiahnuté {{count}} z {{total}} súborov",
     "instructions": "Naskenujte telefónom alebo prejdite na",

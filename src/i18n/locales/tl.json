@@ -14,6 +14,12 @@
     "urlLabel": "JSON URL ng Provider Config",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Suriin ang koneksyon sa internet ng TV na ito. Kung gumagana ang ibang app, maaaring hindi available ang {{name}}. Subukan muli pagkalipas ng ilang minuto.",
+    "openDownloads": "Buksan ang Mga Download",
+    "title": "Hindi makakonekta sa {{name}}",
+    "tryAgain": "Subukan Muli"
+  },
   "common": {
     "cancel": "Kanselahin",
     "comingSoon": "Malapit Nang Dumating",
@@ -44,6 +50,12 @@
     "holdToDelete": "Pindutin nang matagal ang OK para burahin",
     "noDownloads": "Wala pang mga download"
   },
+  "incompleteDownload": {
+    "playAnyway": "I-play Pa Rin",
+    "retry": "Subukan Muling I-download",
+    "summary_one": "{{count}} sa {{total}} file ang hindi na-download. Magpe-play lang ito habang online ang TV na ito.",
+    "summary_other": "{{count}} sa {{total}} file ang hindi na-download. Magpe-play lang ang mga ito habang online ang TV na ito."
+  },
   "menu": {
     "back": "Bumalik"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Naglo-load ng video...",
     "playbackFailed": "Nabigo ang pag-playback",
     "playbackFailedSub": "Pindutin ang likod para bumalik",
+    "reconnecting": "Kumokonekta muli...",
     "skippingNext": "Lumalaktaw sa susunod na item...",
     "videoFailed": "Nabigong i-load ang video"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Plano ng Serbisyo",
     "loadFailed": "Hindi ma-load ang plano.",
     "loadFailedSub": "Siguraduhing may planong naka-iskedyul para sa uri ng planong ito.",
+    "showingSaved": "Hindi masuri kung may mas bagong plano. Ito ang naka-save sa TV na ito.",
     "startPlan": "Simulan ang Plano",
     "tryAgain": "Subukan Muli"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Mag-browse ng Nilalaman",
     "cancel": "Kanselahin",
+    "cantConnect": "Hindi makakonekta para i-load ang naka-iskedyul ngayon. Patuloy na susubok ang TV na ito.",
     "defaultLoop": "Default na loop",
     "filesDownloaded": "Na-download ang {{count}} sa {{total}} file",
     "instructions": "I-scan gamit ang iyong telepono, o pumunta sa",

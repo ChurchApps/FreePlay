@@ -14,6 +14,12 @@
     "urlLabel": "Szolgáltatói konfiguráció JSON URL-címe",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Ellenőrizze ennek a tévének az internetkapcsolatát. Ha más alkalmazások működnek, lehet, hogy a(z) {{name}} nem érhető el. Próbálja újra néhány perc múlva.",
+    "openDownloads": "Letöltések megnyitása",
+    "title": "Nem lehet csatlakozni ehhez: {{name}}",
+    "tryAgain": "Próbálja újra"
+  },
   "common": {
     "cancel": "Mégse",
     "comingSoon": "Hamarosan",
@@ -44,6 +50,12 @@
     "holdToDelete": "Tartsa lenyomva az OK gombot a törléshez",
     "noDownloads": "Még nincsenek letöltések"
   },
+  "incompleteDownload": {
+    "playAnyway": "Lejátszás mindenképp",
+    "retry": "Letöltés újrapróbálása",
+    "summary_one": "{{total}} fájlból {{count}} nem töltődött le. Csak akkor játszható le, ha ez a tévé online van.",
+    "summary_other": "{{total}} fájlból {{count}} nem töltődött le. Ezek csak akkor játszhatók le, ha ez a tévé online van."
+  },
   "menu": {
     "back": "Vissza"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Videó betöltése...",
     "playbackFailed": "A lejátszás sikertelen",
     "playbackFailedSub": "Nyomja meg a vissza gombot",
+    "reconnecting": "Újracsatlakozás...",
     "skippingNext": "Ugrás a következő elemre...",
     "videoFailed": "A videó nem töltődött be"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Istentisztelet terve",
     "loadFailed": "A terv nem tölthető be.",
     "loadFailedSub": "Győződjön meg róla, hogy ehhez a terv típushoz van ütemezett terv.",
+    "showingSaved": "Nem sikerült ellenőrizni, van-e újabb terv. Ez az ezen a tévén mentett terv.",
     "startPlan": "Terv indítása",
     "tryAgain": "Próbálja újra"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Tartalom böngészése",
     "cancel": "Mégse",
+    "cantConnect": "Nem lehet csatlakozni a most ütemezett tartalom betöltéséhez. Ez a tévé tovább próbálkozik.",
     "defaultLoop": "Alapértelmezett ismétlés",
     "filesDownloaded": "{{total}} fájlból {{count}} letöltve",
     "instructions": "Olvassa be a telefonjával, vagy nyissa meg ezt az oldalt:",

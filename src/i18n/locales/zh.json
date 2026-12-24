@@ -14,6 +14,12 @@
     "urlLabel": "提供商配置 JSON URL",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "请检查此电视的网络连接。如果其他应用可以正常使用，则 {{name}} 可能暂时无法访问。请几分钟后重试。",
+    "openDownloads": "打开下载",
+    "title": "无法连接到 {{name}}",
+    "tryAgain": "重试"
+  },
   "common": {
     "cancel": "取消",
     "comingSoon": "即将推出",
@@ -44,6 +50,12 @@
     "holdToDelete": "长按 OK 删除",
     "noDownloads": "暂无下载"
   },
+  "incompleteDownload": {
+    "playAnyway": "仍然播放",
+    "retry": "重试下载",
+    "summary_one": "{{total}} 个文件中有 {{count}} 个未下载。该文件仅在此电视联网时才能播放。",
+    "summary_other": "{{total}} 个文件中有 {{count}} 个未下载。这些文件仅在此电视联网时才能播放。"
+  },
   "menu": {
     "back": "返回"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "正在加载视频...",
     "playbackFailed": "播放失败",
     "playbackFailedSub": "按返回键返回",
+    "reconnecting": "正在重新连接...",
     "skippingNext": "正在跳到下一项...",
     "videoFailed": "视频加载失败"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "崇拜计划",
     "loadFailed": "无法加载计划。",
     "loadFailedSub": "请确保为此计划类型安排了计划。",
+    "showingSaved": "无法检查是否有更新的计划。这是保存在此电视上的计划。",
     "startPlan": "开始计划",
     "tryAgain": "重试"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "浏览内容",
     "cancel": "取消",
+    "cantConnect": "无法连接以加载当前安排的内容。此电视将继续尝试。",
     "defaultLoop": "默认循环",
     "filesDownloaded": "已下载 {{count}}/{{total}} 个文件",
     "instructions": "用手机扫描，或访问",

@@ -14,6 +14,12 @@
     "urlLabel": "URL til leverandørens JSON-konfigurasjon",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Sjekk internettilkoblingen til denne TV-en. Hvis andre apper fungerer, kan {{name}} være nede. Prøv igjen om noen minutter.",
+    "openDownloads": "Åpne nedlastinger",
+    "title": "Kan ikke koble til {{name}}",
+    "tryAgain": "Prøv igjen"
+  },
   "common": {
     "cancel": "Avbryt",
     "comingSoon": "Kommer snart",
@@ -44,6 +50,12 @@
     "holdToDelete": "Hold inne OK for å slette",
     "noDownloads": "Ingen nedlastinger ennå"
   },
+  "incompleteDownload": {
+    "playAnyway": "Spill av likevel",
+    "retry": "Prøv nedlastingen på nytt",
+    "summary_one": "{{count}} av {{total}} filer ble ikke lastet ned. Den spilles bare av når denne TV-en er på nett.",
+    "summary_other": "{{count}} av {{total}} filer ble ikke lastet ned. De spilles bare av når denne TV-en er på nett."
+  },
   "menu": {
     "back": "Tilbake"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Laster video...",
     "playbackFailed": "Avspilling mislyktes",
     "playbackFailedSub": "Trykk tilbake for å gå tilbake",
+    "reconnecting": "Kobler til på nytt...",
     "skippingNext": "Hopper til neste element...",
     "videoFailed": "Videoen kunne ikke lastes"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Gudstjenesteplan",
     "loadFailed": "Planen kunne ikke lastes.",
     "loadFailedSub": "Sørg for at en plan er planlagt for denne plantypen.",
+    "showingSaved": "Kunne ikke se etter en nyere plan. Dette er den som er lagret på denne TV-en.",
     "startPlan": "Start plan",
     "tryAgain": "Prøv igjen"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Bla gjennom innhold",
     "cancel": "Avbryt",
+    "cantConnect": "Kan ikke koble til for å laste inn det som er planlagt akkurat nå. Denne TV-en fortsetter å prøve.",
     "defaultLoop": "Standardsløyfe",
     "filesDownloaded": "{{count}} av {{total}} filer lastet ned",
     "instructions": "Skann med telefonen, eller gå til",

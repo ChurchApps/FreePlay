@@ -14,6 +14,12 @@
     "urlLabel": "Sağlayıcı Yapılandırma JSON URL'si",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Bu TV'nin internet bağlantısını kontrol edin. Diğer uygulamalar çalışıyorsa {{name}} hizmet dışı olabilir. Birkaç dakika sonra tekrar deneyin.",
+    "openDownloads": "İndirilenleri Aç",
+    "title": "{{name}} ile bağlantı kurulamıyor",
+    "tryAgain": "Tekrar Dene"
+  },
   "common": {
     "cancel": "İptal",
     "comingSoon": "Yakında",
@@ -44,6 +50,12 @@
     "holdToDelete": "Silmek için OK'yi basılı tutun",
     "noDownloads": "Henüz indirilen yok"
   },
+  "incompleteDownload": {
+    "playAnyway": "Yine de Oynat",
+    "retry": "İndirmeyi Tekrar Dene",
+    "summary_one": "{{total}} dosyadan {{count}} tanesi indirilemedi. Yalnızca bu TV çevrimiçiyken oynatılır.",
+    "summary_other": "{{total}} dosyadan {{count}} tanesi indirilemedi. Bunlar yalnızca bu TV çevrimiçiyken oynatılır."
+  },
   "menu": {
     "back": "Geri"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Video yükleniyor...",
     "playbackFailed": "Oynatma başarısız oldu",
     "playbackFailedSub": "Geri dönmek için geri basın",
+    "reconnecting": "Yeniden bağlanıyor...",
     "skippingNext": "Sonraki öğeye atlanıyor...",
     "videoFailed": "Video yüklenemedi"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "İbadet Planı",
     "loadFailed": "Plan yüklenemedi.",
     "loadFailedSub": "Bu plan türü için bir plan planlandığından emin olun.",
+    "showingSaved": "Daha yeni bir plan olup olmadığı kontrol edilemedi. Bu, bu TV'de kayıtlı olan plan.",
     "startPlan": "Planı Başlat",
     "tryAgain": "Tekrar Dene"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "İçeriğe Göz At",
     "cancel": "İptal",
+    "cantConnect": "Şu anda planlanmış içeriği yüklemek için bağlantı kurulamıyor. Bu TV denemeye devam edecek.",
     "defaultLoop": "Varsayılan döngü",
     "filesDownloaded": "{{count}}/{{total}} dosya indirildi",
     "instructions": "Telefonunuzla tarayın veya",

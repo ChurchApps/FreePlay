@@ -14,6 +14,12 @@
     "urlLabel": "URL JSON cấu hình nhà cung cấp",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Hãy kiểm tra kết nối internet của TV này. Nếu các ứng dụng khác vẫn hoạt động, có thể {{name}} đang gặp sự cố. Hãy thử lại sau vài phút.",
+    "openDownloads": "Mở mục Tải xuống",
+    "title": "Không thể kết nối với {{name}}",
+    "tryAgain": "Thử lại"
+  },
   "common": {
     "cancel": "Hủy",
     "comingSoon": "Sắp ra mắt",
@@ -44,6 +50,12 @@
     "holdToDelete": "Giữ OK để xóa",
     "noDownloads": "Chưa có tải xuống nào"
   },
+  "incompleteDownload": {
+    "playAnyway": "Vẫn phát",
+    "retry": "Thử tải xuống lại",
+    "summary_one": "{{count}} trong số {{total}} tệp chưa được tải xuống. Tệp này sẽ chỉ phát khi TV này trực tuyến.",
+    "summary_other": "{{count}} trong số {{total}} tệp chưa được tải xuống. Các tệp này sẽ chỉ phát khi TV này trực tuyến."
+  },
   "menu": {
     "back": "Quay lại"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Đang tải video...",
     "playbackFailed": "Phát lại thất bại",
     "playbackFailedSub": "Nhấn quay lại để trở về",
+    "reconnecting": "Đang kết nối lại...",
     "skippingNext": "Đang chuyển sang mục tiếp theo...",
     "videoFailed": "Không thể tải video"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Kế hoạch buổi lễ",
     "loadFailed": "Không thể tải kế hoạch.",
     "loadFailedSub": "Đảm bảo rằng có một kế hoạch được lên lịch cho loại kế hoạch này.",
+    "showingSaved": "Không thể kiểm tra kế hoạch mới hơn. Đây là kế hoạch đã lưu trên TV này.",
     "startPlan": "Bắt đầu kế hoạch",
     "tryAgain": "Thử lại"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Duyệt nội dung",
     "cancel": "Hủy",
+    "cantConnect": "Không thể kết nối để tải nội dung được lên lịch lúc này. TV này sẽ tiếp tục thử.",
     "defaultLoop": "Vòng lặp mặc định",
     "filesDownloaded": "Đã tải xuống {{count}}/{{total}} tệp",
     "instructions": "Quét bằng điện thoại của bạn hoặc truy cập",

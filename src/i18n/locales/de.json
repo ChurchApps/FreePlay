@@ -14,6 +14,12 @@
     "urlLabel": "URL der Anbieterkonfiguration (JSON)",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Überprüfe die Internetverbindung dieses Fernsehers. Wenn andere Apps funktionieren, ist {{name}} möglicherweise nicht erreichbar. Versuche es in ein paar Minuten erneut.",
+    "openDownloads": "Downloads öffnen",
+    "title": "Verbindung zu {{name}} nicht möglich",
+    "tryAgain": "Erneut versuchen"
+  },
   "common": {
     "cancel": "Abbrechen",
     "comingSoon": "Demnächst verfügbar",
@@ -44,6 +50,12 @@
     "holdToDelete": "OK gedrückt halten zum Löschen",
     "noDownloads": "Noch keine Downloads"
   },
+  "incompleteDownload": {
+    "playAnyway": "Trotzdem abspielen",
+    "retry": "Download erneut versuchen",
+    "summary_one": "{{count}} von {{total}} Dateien wurde nicht heruntergeladen. Sie wird nur abgespielt, solange dieser Fernseher online ist.",
+    "summary_other": "{{count}} von {{total}} Dateien wurden nicht heruntergeladen. Sie werden nur abgespielt, solange dieser Fernseher online ist."
+  },
   "menu": {
     "back": "Zurück"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Video wird geladen...",
     "playbackFailed": "Wiedergabe fehlgeschlagen",
     "playbackFailedSub": "Zurück drücken, um zurückzukehren",
+    "reconnecting": "Verbindung wird wiederhergestellt...",
     "skippingNext": "Springe zum nächsten Element...",
     "videoFailed": "Video konnte nicht geladen werden"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Gottesdienstplan",
     "loadFailed": "Der Plan konnte nicht geladen werden.",
     "loadFailedSub": "Stellen Sie sicher, dass ein Plan für diesen Plantyp geplant ist.",
+    "showingSaved": "Es konnte nicht nach einem neueren Plan gesucht werden. Dies ist der auf diesem Fernseher gespeicherte Plan.",
     "startPlan": "Plan starten",
     "tryAgain": "Erneut versuchen"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Inhalte durchsuchen",
     "cancel": "Abbrechen",
+    "cantConnect": "Es kann keine Verbindung hergestellt werden, um das aktuell Geplante zu laden. Dieser Fernseher versucht es weiter.",
     "defaultLoop": "Standardschleife",
     "filesDownloaded": "{{count}} von {{total}} Dateien heruntergeladen",
     "instructions": "Scannen Sie mit Ihrem Telefon oder besuchen Sie",

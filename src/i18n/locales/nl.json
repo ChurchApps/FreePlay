@@ -14,6 +14,12 @@
     "urlLabel": "URL van de providerconfiguratie (JSON)",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Controleer de internetverbinding van deze tv. Als andere apps wel werken, ligt {{name}} mogelijk eruit. Probeer het over een paar minuten opnieuw.",
+    "openDownloads": "Downloads openen",
+    "title": "Kan geen verbinding maken met {{name}}",
+    "tryAgain": "Opnieuw proberen"
+  },
   "common": {
     "cancel": "Annuleren",
     "comingSoon": "Binnenkort beschikbaar",
@@ -44,6 +50,12 @@
     "holdToDelete": "Houd OK ingedrukt om te verwijderen",
     "noDownloads": "Nog geen downloads"
   },
+  "incompleteDownload": {
+    "playAnyway": "Toch afspelen",
+    "retry": "Download opnieuw proberen",
+    "summary_one": "{{count}} van {{total}} bestanden is niet gedownload. Het wordt alleen afgespeeld als deze tv online is.",
+    "summary_other": "{{count}} van {{total}} bestanden zijn niet gedownload. Ze worden alleen afgespeeld als deze tv online is."
+  },
   "menu": {
     "back": "Terug"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Video laden...",
     "playbackFailed": "Afspelen mislukt",
     "playbackFailedSub": "Druk op terug om terug te keren",
+    "reconnecting": "Opnieuw verbinden...",
     "skippingNext": "Overslaan naar volgend item...",
     "videoFailed": "Video kon niet worden geladen"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Dienstplan",
     "loadFailed": "Het plan kon niet worden geladen.",
     "loadFailedSub": "Zorg ervoor dat er een plan is gepland voor dit plantype.",
+    "showingSaved": "Kan niet controleren of er een nieuwer plan is. Dit is het plan dat op deze tv is opgeslagen.",
     "startPlan": "Plan starten",
     "tryAgain": "Opnieuw proberen"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Inhoud doorzoeken",
     "cancel": "Annuleren",
+    "cantConnect": "Kan geen verbinding maken om te laden wat er nu gepland staat. Deze tv blijft het proberen.",
     "defaultLoop": "Standaardlus",
     "filesDownloaded": "{{count}} van {{total}} bestanden gedownload",
     "instructions": "Scan met je telefoon, of ga naar",

@@ -14,6 +14,12 @@
     "urlLabel": "Palveluntarjoajan JSON-määrityksen URL",
     "urlPlaceholder": "https://example.com/my-provider.json"
   },
+  "cantConnect": {
+    "help": "Tarkista tämän television internetyhteys. Jos muut sovellukset toimivat, {{name}} saattaa olla poissa käytöstä. Yritä uudelleen muutaman minuutin kuluttua.",
+    "openDownloads": "Avaa lataukset",
+    "title": "Ei yhteyttä palveluun {{name}}",
+    "tryAgain": "Yritä uudelleen"
+  },
   "common": {
     "cancel": "Peruuta",
     "comingSoon": "Tulossa pian",
@@ -44,6 +50,12 @@
     "holdToDelete": "Poista pitämällä OK painettuna",
     "noDownloads": "Ei vielä latauksia"
   },
+  "incompleteDownload": {
+    "playAnyway": "Toista silti",
+    "retry": "Yritä latausta uudelleen",
+    "summary_one": "{{count}}/{{total}} tiedostosta jäi lataamatta. Se toistetaan vain, kun tämä televisio on verkossa.",
+    "summary_other": "{{count}}/{{total}} tiedostosta jäi lataamatta. Ne toistetaan vain, kun tämä televisio on verkossa."
+  },
   "menu": {
     "back": "Takaisin"
   },
@@ -53,6 +65,7 @@
     "loadingVideo": "Ladataan videota...",
     "playbackFailed": "Toisto epäonnistui",
     "playbackFailedSub": "Paina takaisin palataksesi",
+    "reconnecting": "Yhdistetään uudelleen...",
     "skippingNext": "Siirrytään seuraavaan kohteeseen...",
     "videoFailed": "Videon lataaminen epäonnistui"
   },
@@ -75,6 +88,7 @@
     "fallbackName": "Jumalanpalvelussuunnitelma",
     "loadFailed": "Suunnitelmaa ei voitu ladata.",
     "loadFailedSub": "Varmista, että tälle suunnitelmatyypille on ajastettu suunnitelma.",
+    "showingSaved": "Uudempaa suunnitelmaa ei voitu tarkistaa. Tämä on tähän televisioon tallennettu suunnitelma.",
     "startPlan": "Aloita suunnitelma",
     "tryAgain": "Yritä uudelleen"
   },
@@ -231,6 +245,7 @@
   "schedule": {
     "browse": "Selaa sisältöä",
     "cancel": "Peruuta",
+    "cantConnect": "Yhteyttä ei saada, joten juuri nyt ajoitettua sisältöä ei voida ladata. Tämä televisio jatkaa yrittämistä.",
     "defaultLoop": "Oletussilmukka",
     "filesDownloaded": "{{count}}/{{total}} tiedostoa ladattu",
     "instructions": "Skannaa puhelimellasi tai siirry osoitteeseen",
