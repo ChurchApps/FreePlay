@@ -10,9 +10,17 @@
     "removeConfirmTitle": "{{name}} kaldırılsın mı?",
     "savedHeading": "Eklenen Özel Sağlayıcılar",
     "submit": "Sağlayıcı Ekle",
-    "title": "Özel İçerik Sağlayıcı Ekle",
+    "title": "Özel Sağlayıcı Ekle",
+    "urlInvalid": "https:// ile başlayan geçerli bir URL girin",
     "urlLabel": "Sağlayıcı Yapılandırma JSON URL'si",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Sağlayıcının JSON URL'sini girin."
+  },
+  "cantConnect": {
+    "help": "Bu TV'nin internet bağlantısını kontrol edin. Diğer uygulamalar çalışıyorsa {{name}} hizmet dışı olabilir. Birkaç dakika sonra tekrar deneyin.",
+    "openDownloads": "İndirilenleri Aç",
+    "title": "{{name}} ile bağlantı kurulamıyor",
+    "tryAgain": "Tekrar Dene"
   },
   "common": {
     "cancel": "İptal",
@@ -20,13 +28,13 @@
     "connected": "Bağlandı",
     "off": "Kapalı",
     "on": "Açık",
-    "version": "Sürüm: {{version}}"
+    "version": "Sürüm {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "{{name}} bağlantınızın süresi doldu",
     "connectionExpiredHelp": "İçeriğini göstermeye devam etmek için bu TV'yi yeniden eşleştirin.",
     "fileType": {
-      "image": "Görüntü",
+      "image": "Görsel",
       "video": "Video"
     },
     "header": "İçeriğe Göz At",
@@ -34,7 +42,7 @@
     "noContent": "Kullanılabilir içerik yok",
     "pairAgain": "Yeniden Eşleştir",
     "pickAnnouncements": "Duyurular Klasörünü Seçin",
-    "tryDifferentFolder": "Farklı bir klasör deneyin"
+    "tryDifferentFolder": "Bu klasör boş. Başka bir klasör seçmek için Geri tuşuna basın."
   },
   "downloads": {
     "delete": "Sil",
@@ -44,6 +52,12 @@
     "holdToDelete": "Silmek için OK'yi basılı tutun",
     "noDownloads": "Henüz indirilen yok"
   },
+  "incompleteDownload": {
+    "playAnyway": "Yine de Oynat",
+    "retry": "Yeniden İndir",
+    "summary_one": "{{total}} dosyadan {{count}} tanesi indirilemedi. Bu dosya yalnızca TV çevrimiçiyken oynatılır.",
+    "summary_other": "{{total}} dosyadan {{count}} tanesi indirilemedi. Bu dosyalar yalnızca TV çevrimiçiyken oynatılır."
+  },
   "menu": {
     "back": "Geri"
   },
@@ -52,7 +66,8 @@
     "loadingImage": "Görsel yükleniyor...",
     "loadingVideo": "Video yükleniyor...",
     "playbackFailed": "Oynatma başarısız oldu",
-    "playbackFailedSub": "Geri dönmek için geri basın",
+    "playbackFailedSub": "Dönmek için geri tuşuna basın",
+    "reconnecting": "Yeniden bağlanıyor...",
     "skippingNext": "Sonraki öğeye atlanıyor...",
     "videoFailed": "Video yüklenemedi"
   },
@@ -64,17 +79,18 @@
     "settings": "Ayarlar"
   },
   "offline": {
-    "canPlayDownloaded": "Önceden indirilen dersi yine de oynatabilirsiniz.",
-    "notDownloaded": "Maalesef ders henüz çevrimdışı oynatma için indirilmedi. Bağlantınızı kontrol edin ve tekrar deneyin.",
-    "start": "Başlat",
+    "canPlayDownloaded": "Önceden indirilenleri yine de oynatabilirsiniz.",
+    "notDownloaded": "Çevrimdışı oynatma için henüz bir şey indirilmedi. Lütfen bağlantınızı kontrol edip tekrar deneyin.",
+    "start": "İndirilen İçeriği Oynat",
     "subtitle": "İnternet erişimi şu anda kullanılamıyor",
-    "title": "Çevrimdışı:"
+    "title": "Çevrimdışısınız"
   },
   "planDownload": {
     "downloadingItem": "{{total}} öğeden {{current}}. öğe indiriliyor",
     "fallbackName": "İbadet Planı",
     "loadFailed": "Plan yüklenemedi.",
     "loadFailedSub": "Bu plan türü için bir plan planlandığından emin olun.",
+    "showingSaved": "Daha yeni bir plan olup olmadığı kontrol edilemedi. Bu, TV'de kayıtlı olan plan.",
     "startPlan": "Planı Başlat",
     "tryAgain": "Tekrar Dene"
   },
@@ -87,7 +103,7 @@
     "regenerate": "Yeni Kod Oluştur",
     "secondary": "Kabul edildikten sonra otomatik olarak bağlanacağız",
     "tryAgain": "Tekrar Dene",
-    "waiting": "Bağlantı bekleniyor"
+    "waiting": "Onay bekleniyor"
   },
   "privacyPolicy": {
     "header": "Gizlilik Politikası",
@@ -98,7 +114,7 @@
     "authFailed": "Kimlik doğrulama başarısız oldu veya reddedildi.",
     "cancel": "İptal",
     "codeExpired": "Kimlik doğrulama kodunun süresi doldu. Lütfen tekrar deneyin.",
-    "connectTo": "{{name}} bağlan",
+    "connectTo": "{{name}} sağlayıcısına bağlan",
     "connected": "Bağlandı!",
     "enterCode": "Bu kodu girin:",
     "expiresIn": "Kodun süresi {{minutes}} dakika içinde dolacak",
@@ -113,7 +129,7 @@
     "secondary": "Onaylamak için telefonunuzu kontrol edin",
     "tryAgain": "Tekrar Dene",
     "unexpectedError": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.",
-    "waiting": "Yetkilendirme bekleniyor"
+    "waiting": "Onay bekleniyor"
   },
   "providerDiscovery": {
     "apiHint": "FreeShow'da Ayarlar > Bağlantı > WebSocket/REST seçeneğini açın ve FreeShow'un bilgisayarın güvenlik duvarından geçmesine izin verin.",
@@ -131,7 +147,7 @@
     "downloadingItem": "{{total}} öğeden {{current}}. öğe indiriliyor",
     "fallbackTitle": "İçerik",
     "start": "Başlat",
-    "stream": "Yayınla"
+    "stream": "Akışla Oynat"
   },
   "providerFormLogin": {
     "cancel": "İptal",
@@ -143,7 +159,7 @@
     "loadingContent": "İçeriğiniz yükleniyor...",
     "loggingIn": "Giriş yapılıyor...",
     "loginFailed": "Giriş başarısız. Kimlik bilgilerinizi kontrol edin.",
-    "loginTo": "{{name}} oturum aç",
+    "loginTo": "{{name}} hesabında oturum aç",
     "missingCredentials": "Lütfen e-posta ve şifre girin",
     "notSupported": "Bu sağlayıcı form girişini desteklemiyor",
     "password": "Şifre",
@@ -154,11 +170,11 @@
   },
   "providerOAuth": {
     "cancel": "İptal",
-    "connectTo": "{{name}} bağlan",
+    "connectTo": "{{name}} sağlayıcısına bağlan",
     "connected": "Bağlandı!",
     "connecting": "Bağlanıyor...",
     "exchangeFailed": "Yetkilendirme kodu belirteçlerle değiştirilemedi.",
-    "expiresIn": "Oturumun süresi {{minutes}} dakika içinde dolacak",
+    "expiresIn": "Kodun süresi {{minutes}} dakika içinde dolacak",
     "fallbackProvider": "Sağlayıcı",
     "initializing": "Kimlik doğrulama başlatılıyor...",
     "instructionsLine1": "Erişimi yetkilendirmek için QR kodunu telefonunuzla tarayın.",
@@ -175,7 +191,7 @@
     "tryAgain": "Tekrar Dene",
     "unexpectedError": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.",
     "unsupportedProvider": "Bu sağlayıcı bu şekilde bağlanamaz.",
-    "waiting": "Yetkilendirme bekleniyor"
+    "waiting": "Onay bekleniyor"
   },
   "providerSettings": {
     "announcements": {
@@ -219,48 +235,49 @@
     },
     "custom": "Özel",
     "errorAlert": {
-      "providerNotFound": "Sağlayıcı {{name}} bulunamadı.",
+      "providerNotFound": "{{name}} bulunamadı. Tekrar deneyin veya uygulamayı yeniden başlatın.",
       "title": "Hata"
     },
-    "header": "İçerik Sağlayıcıları",
+    "header": "Sağlayıcılar",
     "notSupported": {
-      "message": "{{name}} kimlik doğrulaması henüz desteklenmiyor.",
+      "message": "{{name}} henüz bu TV'de bağlanamıyor.",
       "title": "Desteklenmiyor"
     }
   },
   "schedule": {
     "browse": "İçeriğe Göz At",
     "cancel": "İptal",
+    "cantConnect": "Şu anda planlanan içeriği yüklemek için bağlantı kurulamıyor. Bu TV denemeye devam edecek.",
     "defaultLoop": "Varsayılan döngü",
     "filesDownloaded": "{{count}}/{{total}} dosya indirildi",
     "instructions": "Telefonunuzla tarayın veya",
     "instructionsEnd": "adresine gidip bu kodu girin",
     "itemOf": "öğe {{current}}/{{total}}",
-    "lastChecked": "Manifest #{{rev}} · son kontrol {{minutes}} dk önce",
+    "lastChecked": "Program {{minutes}} dk önce kontrol edildi",
     "loading": "Program yükleniyor...",
     "loadingSchedule": "Programınız yükleniyor...",
     "nextAt": "sonraki: {{title}}, saat {{time}}",
     "notReady": "İndiriliyor",
-    "nothingScheduled": "Şu anda planlanmış bir şey yok",
-    "pin": "Bu Listeyi Sabitle",
+    "nothingScheduled": "Şu anda planlanmış bir şey yok. freeplay.church adresinde bu takvime bir etkinlik veya varsayılan döngü ekleyin.",
+    "pin": "Bunu Oynatmaya Devam Et",
     "readyThrough": "{{date}} tarihine kadar hazır",
     "scheduled": "Planlandı",
-    "secondary": "Kabul edildikten sonra otomatik olarak bağlanacağız · {{time}} içinde sona erer",
+    "secondary": "Kod girilir girilmez bağlanır · {{time}} içinde sona erer",
     "settings": "Ayarlar",
-    "title": "Bu ekranı eşleştir",
-    "unpin": "Listeyi Çöz",
+    "title": "Bu ekranı bir takvimle eşleştirin",
+    "unpin": "Programa Dön",
     "url": "freeplay.church/pair",
     "waitingForFiles": "{{count}}/{{total}} dosya indiriliyor"
   },
   "selectMessage": {
-    "header": "Bir Mesaj Seçin",
+    "header": "Bir Öğeye Git",
     "nowPlaying": "ŞİMDİ OYNATILIYOR"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Programa geri dön",
       "changeMessage": "Bu ekranı farklı bir takvimle eşleştirin veya programı takip etmeyi bırakın. Bu takvim için indirilen dosyalar kaldırılır.",
-      "changeTitle": "{{group}} ile eşleştirildi",
+      "changeTitle": "Bu ekranın programı: {{group}}",
       "description": "Bu ekran için freeplay.church'te planlananları, kimsenin Başlat'a basmasına gerek kalmadan oynatın",
       "label": "Bir takvimle eşleştir",
       "notPaired": "Eşleştirilmedi",
@@ -273,7 +290,7 @@
       "label": "İndirilenler"
     },
     "providers": {
-      "description": "İçerik sağlayıcılarını bağlayın ve duyurular klasörünü seçin",
+      "description": "Sağlayıcıları bağlayın ve duyurular klasörünü seçin",
       "label": "Sağlayıcılar"
     },
     "slideTitles": {
@@ -306,7 +323,7 @@
     "keys": {
       "arrows": "Ok tuşları",
       "back": "Geri",
-      "holdOk": "OK basılı tut",
+      "holdOk": "OK'yi basılı tut",
       "left": "Sol",
       "leftRight": "Sol / Sağ",
       "ok": "OK",

@@ -2,17 +2,25 @@
   "addProvider": {
     "adding": "Toevoegen…",
     "cancel": "Annuleren",
-    "description": "Voer de HTTPS-URL in van een .json-configuratiebestand van een aangepaste provider. FreePlay slaat het op zodat het ook offline beschikbaar blijft.",
-    "header": "Provider toevoegen",
-    "loadFailed": "Kan de providerconfiguratie niet laden vanaf die URL.",
+    "description": "Voer de HTTPS-URL in van een .json-configuratiebestand van een aangepaste aanbieder. FreePlay slaat het op zodat het ook offline beschikbaar blijft.",
+    "header": "Aanbieder toevoegen",
+    "loadFailed": "Kan de aanbiederconfiguratie niet laden vanaf die URL.",
     "remove": "Verwijderen",
-    "removeConfirmMessage": "Hiermee wordt de aangepaste provider losgekoppeld en van dit apparaat verwijderd.",
+    "removeConfirmMessage": "Hiermee wordt de aangepaste aanbieder losgekoppeld en van dit apparaat verwijderd.",
     "removeConfirmTitle": "{{name}} verwijderen?",
-    "savedHeading": "Toegevoegde aangepaste providers",
-    "submit": "Provider toevoegen",
-    "title": "Een aangepaste contentprovider toevoegen",
-    "urlLabel": "URL van de providerconfiguratie (JSON)",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "savedHeading": "Toegevoegde aangepaste aanbieders",
+    "submit": "Aanbieder toevoegen",
+    "title": "Een aangepaste aanbieder toevoegen",
+    "urlInvalid": "Voer een geldige URL in die begint met https://",
+    "urlLabel": "URL van de aanbiederconfiguratie (JSON)",
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Voer de JSON-URL van de aanbieder in."
+  },
+  "cantConnect": {
+    "help": "Controleer de internetverbinding van deze tv. Als andere apps wel werken, heeft {{name}} mogelijk een storing. Probeer het over een paar minuten opnieuw.",
+    "openDownloads": "Downloads openen",
+    "title": "Kan geen verbinding maken met {{name}}",
+    "tryAgain": "Opnieuw proberen"
   },
   "common": {
     "cancel": "Annuleren",
@@ -20,7 +28,7 @@
     "connected": "Verbonden",
     "off": "Uit",
     "on": "Aan",
-    "version": "Versie: {{version}}"
+    "version": "Versie {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Je verbinding met {{name}} is verlopen",
@@ -29,12 +37,12 @@
       "image": "Afbeelding",
       "video": "Video"
     },
-    "header": "Inhoud doorzoeken",
+    "header": "Door inhoud bladeren",
     "loadingContent": "Inhoud laden...",
     "noContent": "Geen inhoud beschikbaar",
     "pairAgain": "Opnieuw koppelen",
-    "pickAnnouncements": "Kies de Map voor Mededelingen",
-    "tryDifferentFolder": "Probeer een ander mapje"
+    "pickAnnouncements": "Kies de map voor mededelingen",
+    "tryDifferentFolder": "Deze map is leeg. Druk op Terug om een andere te kiezen."
   },
   "downloads": {
     "delete": "Verwijderen",
@@ -43,6 +51,12 @@
     "header": "Downloads",
     "holdToDelete": "Houd OK ingedrukt om te verwijderen",
     "noDownloads": "Nog geen downloads"
+  },
+  "incompleteDownload": {
+    "playAnyway": "Toch afspelen",
+    "retry": "Opnieuw downloaden",
+    "summary_one": "{{count}} van {{total}} bestanden is niet gedownload. Dit wordt alleen afgespeeld als deze tv online is.",
+    "summary_other": "{{count}} van {{total}} bestanden zijn niet gedownload. Deze worden alleen afgespeeld als deze tv online is."
   },
   "menu": {
     "back": "Terug"
@@ -53,28 +67,30 @@
     "loadingVideo": "Video laden...",
     "playbackFailed": "Afspelen mislukt",
     "playbackFailedSub": "Druk op terug om terug te keren",
+    "reconnecting": "Opnieuw verbinden...",
     "skippingNext": "Overslaan naar volgend item...",
     "videoFailed": "Video kon niet worden geladen"
   },
   "nav": {
     "announcements": "Mededelingen",
     "browse": "Bladeren",
-    "nowPlaying": "Nu Afgespeeld",
-    "plan": "Plan van Vandaag",
+    "nowPlaying": "Speelt nu",
+    "plan": "Plan van vandaag",
     "settings": "Instellingen"
   },
   "offline": {
-    "canPlayDownloaded": "U kunt de les die vooraf is gedownload nog steeds afspelen.",
-    "notDownloaded": "Helaas is de les nog niet gedownload voor offline afspelen.  Controleer uw verbinding en probeer het opnieuw.",
-    "start": "Start",
+    "canPlayDownloaded": "Je kunt nog steeds afspelen wat vooraf is gedownload.",
+    "notDownloaded": "Er is nog niets gedownload om offline af te spelen. Controleer je verbinding en probeer het opnieuw.",
+    "start": "Gedownloade inhoud afspelen",
     "subtitle": "Internettoegang is momenteel niet beschikbaar",
-    "title": "Offline:"
+    "title": "Je bent offline"
   },
   "planDownload": {
     "downloadingItem": "Item {{current}} van {{total}} wordt gedownload",
     "fallbackName": "Dienstplan",
     "loadFailed": "Het plan kon niet worden geladen.",
     "loadFailedSub": "Zorg ervoor dat er een plan is gepland voor dit plantype.",
+    "showingSaved": "Kan niet controleren of er een nieuwer plan is. Dit is het plan dat op deze tv is opgeslagen.",
     "startPlan": "Plan starten",
     "tryAgain": "Opnieuw proberen"
   },
@@ -84,10 +100,10 @@
     "generating": "Koppelingscode wordt gegenereerd...",
     "instructions": "Voer deze code in in de sectie Plantype van B1Admin",
     "loadingPlan": "Je plan wordt geladen...",
-    "regenerate": "Nieuwe Code Genereren",
-    "secondary": "We maken automatisch verbinding zodra geaccepteerd",
+    "regenerate": "Nieuwe code genereren",
+    "secondary": "We maken automatisch verbinding zodra de code is geaccepteerd",
     "tryAgain": "Opnieuw proberen",
-    "waiting": "Wachten op verbinding"
+    "waiting": "Wachten op bevestiging"
   },
   "privacyPolicy": {
     "header": "Privacybeleid",
@@ -105,25 +121,25 @@
     "fallbackProvider": "Aanbieder",
     "initFailed": "Kan authenticatie niet initialiseren. Probeer het opnieuw.",
     "initializing": "Authenticatie wordt geïnitialiseerd...",
-    "instructions": "Scan de QR-code met uw telefoon of bezoek",
+    "instructions": "Scan de QR-code met je telefoon of ga naar",
     "instructionsLine2": "en voer onderstaande code in",
-    "loadingContent": "Uw inhoud wordt geladen...",
+    "loadingContent": "Je inhoud wordt geladen...",
     "providerNotFound": "Aanbieder niet gevonden.",
-    "regenerate": "Nieuwe Code Genereren",
+    "regenerate": "Nieuwe code genereren",
     "secondary": "Controleer je telefoon om te bevestigen",
     "tryAgain": "Opnieuw proberen",
     "unexpectedError": "Er is een onverwachte fout opgetreden. Probeer het opnieuw.",
-    "waiting": "Wachten op autorisatie"
+    "waiting": "Wachten op bevestiging"
   },
   "providerDiscovery": {
     "apiHint": "Schakel in FreeShow Instellingen > Verbinding > WebSocket/REST in en sta FreeShow toe in de firewall van de computer.",
     "connectFailed": "Kan geen verbinding maken met die FreeShow-computer.",
-    "header": "{{name}} Zoeken",
+    "header": "{{name}} zoeken",
     "noneFound": "Er zijn geen FreeShow-computers gevonden.",
     "notSupported": "Deze aanbieder ondersteunt geen netwerkdetectie.",
-    "rescan": "Opnieuw Zoeken",
+    "rescan": "Opnieuw zoeken",
     "scanFailed": "Kan het netwerk niet scannen. Probeer het opnieuw.",
-    "scanning": "Zoeken naar FreeShow op uw netwerk…",
+    "scanning": "Zoeken naar FreeShow op je netwerk…",
     "scanningHint": "Zorg ervoor dat FreeShow draait op een computer in dit netwerk."
   },
   "providerDownload": {
@@ -138,11 +154,11 @@
     "connected": "Verbonden!",
     "email": "E-mail",
     "emailPlaceholder": "email@example.com",
-    "enterCredentials": "Voer uw inloggegevens in om verbinding te maken",
+    "enterCredentials": "Voer je inloggegevens in om verbinding te maken",
     "fallbackProvider": "Aanbieder",
-    "loadingContent": "Uw inhoud wordt geladen...",
+    "loadingContent": "Je inhoud wordt geladen...",
     "loggingIn": "Aanmelden...",
-    "loginFailed": "Aanmelden mislukt. Controleer uw inloggegevens.",
+    "loginFailed": "Aanmelden mislukt. Controleer je inloggegevens.",
     "loginTo": "Aanmelden bij {{name}}",
     "missingCredentials": "Voer e-mail en wachtwoord in",
     "notSupported": "Deze aanbieder ondersteunt geen formulier-login",
@@ -158,14 +174,14 @@
     "connected": "Verbonden!",
     "connecting": "Verbinden...",
     "exchangeFailed": "Kan autorisatiecode niet inwisselen voor tokens.",
-    "expiresIn": "Sessie verloopt over {{minutes}} minuten",
+    "expiresIn": "Code verloopt over {{minutes}} min",
     "fallbackProvider": "Aanbieder",
     "initializing": "Authenticatie wordt geïnitialiseerd...",
-    "instructionsLine1": "Scan de QR-code met uw telefoon om toegang te autoriseren.",
-    "instructionsLine2": "Uw tv maakt automatisch verbinding zodra u akkoord gaat.",
+    "instructionsLine1": "Scan de QR-code met je telefoon om toegang te autoriseren.",
+    "instructionsLine2": "Je tv maakt automatisch verbinding zodra je akkoord gaat.",
     "invalidGrant": "Autorisatie kon niet worden voltooid. Probeer het opnieuw.",
     "invalidRequest": "Het aanmeldverzoek is geweigerd. Probeer het opnieuw.",
-    "loadingContent": "Uw inhoud wordt geladen...",
+    "loadingContent": "Je inhoud wordt geladen...",
     "providerNotFound": "Aanbieder niet gevonden.",
     "secondary": "Controleer je telefoon om te bevestigen",
     "serverError": "Aanmelden is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
@@ -175,43 +191,43 @@
     "tryAgain": "Opnieuw proberen",
     "unexpectedError": "Er is een onverwachte fout opgetreden. Probeer het opnieuw.",
     "unsupportedProvider": "Deze aanbieder kan niet op deze manier worden verbonden.",
-    "waiting": "Wachten op autorisatie"
+    "waiting": "Wachten op bevestiging"
   },
   "providerSettings": {
     "announcements": {
       "description": "Kies een map van deze aanbieder om in een lus af te spelen vanuit het menu Mededelingen",
-      "label": "Gebruiken voor Mededelingen",
+      "label": "Gebruiken voor mededelingen",
       "selected": "\"{{folder}}\" wordt herhaald — {{count}} dia's gedownload"
     },
     "announcementsUpdate": {
       "checking": "Controleren…",
       "description": "Download nieuwe dia's en verwijder verwijderde dia's. Wordt ook uitgevoerd bij elke start van de app.",
       "failed": "Kan niet bijwerken. Controleer de verbinding en of de map nog dia's bevat.",
-      "label": "Controleren op Updates voor Mededelingen",
+      "label": "Controleren op updates voor mededelingen",
       "updated": "Bijgewerkt — {{count}} dia's"
     },
     "autoDownload": {
-      "description": "Gebruik deze provider als bron voor de les van vandaag en download bestanden vooraf",
-      "label": "Les van Vandaag Automatisch Downloaden"
+      "description": "Gebruik deze aanbieder als bron voor de les van vandaag en download bestanden vooraf",
+      "label": "Les van vandaag automatisch downloaden"
     },
-    "disconnect": "Verbinding Verbreken",
+    "disconnect": "Verbinding verbreken",
     "disconnectConfirmMessage": "Deze tv toont de inhoud ervan, inclusief mededelingen, niet meer totdat je opnieuw verbinding maakt.",
     "disconnectConfirmTitle": "{{name}} ontkoppelen?",
-    "header": "Providerinstellingen",
+    "header": "Aanbiederinstellingen",
     "library": {
-      "description": "Toon de inhoudsbibliotheek van deze provider in het menu",
-      "label": "Bibliotheek Bekijken"
+      "description": "Toon de inhoudsbibliotheek van deze aanbieder in het menu",
+      "label": "Bibliotheek bekijken"
     },
-    "removeCustom": "Aangepaste provider verwijderen",
+    "removeCustom": "Aangepaste aanbieder verwijderen",
     "updateCustom": {
       "checking": "Controleren op configuratie-updates…",
-      "failed": "Kan de providerconfiguratie niet vernieuwen. Controleer je verbinding en de URL.",
-      "label": "Providerconfiguratie bijwerken",
-      "updated": "Providerconfiguratie bijgewerkt"
+      "failed": "Kan de aanbiederconfiguratie niet vernieuwen. Controleer je verbinding en de URL.",
+      "label": "Aanbiederconfiguratie bijwerken",
+      "updated": "Aanbiederconfiguratie bijgewerkt"
     }
   },
   "providers": {
-    "addProvider": "Provider toevoegen",
+    "addProvider": "Aanbieder toevoegen",
     "addProviderSub": "Via .json-URL",
     "comingSoonAlert": {
       "message": "{{name}} is nog niet beschikbaar.",
@@ -219,48 +235,49 @@
     },
     "custom": "Aangepast",
     "errorAlert": {
-      "providerNotFound": "Aanbieder {{name}} niet gevonden.",
+      "providerNotFound": "{{name}} is niet gevonden. Probeer het opnieuw of start de app opnieuw.",
       "title": "Fout"
     },
-    "header": "Inhoudsaanbieders",
+    "header": "Aanbieders",
     "notSupported": {
-      "message": "Authenticatie van {{name}} wordt nog niet ondersteund.",
+      "message": "{{name}} kan op deze tv nog niet worden verbonden.",
       "title": "Niet ondersteund"
     }
   },
   "schedule": {
-    "browse": "Inhoud doorzoeken",
+    "browse": "Door inhoud bladeren",
     "cancel": "Annuleren",
+    "cantConnect": "Geen verbinding om te laden wat er nu is gepland. Deze tv blijft het proberen.",
     "defaultLoop": "Standaardlus",
     "filesDownloaded": "{{count}} van {{total}} bestanden gedownload",
     "instructions": "Scan met je telefoon, of ga naar",
     "instructionsEnd": "en voer deze code in",
     "itemOf": "item {{current}} van {{total}}",
-    "lastChecked": "Manifest #{{rev}} · {{minutes}} min geleden gecontroleerd",
+    "lastChecked": "Planning {{minutes}} min geleden gecontroleerd",
     "loading": "Planning laden...",
     "loadingSchedule": "Je planning wordt geladen...",
     "nextAt": "volgende: {{title}} om {{time}}",
     "notReady": "Bezig met downloaden",
-    "nothingScheduled": "Er is momenteel niets gepland",
-    "pin": "Afspeellijst vastzetten",
+    "nothingScheduled": "Er is momenteel niets gepland. Voeg op freeplay.church een gebeurtenis of standaardlus toe aan deze agenda.",
+    "pin": "Dit blijven afspelen",
     "readyThrough": "Klaar tot en met {{date}}",
     "scheduled": "Gepland",
-    "secondary": "We maken automatisch verbinding zodra geaccepteerd · verloopt over {{time}}",
+    "secondary": "Maakt verbinding zodra de code is ingevoerd · verloopt over {{time}}",
     "settings": "Instellingen",
-    "title": "Koppel dit scherm",
-    "unpin": "Afspeellijst losmaken",
+    "title": "Koppel dit scherm aan een agenda",
+    "unpin": "Planning hervatten",
     "url": "freeplay.church/pair",
     "waitingForFiles": "{{count}} van {{total}} bestanden downloaden"
   },
   "selectMessage": {
-    "header": "Selecteer een bericht",
-    "nowPlaying": "NU AAN HET SPELEN"
+    "header": "Ga naar een item",
+    "nowPlaying": "SPEELT NU"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Terug naar planning",
       "changeMessage": "Koppel dit scherm aan een andere agenda of stop met het volgen van een planning. Gedownloade bestanden voor deze agenda worden verwijderd.",
-      "changeTitle": "Gekoppeld aan {{group}}",
+      "changeTitle": "Dit scherm volgt {{group}}",
       "description": "Speel af wat er op freeplay.church voor dit scherm is gepland, zonder dat iemand op Start hoeft te drukken",
       "label": "Koppelen aan een agenda",
       "notPaired": "Niet gekoppeld",
@@ -273,16 +290,16 @@
       "label": "Downloads"
     },
     "providers": {
-      "description": "Verbind inhoudsaanbieders en kies de map voor mededelingen",
+      "description": "Verbind aanbieders en kies de map voor mededelingen",
       "label": "Aanbieders"
     },
     "slideTitles": {
       "description": "Toon kort de titel wanneer een nieuwe dia of video wordt geladen",
-      "label": "Diatitels Tonen"
+      "label": "Diatitels tonen"
     },
     "tutorials": {
       "description": "Toon de tips voor de afstandsbediening opnieuw bij het openen van elk onderdeel",
-      "label": "Tutorials Resetten",
+      "label": "Tutorials resetten",
       "resetDone": "Gereset"
     }
   },
@@ -290,18 +307,18 @@
     "connecting": "Verbinden..."
   },
   "tutorial": {
-    "badge": "Eerste tip",
+    "badge": "Tip voor beginners",
     "contentBrowser": {
       "back": "Terug of menu openen",
       "navigate": "Mappen doorbladeren",
       "open": "Openen of afspelen",
-      "title": "Inhoud Bladeren"
+      "title": "Door inhoud bladeren"
     },
     "downloads": {
       "back": "Terug naar instellingen",
       "delete": "Item verwijderen",
       "play": "Offline afspelen",
-      "title": "Opgeslagen Downloads"
+      "title": "Opgeslagen downloads"
     },
     "keys": {
       "arrows": "Pijlen",
@@ -324,16 +341,16 @@
     },
     "providers": {
       "connect": "Verbinden of instellingen",
-      "navigate": "Kies een provider",
+      "navigate": "Kies een aanbieder",
       "sidebar": "Zijbalk openen",
-      "title": "Aan de Slag"
+      "title": "Aan de slag"
     },
     "scheduledPlayer": {
       "allItems": "Alle items",
       "menu": "Planningsmenu",
       "playPause": "Afspelen / Pauzeren",
       "prevNext": "Vorige / Volgende",
-      "title": "Geplande Weergave"
+      "title": "Geplande weergave"
     }
   }
 }

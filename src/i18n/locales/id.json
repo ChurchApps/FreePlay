@@ -10,9 +10,17 @@
     "removeConfirmTitle": "Hapus {{name}}?",
     "savedHeading": "Penyedia Kustom yang Ditambahkan",
     "submit": "Tambah Penyedia",
-    "title": "Tambahkan Penyedia Konten Kustom",
+    "title": "Tambahkan Penyedia Kustom",
+    "urlInvalid": "Masukkan URL valid yang diawali dengan https://",
     "urlLabel": "URL JSON Konfigurasi Penyedia",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Masukkan URL JSON penyedia."
+  },
+  "cantConnect": {
+    "help": "Periksa koneksi internet TV ini. Jika aplikasi lain berfungsi, {{name}} mungkin sedang bermasalah. Coba lagi dalam beberapa menit.",
+    "openDownloads": "Buka Unduhan",
+    "title": "Tidak dapat terhubung ke {{name}}",
+    "tryAgain": "Coba Lagi"
   },
   "common": {
     "cancel": "Batal",
@@ -20,7 +28,7 @@
     "connected": "Terhubung",
     "off": "Mati",
     "on": "Nyala",
-    "version": "Versi: {{version}}"
+    "version": "Versi {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Koneksi {{name}} Anda telah kedaluwarsa",
@@ -34,7 +42,7 @@
     "noContent": "Tidak ada konten yang tersedia",
     "pairAgain": "Pasangkan Lagi",
     "pickAnnouncements": "Pilih Folder Pengumuman",
-    "tryDifferentFolder": "Coba folder yang berbeda"
+    "tryDifferentFolder": "Folder ini kosong. Tekan Kembali untuk memilih yang lain."
   },
   "downloads": {
     "delete": "Hapus",
@@ -43,6 +51,12 @@
     "header": "Unduhan",
     "holdToDelete": "Tahan OK untuk menghapus",
     "noDownloads": "Belum ada unduhan"
+  },
+  "incompleteDownload": {
+    "playAnyway": "Tetap Putar",
+    "retry": "Unduh Ulang",
+    "summary_one": "{{count}} dari {{total}} file tidak terunduh. File itu hanya akan diputar saat TV ini online.",
+    "summary_other": "{{count}} dari {{total}} file tidak terunduh. File-file itu hanya akan diputar saat TV ini online."
   },
   "menu": {
     "back": "Kembali"
@@ -53,6 +67,7 @@
     "loadingVideo": "Memuat video...",
     "playbackFailed": "Pemutaran gagal",
     "playbackFailedSub": "Tekan kembali untuk kembali",
+    "reconnecting": "Menghubungkan ulang...",
     "skippingNext": "Melompat ke item berikutnya...",
     "videoFailed": "Video gagal dimuat"
   },
@@ -64,17 +79,18 @@
     "settings": "Pengaturan"
   },
   "offline": {
-    "canPlayDownloaded": "Anda masih dapat memutar pelajaran yang telah diunduh sebelumnya.",
-    "notDownloaded": "Sayangnya pelajaran belum diunduh untuk pemutaran offline. Periksa koneksi Anda dan coba lagi.",
-    "start": "Mulai",
+    "canPlayDownloaded": "Anda masih dapat memutar konten yang telah diunduh sebelumnya.",
+    "notDownloaded": "Belum ada yang diunduh untuk pemutaran offline. Periksa koneksi Anda dan coba lagi.",
+    "start": "Putar Konten yang Diunduh",
     "subtitle": "Akses internet saat ini tidak tersedia",
-    "title": "Offline:"
+    "title": "Anda sedang offline"
   },
   "planDownload": {
     "downloadingItem": "Mengunduh item {{current}} dari {{total}}",
     "fallbackName": "Rencana Ibadah",
     "loadFailed": "Rencana tidak dapat dimuat.",
     "loadFailedSub": "Pastikan ada rencana yang dijadwalkan untuk jenis rencana ini.",
+    "showingSaved": "Tidak dapat memeriksa rencana yang lebih baru. Ini rencana yang tersimpan di TV ini.",
     "startPlan": "Mulai Rencana",
     "tryAgain": "Coba Lagi"
   },
@@ -87,7 +103,7 @@
     "regenerate": "Buat Kode Baru",
     "secondary": "Kami akan terhubung otomatis setelah diterima",
     "tryAgain": "Coba Lagi",
-    "waiting": "Menunggu koneksi"
+    "waiting": "Menunggu konfirmasi"
   },
   "privacyPolicy": {
     "header": "Kebijakan Privasi",
@@ -113,7 +129,7 @@
     "secondary": "Periksa ponsel Anda untuk konfirmasi",
     "tryAgain": "Coba Lagi",
     "unexpectedError": "Terjadi kesalahan tak terduga. Silakan coba lagi.",
-    "waiting": "Menunggu otorisasi"
+    "waiting": "Menunggu konfirmasi"
   },
   "providerDiscovery": {
     "apiHint": "Di FreeShow, aktifkan Pengaturan > Koneksi > WebSocket/REST, dan izinkan FreeShow melalui firewall komputer.",
@@ -158,7 +174,7 @@
     "connected": "Terhubung!",
     "connecting": "Menghubungkan...",
     "exchangeFailed": "Gagal menukar kode otorisasi dengan token.",
-    "expiresIn": "Sesi kedaluwarsa dalam {{minutes}} menit",
+    "expiresIn": "Kode kedaluwarsa dalam {{minutes}} menit",
     "fallbackProvider": "Penyedia",
     "initializing": "Menginisialisasi otentikasi...",
     "instructionsLine1": "Pindai kode QR dengan ponsel Anda untuk mengotorisasi akses.",
@@ -168,14 +184,14 @@
     "loadingContent": "Memuat konten Anda...",
     "providerNotFound": "Penyedia tidak ditemukan.",
     "secondary": "Periksa ponsel Anda untuk konfirmasi",
-    "serverError": "Masuk untuk sementara tidak tersedia. Silakan coba lagi nanti.",
+    "serverError": "Proses masuk untuk sementara tidak tersedia. Silakan coba lagi nanti.",
     "sessionExpired": "Sesi otorisasi kedaluwarsa. Silakan coba lagi.",
     "sessionFailed": "Gagal membuat sesi otorisasi. Silakan coba lagi.",
     "tokenExchangeFailed": "Pertukaran token gagal. Silakan coba lagi.",
     "tryAgain": "Coba Lagi",
     "unexpectedError": "Terjadi kesalahan tak terduga. Silakan coba lagi.",
     "unsupportedProvider": "Penyedia ini tidak dapat dihubungkan dengan cara ini.",
-    "waiting": "Menunggu otorisasi"
+    "waiting": "Menunggu konfirmasi"
   },
   "providerSettings": {
     "announcements": {
@@ -188,7 +204,7 @@
       "description": "Unduh slide baru dan hapus slide yang telah dihapus. Juga berjalan setiap kali aplikasi dimulai.",
       "failed": "Tidak dapat memperbarui. Periksa koneksi dan pastikan folder masih berisi slide.",
       "label": "Periksa Pembaruan Pengumuman",
-      "updated": "Terbaru — {{count}} slide"
+      "updated": "Sudah terbaru — {{count}} slide"
     },
     "autoDownload": {
       "description": "Gunakan penyedia ini sebagai sumber pelajaran hari ini dan unduh file terlebih dahulu",
@@ -219,48 +235,49 @@
     },
     "custom": "Kustom",
     "errorAlert": {
-      "providerNotFound": "Penyedia {{name}} tidak ditemukan.",
+      "providerNotFound": "{{name}} tidak dapat ditemukan. Coba lagi atau mulai ulang aplikasi.",
       "title": "Kesalahan"
     },
-    "header": "Penyedia Konten",
+    "header": "Penyedia",
     "notSupported": {
-      "message": "Otentikasi {{name}} belum didukung.",
+      "message": "{{name}} belum dapat dihubungkan di TV ini.",
       "title": "Tidak Didukung"
     }
   },
   "schedule": {
     "browse": "Jelajahi Konten",
     "cancel": "Batal",
+    "cantConnect": "Tidak dapat terhubung untuk memuat jadwal saat ini. TV ini akan terus mencoba.",
     "defaultLoop": "Loop default",
     "filesDownloaded": "{{count}} dari {{total}} file diunduh",
     "instructions": "Pindai dengan ponsel Anda, atau buka",
     "instructionsEnd": "dan masukkan kode ini",
     "itemOf": "item {{current}} dari {{total}}",
-    "lastChecked": "Manifest #{{rev}} · terakhir diperiksa {{minutes}} menit lalu",
+    "lastChecked": "Jadwal diperiksa {{minutes}} mnt lalu",
     "loading": "Memuat jadwal...",
     "loadingSchedule": "Memuat jadwal Anda...",
     "nextAt": "berikutnya: {{title}} pukul {{time}}",
     "notReady": "Mengunduh",
-    "nothingScheduled": "Tidak ada yang dijadwalkan saat ini",
-    "pin": "Sematkan Playlist Ini",
+    "nothingScheduled": "Tidak ada yang dijadwalkan saat ini. Tambahkan acara atau loop default ke kalender ini di freeplay.church.",
+    "pin": "Terus Putar Ini",
     "readyThrough": "Siap hingga {{date}}",
     "scheduled": "Terjadwal",
-    "secondary": "Kami akan terhubung otomatis setelah diterima · kedaluwarsa dalam {{time}}",
+    "secondary": "Terhubung segera setelah kode dimasukkan · kedaluwarsa dalam {{time}}",
     "settings": "Pengaturan",
-    "title": "Pasangkan layar ini",
-    "unpin": "Lepas Sematan Playlist",
+    "title": "Pasangkan layar ini ke kalender",
+    "unpin": "Lanjutkan Jadwal",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Mengunduh {{count}} dari {{total}} file"
   },
   "selectMessage": {
-    "header": "Pilih Pesan",
+    "header": "Lompat ke Item",
     "nowPlaying": "SEDANG DIPUTAR"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Kembali ke jadwal",
       "changeMessage": "Pasangkan layar ini ke kalender lain, atau berhenti mengikuti jadwal. File yang diunduh untuk kalender ini akan dihapus.",
-      "changeTitle": "Dipasangkan ke {{group}}",
+      "changeTitle": "Layar ini mengikuti {{group}}",
       "description": "Putar apa yang dijadwalkan untuk layar ini di freeplay.church, tanpa perlu ada yang menekan Mulai",
       "label": "Pasangkan ke kalender",
       "notPaired": "Belum dipasangkan",
@@ -273,7 +290,7 @@
       "label": "Unduhan"
     },
     "providers": {
-      "description": "Hubungkan penyedia konten dan pilih folder pengumuman",
+      "description": "Hubungkan penyedia dan pilih folder pengumuman",
       "label": "Penyedia"
     },
     "slideTitles": {
@@ -290,7 +307,7 @@
     "connecting": "Menghubungkan..."
   },
   "tutorial": {
-    "badge": "Tips pertama",
+    "badge": "Tips pertama kali",
     "contentBrowser": {
       "back": "Kembali atau buka menu",
       "navigate": "Jelajahi folder",

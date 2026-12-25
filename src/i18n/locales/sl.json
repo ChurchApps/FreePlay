@@ -10,9 +10,17 @@
     "removeConfirmTitle": "Odstranim {{name}}?",
     "savedHeading": "Dodani ponudniki po meri",
     "submit": "Dodaj ponudnika",
-    "title": "Dodaj ponudnika vsebine po meri",
+    "title": "Dodaj ponudnika po meri",
+    "urlInvalid": "Vnesite veljaven naslov URL, ki se začne s https://",
     "urlLabel": "URL konfiguracije JSON ponudnika",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Vnesite naslov URL datoteke JSON ponudnika."
+  },
+  "cantConnect": {
+    "help": "Preverite internetno povezavo tega televizorja. Če druge aplikacije delujejo, {{name}} morda trenutno ne deluje. Poskusite znova čez nekaj minut.",
+    "openDownloads": "Odpri prenose",
+    "title": "Povezava ni uspela: {{name}}",
+    "tryAgain": "Poskusi znova"
   },
   "common": {
     "cancel": "Prekliči",
@@ -20,7 +28,7 @@
     "connected": "Povezano",
     "off": "Izklopljeno",
     "on": "Vklopljeno",
-    "version": "Različica: {{version}}"
+    "version": "Različica {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Vaša povezava z {{name}} je potekla",
@@ -34,7 +42,7 @@
     "noContent": "Vsebina ni na voljo",
     "pairAgain": "Znova seznani",
     "pickAnnouncements": "Izberite Mapo z Obvestili",
-    "tryDifferentFolder": "Poskusite drugo mapo"
+    "tryDifferentFolder": "Ta mapa je prazna. Pritisnite Nazaj in izberite drugo."
   },
   "downloads": {
     "delete": "Izbriši",
@@ -43,6 +51,12 @@
     "header": "Prenosi",
     "holdToDelete": "Za brisanje pridržite OK",
     "noDownloads": "Še ni prenosov"
+  },
+  "incompleteDownload": {
+    "playAnyway": "Vseeno predvajaj",
+    "retry": "Znova prenesi",
+    "summary_one": "{{count}} od {{total}} datotek ni bila prenesena. Predvajala se bo le, ko bo ta televizor povezan s spletom.",
+    "summary_other": "Neprenesene datoteke: {{count}} od {{total}}. Predvajale se bodo le, ko bo ta televizor povezan s spletom."
   },
   "menu": {
     "back": "Nazaj"
@@ -53,28 +67,30 @@
     "loadingVideo": "Nalaganje videa...",
     "playbackFailed": "Predvajanje ni uspelo",
     "playbackFailedSub": "Pritisnite nazaj za vrnitev",
+    "reconnecting": "Ponovno povezovanje...",
     "skippingNext": "Preskakovanje na naslednji element...",
     "videoFailed": "Videa ni bilo mogoče naložiti"
   },
   "nav": {
     "announcements": "Obvestila",
     "browse": "Brskaj",
-    "nowPlaying": "Zdaj Predvajano",
+    "nowPlaying": "Zdaj se Predvaja",
     "plan": "Današnji Načrt",
     "settings": "Nastavitve"
   },
   "offline": {
-    "canPlayDownloaded": "Še vedno lahko predvajate lekcijo, ki je bila vnaprej prenesena.",
-    "notDownloaded": "Žal lekcija še ni bila prenesena za predvajanje brez povezave. Preverite svojo povezavo in poskusite znova.",
-    "start": "Začni",
+    "canPlayDownloaded": "Še vedno lahko predvajate, kar je bilo vnaprej preneseno.",
+    "notDownloaded": "Za predvajanje brez povezave še ni nič preneseno. Preverite povezavo in poskusite znova.",
+    "start": "Predvajaj preneseno vsebino",
     "subtitle": "Dostop do interneta trenutno ni na voljo",
-    "title": "Brez povezave:"
+    "title": "Nimate povezave"
   },
   "planDownload": {
     "downloadingItem": "Prenašanje elementa {{current}} od {{total}}",
     "fallbackName": "Načrt bogoslužja",
     "loadFailed": "Načrta ni bilo mogoče naložiti.",
     "loadFailedSub": "Prepričajte se, da je za to vrsto načrta načrtovan načrt.",
+    "showingSaved": "Ni bilo mogoče preveriti, ali obstaja novejši načrt. To je načrt, shranjen na tem televizorju.",
     "startPlan": "Začni načrt",
     "tryAgain": "Poskusi znova"
   },
@@ -87,7 +103,7 @@
     "regenerate": "Ustvari Novo Kodo",
     "secondary": "Samodejno se bomo povezali, ko bo sprejeto",
     "tryAgain": "Poskusi znova",
-    "waiting": "Čakanje na povezavo"
+    "waiting": "Čakanje na potrditev"
   },
   "privacyPolicy": {
     "header": "Pravilnik o zasebnosti",
@@ -113,7 +129,7 @@
     "secondary": "Preverite telefon za potrditev",
     "tryAgain": "Poskusi znova",
     "unexpectedError": "Prišlo je do nepričakovane napake. Poskusite znova.",
-    "waiting": "Čakanje na avtorizacijo"
+    "waiting": "Čakanje na potrditev"
   },
   "providerDiscovery": {
     "apiHint": "V FreeShow vklopite Nastavitve > Povezava > WebSocket/REST in dovolite FreeShow v požarnem zidu računalnika.",
@@ -158,7 +174,7 @@
     "connected": "Povezano!",
     "connecting": "Povezovanje...",
     "exchangeFailed": "Zamenjava avtorizacijske kode za žetone ni uspela.",
-    "expiresIn": "Seja poteče čez {{minutes}} min.",
+    "expiresIn": "Koda poteče čez {{minutes}} min.",
     "fallbackProvider": "Ponudnik",
     "initializing": "Inicializacija preverjanja pristnosti...",
     "instructionsLine1": "Skenirajte QR kodo s telefonom za odobritev dostopa.",
@@ -175,7 +191,7 @@
     "tryAgain": "Poskusi znova",
     "unexpectedError": "Prišlo je do nepričakovane napake. Poskusite znova.",
     "unsupportedProvider": "Tega ponudnika ni mogoče povezati na ta način.",
-    "waiting": "Čakanje na avtorizacijo"
+    "waiting": "Čakanje na potrditev"
   },
   "providerSettings": {
     "announcements": {
@@ -219,48 +235,49 @@
     },
     "custom": "Po meri",
     "errorAlert": {
-      "providerNotFound": "Ponudnik {{name}} ni bil najden.",
+      "providerNotFound": "Ponudnik {{name}} ni bil najden. Poskusite znova ali znova zaženite aplikacijo.",
       "title": "Napaka"
     },
-    "header": "Ponudniki vsebin",
+    "header": "Ponudniki",
     "notSupported": {
-      "message": "Preverjanje pristnosti za {{name}} še ni podprto.",
+      "message": "{{name}}: na tem televizorju povezava še ni mogoča.",
       "title": "Ni podprto"
     }
   },
   "schedule": {
     "browse": "Brskaj po vsebini",
     "cancel": "Prekliči",
+    "cantConnect": "Ni povezave za nalaganje trenutno načrtovane vsebine. Televizor bo poskušal še naprej.",
     "defaultLoop": "Privzeta zanka",
     "filesDownloaded": "Prenesenih {{count}} od {{total}} datotek",
     "instructions": "Skenirajte s telefonom ali obiščite",
     "instructionsEnd": "in vnesite to kodo",
     "itemOf": "element {{current}} od {{total}}",
-    "lastChecked": "Manifest #{{rev}} · nazadnje preverjeno pred {{minutes}} min",
+    "lastChecked": "Urnik preverjen pred {{minutes}} min",
     "loading": "Nalaganje urnika...",
     "loadingSchedule": "Nalaganje vašega urnika...",
     "nextAt": "naslednje: {{title}} ob {{time}}",
     "notReady": "Prenašanje",
-    "nothingScheduled": "Trenutno ni nič načrtovano",
-    "pin": "Pripni ta seznam predvajanja",
+    "nothingScheduled": "Trenutno ni nič načrtovano. Temu koledarju dodajte dogodek ali privzeto zanko na freeplay.church.",
+    "pin": "Predvajaj to še naprej",
     "readyThrough": "Pripravljeno do {{date}}",
     "scheduled": "Načrtovano",
-    "secondary": "Samodejno se bomo povezali, ko bo sprejeto · poteče čez {{time}}",
+    "secondary": "Poveže se takoj po vnosu kode · poteče čez {{time}}",
     "settings": "Nastavitve",
-    "title": "Seznanite ta zaslon",
-    "unpin": "Odpni seznam predvajanja",
+    "title": "Seznanite ta zaslon s koledarjem",
+    "unpin": "Nadaljuj urnik",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Prenašanje {{count}} od {{total}} datotek"
   },
   "selectMessage": {
-    "header": "Izberite sporočilo",
-    "nowPlaying": "SEDAJ PREDVAJA"
+    "header": "Skoči na element",
+    "nowPlaying": "ZDAJ SE PREDVAJA"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Nazaj na urnik",
       "changeMessage": "Seznanite ta zaslon z drugim koledarjem ali prenehajte slediti urniku. Prenesene datoteke za ta koledar bodo odstranjene.",
-      "changeTitle": "Seznanjeno z {{group}}",
+      "changeTitle": "Ta zaslon predvaja: {{group}}",
       "description": "Predvajajte, kar je za ta zaslon načrtovano na freeplay.church, ne da bi kdo pritisnil Začni",
       "label": "Seznani s koledarjem",
       "notPaired": "Ni seznanjeno",
@@ -273,7 +290,7 @@
       "label": "Prenosi"
     },
     "providers": {
-      "description": "Povežite ponudnike vsebine in izberite mapo z obvestili",
+      "description": "Povežite ponudnike in izberite mapo z obvestili",
       "label": "Ponudniki"
     },
     "slideTitles": {

@@ -10,9 +10,17 @@
     "removeConfirmTitle": "{{name}}을(를) 제거할까요?",
     "savedHeading": "추가된 사용자 지정 제공자",
     "submit": "제공자 추가",
-    "title": "사용자 지정 콘텐츠 제공자 추가",
+    "title": "사용자 지정 제공자 추가",
+    "urlInvalid": "https://로 시작하는 올바른 URL을 입력하세요",
     "urlLabel": "제공자 구성 JSON URL",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "제공자의 JSON URL을 입력하세요."
+  },
+  "cantConnect": {
+    "help": "이 TV의 인터넷 연결을 확인하세요. 다른 앱이 작동한다면 {{name}} 서비스에 문제가 있을 수 있습니다. 몇 분 후에 다시 시도하세요.",
+    "openDownloads": "다운로드 열기",
+    "title": "{{name}}에 연결할 수 없습니다",
+    "tryAgain": "다시 시도"
   },
   "common": {
     "cancel": "취소",
@@ -20,7 +28,7 @@
     "connected": "연결됨",
     "off": "끔",
     "on": "켬",
-    "version": "버전: {{version}}"
+    "version": "버전 {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "{{name}} 연결이 만료되었습니다",
@@ -34,7 +42,7 @@
     "noContent": "사용 가능한 콘텐츠가 없습니다",
     "pairAgain": "다시 페어링",
     "pickAnnouncements": "공지 폴더 선택",
-    "tryDifferentFolder": "다른 폴더를 시도하세요"
+    "tryDifferentFolder": "이 폴더는 비어 있습니다. 뒤로 버튼을 눌러 다른 폴더를 선택하세요."
   },
   "downloads": {
     "delete": "삭제",
@@ -43,6 +51,12 @@
     "header": "다운로드",
     "holdToDelete": "OK를 길게 눌러 삭제",
     "noDownloads": "아직 다운로드한 항목이 없습니다"
+  },
+  "incompleteDownload": {
+    "playAnyway": "그대로 재생",
+    "retry": "다시 다운로드",
+    "summary_one": "파일 {{total}}개 중 {{count}}개가 다운로드되지 않았습니다. 이 파일은 TV가 온라인일 때만 재생됩니다.",
+    "summary_other": "파일 {{total}}개 중 {{count}}개가 다운로드되지 않았습니다. 이 파일들은 TV가 온라인일 때만 재생됩니다."
   },
   "menu": {
     "back": "뒤로"
@@ -53,6 +67,7 @@
     "loadingVideo": "동영상 로드 중...",
     "playbackFailed": "재생 실패",
     "playbackFailedSub": "뒤로 눌러서 돌아가기",
+    "reconnecting": "다시 연결하는 중...",
     "skippingNext": "다음 항목으로 건너뛰는 중...",
     "videoFailed": "동영상 로드 실패"
   },
@@ -60,21 +75,22 @@
     "announcements": "공지",
     "browse": "찾아보기",
     "nowPlaying": "지금 재생 중",
-    "plan": "오늘의 플랜",
+    "plan": "오늘의 계획",
     "settings": "설정"
   },
   "offline": {
-    "canPlayDownloaded": "미리 다운로드한 수업은 계속 재생할 수 있습니다.",
-    "notDownloaded": "안타깝게도 수업이 아직 오프라인 재생을 위해 다운로드되지 않았습니다. 연결을 확인하고 다시 시도하세요.",
-    "start": "시작",
+    "canPlayDownloaded": "미리 다운로드한 콘텐츠는 계속 재생할 수 있습니다.",
+    "notDownloaded": "오프라인 재생용으로 다운로드된 콘텐츠가 아직 없습니다. 연결을 확인하고 다시 시도하세요.",
+    "start": "다운로드한 콘텐츠 재생",
     "subtitle": "현재 인터넷에 액세스할 수 없습니다",
-    "title": "오프라인:"
+    "title": "오프라인 상태입니다"
   },
   "planDownload": {
     "downloadingItem": "{{total}}개 중 {{current}}개 항목 다운로드 중",
     "fallbackName": "예배 계획",
     "loadFailed": "계획을 로드할 수 없습니다.",
     "loadFailedSub": "이 계획 유형에 계획이 예약되어 있는지 확인하세요.",
+    "showingSaved": "새 계획이 있는지 확인할 수 없습니다. 이 TV에 저장된 계획을 표시합니다.",
     "startPlan": "계획 시작",
     "tryAgain": "다시 시도"
   },
@@ -83,11 +99,11 @@
     "generateFailed": "페어링 코드를 생성하지 못했습니다. 다시 시도해 주세요.",
     "generating": "페어링 코드 생성 중...",
     "instructions": "B1Admin의 계획 유형 섹션에 이 코드를 입력하세요",
-    "loadingPlan": "플랜 로딩 중...",
+    "loadingPlan": "계획 로딩 중...",
     "regenerate": "새 코드 생성",
     "secondary": "수락되면 자동으로 연결됩니다",
     "tryAgain": "다시 시도",
-    "waiting": "연결 대기 중"
+    "waiting": "확인 대기 중"
   },
   "privacyPolicy": {
     "header": "개인정보 보호정책",
@@ -102,25 +118,25 @@
     "connected": "연결되었습니다!",
     "enterCode": "이 코드를 입력하세요:",
     "expiresIn": "코드는 {{minutes}}분 후에 만료됩니다",
-    "fallbackProvider": "공급자",
+    "fallbackProvider": "제공자",
     "initFailed": "인증을 초기화하지 못했습니다. 다시 시도해 주세요.",
     "initializing": "인증 초기화 중...",
     "instructions": "휴대폰으로 QR 코드를 스캔하거나 다음을 방문하세요",
     "instructionsLine2": "그리고 아래 코드를 입력하세요",
     "loadingContent": "콘텐츠 로드 중...",
-    "providerNotFound": "공급자를 찾을 수 없습니다.",
+    "providerNotFound": "제공자를 찾을 수 없습니다.",
     "regenerate": "새 코드 생성",
     "secondary": "확인을 위해 휴대폰을 확인하세요",
     "tryAgain": "다시 시도",
     "unexpectedError": "예기치 않은 오류가 발생했습니다. 다시 시도해 주세요.",
-    "waiting": "승인 대기 중"
+    "waiting": "확인 대기 중"
   },
   "providerDiscovery": {
     "apiHint": "FreeShow에서 설정 > 연결 > WebSocket/REST를 켜고, 컴퓨터 방화벽에서 FreeShow를 허용하세요.",
     "connectFailed": "해당 FreeShow 컴퓨터에 연결할 수 없습니다.",
     "header": "{{name}} 찾기",
     "noneFound": "FreeShow 컴퓨터를 찾지 못했습니다.",
-    "notSupported": "이 공급자는 네트워크 검색을 지원하지 않습니다.",
+    "notSupported": "이 제공자는 네트워크 검색을 지원하지 않습니다.",
     "rescan": "다시 검색",
     "scanFailed": "네트워크를 검색할 수 없습니다. 다시 시도하세요.",
     "scanning": "네트워크에서 FreeShow를 찾는 중…",
@@ -139,16 +155,16 @@
     "email": "이메일",
     "emailPlaceholder": "email@example.com",
     "enterCredentials": "연결하려면 자격 증명을 입력하세요",
-    "fallbackProvider": "공급자",
+    "fallbackProvider": "제공자",
     "loadingContent": "콘텐츠 로드 중...",
     "loggingIn": "로그인 중...",
     "loginFailed": "로그인 실패. 자격 증명을 확인하세요.",
     "loginTo": "{{name}}에 로그인",
     "missingCredentials": "이메일과 비밀번호를 입력하세요",
-    "notSupported": "이 공급자는 양식 로그인을 지원하지 않습니다",
+    "notSupported": "이 제공자는 양식 로그인을 지원하지 않습니다",
     "password": "비밀번호",
     "passwordPlaceholder": "비밀번호",
-    "providerNotFound": "공급자를 찾을 수 없습니다",
+    "providerNotFound": "제공자를 찾을 수 없습니다",
     "signIn": "로그인",
     "unexpectedError": "예기치 않은 오류가 발생했습니다. 다시 시도해 주세요."
   },
@@ -158,15 +174,15 @@
     "connected": "연결되었습니다!",
     "connecting": "연결 중...",
     "exchangeFailed": "토큰을 위한 인증 코드 교환에 실패했습니다.",
-    "expiresIn": "세션은 {{minutes}}분 후에 만료됩니다",
-    "fallbackProvider": "공급자",
+    "expiresIn": "코드는 {{minutes}}분 후에 만료됩니다",
+    "fallbackProvider": "제공자",
     "initializing": "인증 초기화 중...",
     "instructionsLine1": "액세스를 승인하려면 휴대폰으로 QR 코드를 스캔하세요.",
     "instructionsLine2": "승인하면 TV가 자동으로 연결됩니다.",
     "invalidGrant": "인증을 완료할 수 없습니다. 다시 시도해 주세요.",
     "invalidRequest": "로그인 요청이 거부되었습니다. 다시 시도해 주세요.",
     "loadingContent": "콘텐츠 로드 중...",
-    "providerNotFound": "공급자를 찾을 수 없습니다.",
+    "providerNotFound": "제공자를 찾을 수 없습니다.",
     "secondary": "확인을 위해 휴대폰을 확인하세요",
     "serverError": "로그인을 일시적으로 사용할 수 없습니다. 나중에 다시 시도해 주세요.",
     "sessionExpired": "인증 세션이 만료되었습니다. 다시 시도해 주세요.",
@@ -174,12 +190,12 @@
     "tokenExchangeFailed": "토큰 교환에 실패했습니다. 다시 시도해 주세요.",
     "tryAgain": "다시 시도",
     "unexpectedError": "예기치 않은 오류가 발생했습니다. 다시 시도해 주세요.",
-    "unsupportedProvider": "이 제공업체는 이 방식으로 연결할 수 없습니다.",
-    "waiting": "승인 대기 중"
+    "unsupportedProvider": "이 제공자는 이 방식으로 연결할 수 없습니다.",
+    "waiting": "확인 대기 중"
   },
   "providerSettings": {
     "announcements": {
-      "description": "공지 메뉴에서 반복 재생할 이 공급자의 폴더를 선택하세요",
+      "description": "공지 메뉴에서 반복 재생할 이 제공자의 폴더를 선택하세요",
       "label": "공지에 사용",
       "selected": "\"{{folder}}\" 반복 재생 중 — 슬라이드 {{count}}개 다운로드됨"
     },
@@ -191,15 +207,15 @@
       "updated": "최신 상태 — 슬라이드 {{count}}개"
     },
     "autoDownload": {
-      "description": "이 제공업체를 오늘의 레슨 소스로 사용하고 파일을 미리 다운로드하세요",
+      "description": "이 제공자를 오늘의 레슨 소스로 사용하고 파일을 미리 다운로드하세요",
       "label": "오늘의 레슨 자동 다운로드"
     },
     "disconnect": "연결 해제",
     "disconnectConfirmMessage": "다시 연결할 때까지 이 TV에 공지를 포함한 해당 콘텐츠가 표시되지 않습니다.",
     "disconnectConfirmTitle": "{{name}} 연결을 해제할까요?",
-    "header": "제공업체 설정",
+    "header": "제공자 설정",
     "library": {
-      "description": "메뉴에 이 제공업체의 콘텐츠 라이브러리 표시",
+      "description": "메뉴에 이 제공자의 콘텐츠 라이브러리 표시",
       "label": "라이브러리 찾아보기"
     },
     "removeCustom": "사용자 지정 제공자 제거",
@@ -219,48 +235,49 @@
     },
     "custom": "사용자 지정",
     "errorAlert": {
-      "providerNotFound": "공급자 {{name}}을(를) 찾을 수 없습니다.",
+      "providerNotFound": "{{name}} 제공자를 찾을 수 없습니다. 다시 시도하거나 앱을 다시 시작하세요.",
       "title": "오류"
     },
-    "header": "콘텐츠 공급자",
+    "header": "제공자",
     "notSupported": {
-      "message": "{{name}} 인증은 아직 지원되지 않습니다.",
+      "message": "아직 이 TV에서 {{name}}에 연결할 수 없습니다.",
       "title": "지원되지 않음"
     }
   },
   "schedule": {
     "browse": "콘텐츠 찾아보기",
     "cancel": "취소",
+    "cantConnect": "연결할 수 없어 현재 예정된 항목을 불러오지 못했습니다. 이 TV가 계속 시도합니다.",
     "defaultLoop": "기본 반복",
     "filesDownloaded": "파일 {{total}}개 중 {{count}}개 다운로드됨",
     "instructions": "휴대폰으로 스캔하거나",
     "instructionsEnd": "에 접속하여 이 코드를 입력하세요",
     "itemOf": "{{total}}개 중 {{current}}번째 항목",
-    "lastChecked": "매니페스트 #{{rev}} · {{minutes}}분 전 확인",
+    "lastChecked": "{{minutes}}분 전 일정 확인",
     "loading": "일정 불러오는 중...",
     "loadingSchedule": "일정을 불러오는 중...",
     "nextAt": "다음: {{time}}에 {{title}}",
     "notReady": "다운로드 중",
-    "nothingScheduled": "현재 예정된 항목이 없습니다",
-    "pin": "이 재생목록 고정",
+    "nothingScheduled": "현재 예정된 항목이 없습니다. freeplay.church에서 이 캘린더에 이벤트나 기본 반복을 추가하세요.",
+    "pin": "이 항목 계속 재생",
     "readyThrough": "{{date}}까지 준비됨",
     "scheduled": "예정됨",
-    "secondary": "수락되면 자동으로 연결됩니다 · {{time}} 후 만료",
+    "secondary": "코드를 입력하면 바로 연결됩니다 · {{time}} 후 만료",
     "settings": "설정",
-    "title": "이 화면 페어링",
-    "unpin": "재생목록 고정 해제",
+    "title": "이 화면을 캘린더와 페어링",
+    "unpin": "일정 다시 따르기",
     "url": "freeplay.church/pair",
     "waitingForFiles": "파일 {{total}}개 중 {{count}}개 다운로드 중"
   },
   "selectMessage": {
-    "header": "메시지 선택",
+    "header": "항목으로 이동",
     "nowPlaying": "지금 재생 중"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "일정으로 돌아가기",
       "changeMessage": "이 화면을 다른 캘린더와 페어링하거나 일정 따르기를 중지합니다. 이 캘린더용으로 다운로드된 파일은 삭제됩니다.",
-      "changeTitle": "{{group}}에 페어링됨",
+      "changeTitle": "이 화면이 따르는 캘린더: {{group}}",
       "description": "아무도 시작을 누르지 않아도 freeplay.church에서 이 화면에 예약된 콘텐츠를 재생합니다",
       "label": "캘린더와 페어링",
       "notPaired": "페어링되지 않음",
@@ -273,8 +290,8 @@
       "label": "다운로드"
     },
     "providers": {
-      "description": "콘텐츠 공급자를 연결하고 공지 폴더를 선택합니다",
-      "label": "공급자"
+      "description": "제공자를 연결하고 공지 폴더를 선택합니다",
+      "label": "제공자"
     },
     "slideTitles": {
       "description": "새 슬라이드나 동영상이 로드될 때 제목을 잠시 표시합니다",

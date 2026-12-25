@@ -10,9 +10,17 @@
     "removeConfirmTitle": "Alisin ang {{name}}?",
     "savedHeading": "Mga Idinagdag na Custom Provider",
     "submit": "Magdagdag ng Provider",
-    "title": "Magdagdag ng Custom na Content Provider",
+    "title": "Magdagdag ng Custom Provider",
+    "urlInvalid": "Maglagay ng wastong URL na nagsisimula sa https://",
     "urlLabel": "JSON URL ng Provider Config",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Ilagay ang JSON URL ng provider."
+  },
+  "cantConnect": {
+    "help": "Suriin ang koneksyon sa internet ng TV na ito. Kung gumagana ang ibang app, maaaring down ang {{name}}. Subukan muli pagkalipas ng ilang minuto.",
+    "openDownloads": "Buksan ang Mga Download",
+    "title": "Hindi makakonekta sa {{name}}",
+    "tryAgain": "Subukan Muli"
   },
   "common": {
     "cancel": "Kanselahin",
@@ -20,7 +28,7 @@
     "connected": "Nakakonekta",
     "off": "Naka-off",
     "on": "Naka-on",
-    "version": "Bersyon: {{version}}"
+    "version": "Bersyon {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Nag-expire na ang iyong koneksyon sa {{name}}",
@@ -34,7 +42,7 @@
     "noContent": "Walang available na nilalaman",
     "pairAgain": "I-pair Muli",
     "pickAnnouncements": "Piliin ang Folder ng mga Anunsyo",
-    "tryDifferentFolder": "Subukan ang ibang folder"
+    "tryDifferentFolder": "Walang laman ang folder na ito. Pindutin ang Back para pumili ng iba."
   },
   "downloads": {
     "delete": "Burahin",
@@ -44,6 +52,12 @@
     "holdToDelete": "Pindutin nang matagal ang OK para burahin",
     "noDownloads": "Wala pang mga download"
   },
+  "incompleteDownload": {
+    "playAnyway": "I-play Pa Rin",
+    "retry": "I-download Muli",
+    "summary_one": "{{count}} sa {{total}} file ang hindi na-download. Magpe-play lang ito habang online ang TV na ito.",
+    "summary_other": "{{count}} sa {{total}} file ang hindi na-download. Magpe-play lang ang mga ito habang online ang TV na ito."
+  },
   "menu": {
     "back": "Bumalik"
   },
@@ -52,29 +66,31 @@
     "loadingImage": "Naglo-load ng larawan...",
     "loadingVideo": "Naglo-load ng video...",
     "playbackFailed": "Nabigo ang pag-playback",
-    "playbackFailedSub": "Pindutin ang likod para bumalik",
+    "playbackFailedSub": "Pindutin ang Back para bumalik",
+    "reconnecting": "Kumokonekta muli...",
     "skippingNext": "Lumalaktaw sa susunod na item...",
     "videoFailed": "Nabigong i-load ang video"
   },
   "nav": {
     "announcements": "Mga Anunsyo",
     "browse": "Mag-browse",
-    "nowPlaying": "Kasalukuyang Pinapatugtog",
+    "nowPlaying": "Nagpe-play Ngayon",
     "plan": "Plano Ngayong Araw",
     "settings": "Mga Setting"
   },
   "offline": {
-    "canPlayDownloaded": "Maaari mo pa ring i-play ang aralin na na-download nang maaga.",
-    "notDownloaded": "Sa kasamaang palad, hindi pa na-download ang aralin para sa offline na pag-play. Suriin ang iyong koneksyon at subukan muli.",
-    "start": "Simulan",
+    "canPlayDownloaded": "Maaari mo pa ring i-play ang mga na-download nang maaga.",
+    "notDownloaded": "Wala pang na-download para sa offline na pag-play. Suriin ang iyong koneksyon at subukan muli.",
+    "start": "I-play ang Na-download",
     "subtitle": "Hindi available ang access sa Internet sa kasalukuyan",
-    "title": "Offline:"
+    "title": "Offline ka"
   },
   "planDownload": {
-    "downloadingItem": "Dina-download ang item {{current}} ng {{total}}",
-    "fallbackName": "Plano ng Serbisyo",
+    "downloadingItem": "Dina-download ang item {{current}} sa {{total}}",
+    "fallbackName": "Plano ng Pagsamba",
     "loadFailed": "Hindi ma-load ang plano.",
-    "loadFailedSub": "Siguraduhing may planong naka-iskedyul para sa uri ng planong ito.",
+    "loadFailedSub": "Siguraduhing may planong naka-iskedyul para sa ganitong uri ng plano.",
+    "showingSaved": "Hindi matingnan kung may mas bagong plano. Ito ang naka-save sa TV na ito.",
     "startPlan": "Simulan ang Plano",
     "tryAgain": "Subukan Muli"
   },
@@ -87,7 +103,7 @@
     "regenerate": "Gumawa ng Bagong Code",
     "secondary": "Awtomatiko kaming kokonekta kapag natanggap na",
     "tryAgain": "Subukan Muli",
-    "waiting": "Naghihintay ng koneksyon"
+    "waiting": "Naghihintay ng kumpirmasyon"
   },
   "privacyPolicy": {
     "header": "Patakaran sa Privacy",
@@ -112,8 +128,8 @@
     "regenerate": "Gumawa ng Bagong Code",
     "secondary": "Tingnan ang iyong telepono para kumpirmahin",
     "tryAgain": "Subukan Muli",
-    "unexpectedError": "Naganap ang hindi inaasahang error. Pakisubukan muli.",
-    "waiting": "Naghihintay ng awtorisasyon"
+    "unexpectedError": "May naganap na hindi inaasahang error. Pakisubukan muli.",
+    "waiting": "Naghihintay ng kumpirmasyon"
   },
   "providerDiscovery": {
     "apiHint": "Sa FreeShow, i-on ang Mga Setting > Koneksyon > WebSocket/REST, at payagan ang FreeShow sa firewall ng computer.",
@@ -128,7 +144,7 @@
   },
   "providerDownload": {
     "download": "I-download",
-    "downloadingItem": "Dina-download ang item {{current}} ng {{total}}",
+    "downloadingItem": "Dina-download ang item {{current}} sa {{total}}",
     "fallbackTitle": "Nilalaman",
     "start": "Simulan",
     "stream": "I-stream"
@@ -150,7 +166,7 @@
     "passwordPlaceholder": "Password",
     "providerNotFound": "Hindi nahanap ang provider",
     "signIn": "Mag-sign In",
-    "unexpectedError": "Naganap ang hindi inaasahang error. Pakisubukan muli."
+    "unexpectedError": "May naganap na hindi inaasahang error. Pakisubukan muli."
   },
   "providerOAuth": {
     "cancel": "Kanselahin",
@@ -158,7 +174,7 @@
     "connected": "Nakakonekta!",
     "connecting": "Kumokonekta...",
     "exchangeFailed": "Nabigong palitan ang authorization code para sa mga token.",
-    "expiresIn": "Mag-e-expire ang sesyon sa loob ng {{minutes}} minuto",
+    "expiresIn": "Mag-e-expire ang code sa loob ng {{minutes}} minuto",
     "fallbackProvider": "Provider",
     "initializing": "Sinisimulan ang authentication...",
     "instructionsLine1": "I-scan ang QR code gamit ang iyong telepono upang awtorisahin ang access.",
@@ -173,9 +189,9 @@
     "sessionFailed": "Nabigong gumawa ng sesyon ng awtorisasyon. Pakisubukan muli.",
     "tokenExchangeFailed": "Nabigo ang pagpapalit ng token. Pakisubukan muli.",
     "tryAgain": "Subukan Muli",
-    "unexpectedError": "Naganap ang hindi inaasahang error. Pakisubukan muli.",
+    "unexpectedError": "May naganap na hindi inaasahang error. Pakisubukan muli.",
     "unsupportedProvider": "Hindi maikokonekta ang provider na ito sa ganitong paraan.",
-    "waiting": "Naghihintay ng awtorisasyon"
+    "waiting": "Naghihintay ng kumpirmasyon"
   },
   "providerSettings": {
     "announcements": {
@@ -188,7 +204,7 @@
       "description": "Mag-download ng mga bagong slide at alisin ang mga binura. Tumatakbo rin tuwing magsisimula ang app.",
       "failed": "Hindi ma-update. Suriin ang koneksyon at kung may mga slide pa ang folder.",
       "label": "Tingnan ang mga Update sa Anunsyo",
-      "updated": "Napapanahon — {{count}} slide"
+      "updated": "Updated na — {{count}} slide"
     },
     "autoDownload": {
       "description": "Gamitin ang provider na ito bilang pinagmulan ng aralin ngayong araw at i-download nang maaga ang mga file",
@@ -219,49 +235,50 @@
     },
     "custom": "Custom",
     "errorAlert": {
-      "providerNotFound": "Hindi nahanap ang provider {{name}}.",
+      "providerNotFound": "Hindi mahanap ang {{name}}. Subukan muli o i-restart ang app.",
       "title": "Error"
     },
-    "header": "Mga Provider ng Nilalaman",
+    "header": "Mga Provider",
     "notSupported": {
-      "message": "Hindi pa sinusuportahan ang authentication ng {{name}}.",
+      "message": "Hindi pa maikokonekta ang {{name}} sa TV na ito.",
       "title": "Hindi Sinusuportahan"
     }
   },
   "schedule": {
     "browse": "Mag-browse ng Nilalaman",
     "cancel": "Kanselahin",
+    "cantConnect": "Hindi makakonekta para i-load ang naka-iskedyul ngayon. Patuloy na susubok ang TV na ito.",
     "defaultLoop": "Default na loop",
     "filesDownloaded": "Na-download ang {{count}} sa {{total}} file",
     "instructions": "I-scan gamit ang iyong telepono, o pumunta sa",
     "instructionsEnd": "at ilagay ang code na ito",
     "itemOf": "item {{current}} sa {{total}}",
-    "lastChecked": "Manifest #{{rev}} · huling sinuri {{minutes}} min ang nakalipas",
+    "lastChecked": "Sinuri ang iskedyul {{minutes}} min ang nakalipas",
     "loading": "Nilo-load ang iskedyul...",
     "loadingSchedule": "Nilo-load ang iyong iskedyul...",
     "nextAt": "susunod: {{title}} sa {{time}}",
     "notReady": "Nagda-download",
-    "nothingScheduled": "Walang naka-iskedyul sa ngayon",
-    "pin": "I-pin ang Playlist",
+    "nothingScheduled": "Walang naka-iskedyul sa ngayon. Magdagdag ng event o default na loop sa kalendaryong ito sa freeplay.church.",
+    "pin": "Ituloy ang Pag-play Nito",
     "readyThrough": "Handa hanggang {{date}}",
     "scheduled": "Naka-iskedyul",
-    "secondary": "Awtomatiko kaming kokonekta kapag natanggap na · mag-e-expire sa loob ng {{time}}",
+    "secondary": "Kokonekta kapag nailagay na ang code · mag-e-expire sa loob ng {{time}}",
     "settings": "Mga Setting",
-    "title": "I-pair ang screen na ito",
-    "unpin": "I-unpin ang Playlist",
+    "title": "I-pair ang screen na ito sa isang kalendaryo",
+    "unpin": "Ibalik ang Iskedyul",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Dina-download ang {{count}} sa {{total}} file"
   },
   "selectMessage": {
-    "header": "Pumili ng Mensahe",
-    "nowPlaying": "PINAPATUGTOG NGAYON"
+    "header": "Pumunta sa Isang Item",
+    "nowPlaying": "NAGPE-PLAY NGAYON"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Bumalik sa iskedyul",
       "changeMessage": "I-pair ang screen na ito sa ibang kalendaryo, o ihinto ang pagsunod sa iskedyul. Aalisin ang mga na-download na file para sa kalendaryong ito.",
-      "changeTitle": "Naka-pair sa {{group}}",
-      "description": "I-play ang naka-iskedyul para sa screen na ito sa freeplay.church, nang walang kailangang pumindot ng Start",
+      "changeTitle": "Sinusunod ng screen na ito ang {{group}}",
+      "description": "I-play ang naka-iskedyul para sa screen na ito sa freeplay.church, nang walang kailangang pumindot ng Simulan",
       "label": "I-pair sa isang kalendaryo",
       "notPaired": "Hindi naka-pair",
       "repair": "I-pair sa ibang kalendaryo",
@@ -273,7 +290,7 @@
       "label": "Mga Download"
     },
     "providers": {
-      "description": "Ikonekta ang mga content provider at piliin ang folder ng mga anunsyo",
+      "description": "Ikonekta ang mga provider at piliin ang folder ng mga anunsyo",
       "label": "Mga Provider"
     },
     "slideTitles": {
@@ -305,7 +322,7 @@
     },
     "keys": {
       "arrows": "Mga Arrow",
-      "back": "Bumalik",
+      "back": "Back",
       "holdOk": "Pindutin nang matagal ang OK",
       "left": "Kaliwa",
       "leftRight": "Kaliwa / Kanan",

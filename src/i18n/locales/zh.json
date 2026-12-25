@@ -10,9 +10,17 @@
     "removeConfirmTitle": "移除 {{name}}？",
     "savedHeading": "已添加的自定义提供商",
     "submit": "添加提供商",
-    "title": "添加自定义内容提供商",
+    "title": "添加自定义提供商",
+    "urlInvalid": "请输入以 https:// 开头的有效 URL",
     "urlLabel": "提供商配置 JSON URL",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "请输入提供商的 JSON URL。"
+  },
+  "cantConnect": {
+    "help": "请检查此电视的互联网连接。如果其他应用正常，可能是 {{name}} 出现故障。请过几分钟再试。",
+    "openDownloads": "打开下载",
+    "title": "无法连接到 {{name}}",
+    "tryAgain": "重试"
   },
   "common": {
     "cancel": "取消",
@@ -20,7 +28,7 @@
     "connected": "已连接",
     "off": "关",
     "on": "开",
-    "version": "版本"
+    "version": "版本 {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "你的 {{name}} 连接已过期",
@@ -34,7 +42,7 @@
     "noContent": "没有可用内容",
     "pairAgain": "重新配对",
     "pickAnnouncements": "选择公告文件夹",
-    "tryDifferentFolder": "尝试其他文件夹"
+    "tryDifferentFolder": "此文件夹为空。按返回键选择其他文件夹。"
   },
   "downloads": {
     "delete": "删除",
@@ -43,6 +51,12 @@
     "header": "下载",
     "holdToDelete": "长按 OK 删除",
     "noDownloads": "暂无下载"
+  },
+  "incompleteDownload": {
+    "playAnyway": "仍然播放",
+    "retry": "重新下载",
+    "summary_one": "{{count}} 个文件未能下载（共 {{total}} 个）。该文件仅在此电视联网时才能播放。",
+    "summary_other": "{{count}} 个文件未能下载（共 {{total}} 个）。这些文件仅在此电视联网时才能播放。"
   },
   "menu": {
     "back": "返回"
@@ -53,6 +67,7 @@
     "loadingVideo": "正在加载视频...",
     "playbackFailed": "播放失败",
     "playbackFailedSub": "按返回键返回",
+    "reconnecting": "正在重新连接...",
     "skippingNext": "正在跳到下一项...",
     "videoFailed": "视频加载失败"
   },
@@ -64,17 +79,18 @@
     "settings": "设置"
   },
   "offline": {
-    "canPlayDownloaded": "您仍然可以播放预先下载的课程。",
-    "notDownloaded": "很遗憾,该课程尚未下载以供离线播放。请检查您的连接并重试。",
-    "start": "开始",
+    "canPlayDownloaded": "您仍然可以播放预先下载的内容。",
+    "notDownloaded": "尚未下载任何可离线播放的内容。请检查您的连接并重试。",
+    "start": "播放已下载的内容",
     "subtitle": "目前无法访问互联网",
-    "title": "离线:"
+    "title": "您已离线"
   },
   "planDownload": {
     "downloadingItem": "正在下载第{{current}}项,共{{total}}项",
     "fallbackName": "崇拜计划",
     "loadFailed": "无法加载计划。",
     "loadFailedSub": "请确保为此计划类型安排了计划。",
+    "showingSaved": "无法检查是否有更新的计划。当前显示的是保存在此电视上的计划。",
     "startPlan": "开始计划",
     "tryAgain": "重试"
   },
@@ -87,7 +103,7 @@
     "regenerate": "生成新代码",
     "secondary": "接受后我们将自动连接",
     "tryAgain": "重试",
-    "waiting": "等待连接"
+    "waiting": "等待确认"
   },
   "privacyPolicy": {
     "header": "隐私政策",
@@ -113,7 +129,7 @@
     "secondary": "请查看手机以确认",
     "tryAgain": "重试",
     "unexpectedError": "发生意外错误。请重试。",
-    "waiting": "等待授权"
+    "waiting": "等待确认"
   },
   "providerDiscovery": {
     "apiHint": "在 FreeShow 中，开启 设置 > 连接 > WebSocket/REST，并允许 FreeShow 通过计算机的防火墙。",
@@ -158,7 +174,7 @@
     "connected": "已连接!",
     "connecting": "正在连接...",
     "exchangeFailed": "无法用授权代码交换令牌。",
-    "expiresIn": "会话将在{{minutes}}分钟后过期",
+    "expiresIn": "代码将在 {{minutes}} 分钟后过期",
     "fallbackProvider": "提供商",
     "initializing": "正在初始化身份验证...",
     "instructionsLine1": "使用手机扫描二维码以授权访问。",
@@ -175,7 +191,7 @@
     "tryAgain": "重试",
     "unexpectedError": "发生意外错误。请重试。",
     "unsupportedProvider": "无法以此方式连接该提供商。",
-    "waiting": "等待授权"
+    "waiting": "等待确认"
   },
   "providerSettings": {
     "announcements": {
@@ -219,48 +235,49 @@
     },
     "custom": "自定义",
     "errorAlert": {
-      "providerNotFound": "未找到提供商{{name}}。",
+      "providerNotFound": "找不到 {{name}}。请重试或重启应用。",
       "title": "错误"
     },
-    "header": "内容提供商",
+    "header": "提供商",
     "notSupported": {
-      "message": "尚不支持{{name}}身份验证。",
+      "message": "目前还无法在此电视上连接 {{name}}。",
       "title": "不支持"
     }
   },
   "schedule": {
     "browse": "浏览内容",
     "cancel": "取消",
+    "cantConnect": "无法连接以加载当前安排的内容。此电视会继续尝试。",
     "defaultLoop": "默认循环",
     "filesDownloaded": "已下载 {{count}}/{{total}} 个文件",
     "instructions": "用手机扫描，或访问",
     "instructionsEnd": "并输入此代码",
     "itemOf": "第 {{current}} 项，共 {{total}} 项",
-    "lastChecked": "清单 #{{rev}} · 上次检查于 {{minutes}} 分钟前",
+    "lastChecked": "{{minutes}} 分钟前检查过日程",
     "loading": "正在加载日程...",
     "loadingSchedule": "正在加载您的日程...",
     "nextAt": "下一个：{{title}}，{{time}}",
     "notReady": "正在下载",
-    "nothingScheduled": "目前没有安排任何内容",
-    "pin": "固定此播放列表",
+    "nothingScheduled": "目前没有安排任何内容。请在 freeplay.church 为此日历添加活动或默认循环。",
+    "pin": "继续播放此内容",
     "readyThrough": "已就绪至 {{date}}",
     "scheduled": "已安排",
-    "secondary": "接受后我们将自动连接 · {{time}} 后过期",
+    "secondary": "输入代码后立即连接 · {{time}} 后过期",
     "settings": "设置",
-    "title": "配对此屏幕",
-    "unpin": "取消固定播放列表",
+    "title": "将此屏幕与日历配对",
+    "unpin": "恢复日程",
     "url": "freeplay.church/pair",
     "waitingForFiles": "正在下载 {{count}}/{{total}} 个文件"
   },
   "selectMessage": {
-    "header": "选择消息",
+    "header": "跳转到项目",
     "nowPlaying": "正在播放"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "返回日程",
       "changeMessage": "将此屏幕与其他日历配对，或停止跟随日程。此日历的已下载文件将被删除。",
-      "changeTitle": "已与 {{group}} 配对",
+      "changeTitle": "此屏幕跟随 {{group}}",
       "description": "无需任何人按下开始，即可播放 freeplay.church 上为此屏幕安排的内容",
       "label": "与日历配对",
       "notPaired": "未配对",
@@ -273,7 +290,7 @@
       "label": "下载"
     },
     "providers": {
-      "description": "连接内容提供商并选择公告文件夹",
+      "description": "连接提供商并选择公告文件夹",
       "label": "提供商"
     },
     "slideTitles": {
@@ -324,7 +341,7 @@
     },
     "providers": {
       "connect": "连接或设置",
-      "navigate": "选择提供方",
+      "navigate": "选择提供商",
       "sidebar": "打开侧边栏",
       "title": "入门"
     },

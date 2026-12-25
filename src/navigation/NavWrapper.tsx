@@ -2,6 +2,7 @@ import { DimensionHelper } from "../helpers/DimensionHelper";
 import {
   Animated,
   Easing,
+  I18nManager,
   Text,
   View,
   findNodeHandle,
@@ -96,13 +97,16 @@ export const NavWrapper = (props: Props) => {
     const keyCode = evt && (evt.keyCode || evt.which);
     const isRight = eventType === "right" || keyCode === 22;
     const isLeft = eventType === "left" || keyCode === 21;
+    // Right-to-left devices mirror the layout, which puts the sidebar on the right
+    const awayFromSidebar = I18nManager.isRTL ? isLeft : isRight;
+    const towardSidebar = I18nManager.isRTL ? isRight : isLeft;
 
-    if (isRight && props.sidebarExpanded) {
+    if (awayFromSidebar && props.sidebarExpanded) {
       props.sidebarState(false);
     }
-    // Only force-open on LEFT when the sidebar is completely unmounted (full-screen mode like planDownload);
+    // Only force-open on LEFT (RIGHT when mirrored) when the sidebar is completely unmounted (full-screen mode like planDownload);
     // otherwise let Android TV's focus move naturally across grid columns and expand via NavItem.onFocus.
-    if (isLeft && sidebarHidden) {
+    if (towardSidebar && sidebarHidden) {
       props.sidebarState(true);
     }
   };

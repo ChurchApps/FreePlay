@@ -11,8 +11,10 @@
     "savedHeading": "Added Custom Providers",
     "submit": "Add Provider",
     "title": "Add a Custom Provider",
+    "urlInvalid": "Enter a valid URL that starts with https://",
     "urlLabel": "Provider Config JSON URL",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Enter the provider's JSON URL."
   },
   "cantConnect": {
     "help": "Check this TV's internet connection. If other apps work, {{name}} may be down. Try again in a few minutes.",

@@ -10,9 +10,17 @@
     "removeConfirmTitle": "Odebrat {{name}}?",
     "savedHeading": "Přidaní vlastní poskytovatelé",
     "submit": "Přidat poskytovatele",
-    "title": "Přidat vlastního poskytovatele obsahu",
+    "title": "Přidat vlastního poskytovatele",
+    "urlInvalid": "Zadejte platnou adresu URL, která začíná https://",
     "urlLabel": "URL konfiguračního souboru JSON poskytovatele",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Zadejte adresu URL souboru JSON poskytovatele."
+  },
+  "cantConnect": {
+    "help": "Zkontrolujte připojení této televize k internetu. Pokud jiné aplikace fungují, může mít {{name}} výpadek. Zkuste to znovu za pár minut.",
+    "openDownloads": "Otevřít stažené soubory",
+    "title": "Nelze se připojit k {{name}}",
+    "tryAgain": "Zkusit znovu"
   },
   "common": {
     "cancel": "Zrušit",
@@ -20,7 +28,7 @@
     "connected": "Připojeno",
     "off": "Vypnuto",
     "on": "Zapnuto",
-    "version": "Verze: {{version}}"
+    "version": "Verze {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Vaše připojení k {{name}} vypršelo",
@@ -34,7 +42,7 @@
     "noContent": "Není k dispozici žádný obsah",
     "pairAgain": "Spárovat znovu",
     "pickAnnouncements": "Vyberte složku oznámení",
-    "tryDifferentFolder": "Zkuste jinou složku"
+    "tryDifferentFolder": "Tato složka je prázdná. Stiskněte Zpět a vyberte jinou."
   },
   "downloads": {
     "delete": "Smazat",
@@ -43,6 +51,12 @@
     "header": "Stažené soubory",
     "holdToDelete": "Podržením OK smažete",
     "noDownloads": "Zatím žádné stažené soubory"
+  },
+  "incompleteDownload": {
+    "playAnyway": "Přesto přehrát",
+    "retry": "Stáhnout znovu",
+    "summary_one": "{{count}} z {{total}} souborů se nestáhl. Přehraje se, jen když bude tato televize online.",
+    "summary_other": "Nestažené soubory: {{count}} z {{total}}. Přehrají se, jen když bude tato televize online."
   },
   "menu": {
     "back": "Zpět"
@@ -53,6 +67,7 @@
     "loadingVideo": "Načítání videa...",
     "playbackFailed": "Přehrávání selhalo",
     "playbackFailedSub": "Stiskněte zpět pro návrat",
+    "reconnecting": "Opětovné připojování...",
     "skippingNext": "Přeskakování na další položku...",
     "videoFailed": "Video se nepodařilo načíst"
   },
@@ -64,17 +79,18 @@
     "settings": "Nastavení"
   },
   "offline": {
-    "canPlayDownloaded": "Stále můžete přehrát lekci, která byla stažena předem.",
-    "notDownloaded": "Lekce bohužel ještě nebyla stažena pro offline přehrávání. Zkontrolujte připojení a zkuste to znovu.",
-    "start": "Spustit",
+    "canPlayDownloaded": "Stále můžete přehrát to, co bylo staženo předem.",
+    "notDownloaded": "Pro offline přehrávání zatím není nic staženo. Zkontrolujte připojení a zkuste to znovu.",
+    "start": "Přehrát stažený obsah",
     "subtitle": "Přístup k internetu není v současné době k dispozici",
-    "title": "Offline:"
+    "title": "Jste offline"
   },
   "planDownload": {
     "downloadingItem": "Stahování položky {{current}} z {{total}}",
     "fallbackName": "Plán bohoslužby",
     "loadFailed": "Plán se nepodařilo načíst.",
     "loadFailedSub": "Ujistěte se, že je pro tento typ plánu naplánován plán.",
+    "showingSaved": "Nepodařilo se ověřit, zda existuje novější plán. Toto je plán uložený v této televizi.",
     "startPlan": "Spustit plán",
     "tryAgain": "Zkusit znovu"
   },
@@ -87,7 +103,7 @@
     "regenerate": "Vygenerovat Nový Kód",
     "secondary": "Po přijetí se automaticky připojíme",
     "tryAgain": "Zkusit znovu",
-    "waiting": "Čekání na připojení"
+    "waiting": "Čekání na potvrzení"
   },
   "privacyPolicy": {
     "header": "Zásady ochrany osobních údajů",
@@ -101,7 +117,7 @@
     "connectTo": "Připojit k {{name}}",
     "connected": "Připojeno!",
     "enterCode": "Zadejte tento kód:",
-    "expiresIn": "Kód vyprší za {{minutes}} minut",
+    "expiresIn": "Kód vyprší za {{minutes}} min",
     "fallbackProvider": "Poskytovatel",
     "initFailed": "Nepodařilo se inicializovat ověření. Zkuste to znovu.",
     "initializing": "Inicializace ověření...",
@@ -113,7 +129,7 @@
     "secondary": "Zkontrolujte telefon pro potvrzení",
     "tryAgain": "Zkusit znovu",
     "unexpectedError": "Došlo k neočekávané chybě. Zkuste to znovu.",
-    "waiting": "Čekání na autorizaci"
+    "waiting": "Čekání na potvrzení"
   },
   "providerDiscovery": {
     "apiHint": "Ve FreeShow zapněte Nastavení > Připojení > WebSocket/REST a povolte FreeShow ve firewallu počítače.",
@@ -158,7 +174,7 @@
     "connected": "Připojeno!",
     "connecting": "Připojování...",
     "exchangeFailed": "Nepodařilo se vyměnit autorizační kód za tokeny.",
-    "expiresIn": "Relace vyprší za {{minutes}} minut",
+    "expiresIn": "Kód vyprší za {{minutes}} min",
     "fallbackProvider": "Poskytovatel",
     "initializing": "Inicializace ověření...",
     "instructionsLine1": "Naskenujte QR kód telefonem pro autorizaci přístupu.",
@@ -175,7 +191,7 @@
     "tryAgain": "Zkusit znovu",
     "unexpectedError": "Došlo k neočekávané chybě. Zkuste to znovu.",
     "unsupportedProvider": "Tohoto poskytovatele nelze tímto způsobem připojit.",
-    "waiting": "Čekání na autorizaci"
+    "waiting": "Čekání na potvrzení"
   },
   "providerSettings": {
     "announcements": {
@@ -219,48 +235,49 @@
     },
     "custom": "Vlastní",
     "errorAlert": {
-      "providerNotFound": "Poskytovatel {{name}} nebyl nalezen.",
+      "providerNotFound": "Poskytovatel {{name}} nebyl nalezen. Zkuste to znovu nebo restartujte aplikaci.",
       "title": "Chyba"
     },
-    "header": "Poskytovatelé obsahu",
+    "header": "Poskytovatelé",
     "notSupported": {
-      "message": "Ověření {{name}} ještě není podporováno.",
+      "message": "{{name}} zatím nelze na této televizi připojit.",
       "title": "Nepodporováno"
     }
   },
   "schedule": {
     "browse": "Procházet obsah",
     "cancel": "Zrušit",
+    "cantConnect": "Nelze se připojit a načíst, co je teď naplánováno. Televize to bude zkoušet dál.",
     "defaultLoop": "Výchozí smyčka",
     "filesDownloaded": "Staženo {{count}} z {{total}} souborů",
     "instructions": "Naskenujte telefonem nebo přejděte na",
     "instructionsEnd": "a zadejte tento kód",
     "itemOf": "položka {{current}} z {{total}}",
-    "lastChecked": "Manifest #{{rev}} · naposledy zkontrolováno před {{minutes}} min",
+    "lastChecked": "Rozvrh zkontrolován před {{minutes}} min",
     "loading": "Načítání rozvrhu...",
     "loadingSchedule": "Načítání vašeho rozvrhu...",
     "nextAt": "další: {{title}} v {{time}}",
     "notReady": "Stahování",
-    "nothingScheduled": "Momentálně není nic naplánováno",
-    "pin": "Připnout tento playlist",
+    "nothingScheduled": "Momentálně není nic naplánováno. Přidejte do tohoto kalendáře událost nebo výchozí smyčku na freeplay.church.",
+    "pin": "Přehrávat dál toto",
     "readyThrough": "Připraveno do {{date}}",
     "scheduled": "Naplánováno",
-    "secondary": "Po přijetí se automaticky připojíme · vyprší za {{time}}",
+    "secondary": "Připojí se hned po zadání kódu · vyprší za {{time}}",
     "settings": "Nastavení",
-    "title": "Spárovat tuto obrazovku",
-    "unpin": "Odepnout playlist",
+    "title": "Spárujte tuto obrazovku s kalendářem",
+    "unpin": "Zpět k rozvrhu",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Stahování {{count}} z {{total}} souborů"
   },
   "selectMessage": {
-    "header": "Vyberte zprávu",
+    "header": "Přejít na položku",
     "nowPlaying": "PRÁVĚ HRAJE"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Zpět na rozvrh",
       "changeMessage": "Spárujte tuto obrazovku s jiným kalendářem nebo přestaňte sledovat rozvrh. Stažené soubory pro tento kalendář budou odstraněny.",
-      "changeTitle": "Spárováno s {{group}}",
+      "changeTitle": "Tato obrazovka přehrává: {{group}}",
       "description": "Přehrávat to, co je pro tuto obrazovku naplánováno na freeplay.church, aniž by kdokoli musel stisknout Spustit",
       "label": "Spárovat s kalendářem",
       "notPaired": "Nespárováno",
@@ -273,7 +290,7 @@
       "label": "Stažené soubory"
     },
     "providers": {
-      "description": "Připojte poskytovatele obsahu a vyberte složku oznámení",
+      "description": "Připojte poskytovatele a vyberte složku oznámení",
       "label": "Poskytovatelé"
     },
     "slideTitles": {

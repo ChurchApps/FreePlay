@@ -10,9 +10,17 @@
     "removeConfirmTitle": "Ta bort {{name}}?",
     "savedHeading": "Tillagda anpassade leverantörer",
     "submit": "Lägg till leverantör",
-    "title": "Lägg till en anpassad innehållsleverantör",
+    "title": "Lägg till en anpassad leverantör",
+    "urlInvalid": "Ange en giltig URL som börjar med https://",
     "urlLabel": "URL till leverantörens JSON-konfiguration",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Ange leverantörens JSON-URL."
+  },
+  "cantConnect": {
+    "help": "Kontrollera tv:ns internetanslutning. Om andra appar fungerar kan {{name}} ligga nere. Försök igen om några minuter.",
+    "openDownloads": "Öppna nedladdningar",
+    "title": "Det går inte att ansluta till {{name}}",
+    "tryAgain": "Försök igen"
   },
   "common": {
     "cancel": "Avbryt",
@@ -20,7 +28,7 @@
     "connected": "Ansluten",
     "off": "Av",
     "on": "På",
-    "version": "Version: {{version}}"
+    "version": "Version {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Din anslutning till {{name}} har gått ut",
@@ -33,8 +41,8 @@
     "loadingContent": "Laddar innehåll...",
     "noContent": "Inget innehåll tillgängligt",
     "pairAgain": "Parkoppla igen",
-    "pickAnnouncements": "Välj Mappen för Meddelanden",
-    "tryDifferentFolder": "Prova en annan mapp"
+    "pickAnnouncements": "Välj mappen för meddelanden",
+    "tryDifferentFolder": "Mappen är tom. Tryck på Tillbaka för att välja en annan."
   },
   "downloads": {
     "delete": "Ta bort",
@@ -44,6 +52,12 @@
     "holdToDelete": "Håll ned OK för att ta bort",
     "noDownloads": "Inga nedladdningar än"
   },
+  "incompleteDownload": {
+    "playAnyway": "Spela ändå",
+    "retry": "Ladda ner igen",
+    "summary_one": "{{count}} av {{total}} filer laddades inte ner. Den spelas bara när tv:n är online.",
+    "summary_other": "{{count}} av {{total}} filer laddades inte ner. De spelas bara när tv:n är online."
+  },
   "menu": {
     "back": "Tillbaka"
   },
@@ -52,29 +66,31 @@
     "loadingImage": "Laddar bild...",
     "loadingVideo": "Laddar video...",
     "playbackFailed": "Uppspelning misslyckades",
-    "playbackFailedSub": "Tryck tillbaka för att återgå",
+    "playbackFailedSub": "Tryck på Tillbaka för att återgå",
+    "reconnecting": "Återansluter...",
     "skippingNext": "Hoppar till nästa objekt...",
     "videoFailed": "Videon kunde inte laddas"
   },
   "nav": {
     "announcements": "Meddelanden",
     "browse": "Bläddra",
-    "nowPlaying": "Spelas Nu",
-    "plan": "Dagens Plan",
+    "nowPlaying": "Spelas nu",
+    "plan": "Dagens plan",
     "settings": "Inställningar"
   },
   "offline": {
-    "canPlayDownloaded": "Du kan fortfarande spela upp lektionen som laddades ner i förväg.",
-    "notDownloaded": "Tyvärr har lektionen inte laddats ner för offline-uppspelning än. Kontrollera din anslutning och försök igen.",
-    "start": "Starta",
+    "canPlayDownloaded": "Du kan fortfarande spela det som laddats ner i förväg.",
+    "notDownloaded": "Inget har laddats ner för offlineuppspelning än. Kontrollera din anslutning och försök igen.",
+    "start": "Spela nedladdat innehåll",
     "subtitle": "Internetåtkomst är för närvarande inte tillgänglig",
-    "title": "Offline:"
+    "title": "Du är offline"
   },
   "planDownload": {
     "downloadingItem": "Laddar ner objekt {{current}} av {{total}}",
     "fallbackName": "Gudstjänstplan",
     "loadFailed": "Planen kunde inte laddas.",
     "loadFailedSub": "Se till att en plan är schemalagd för denna plantyp.",
+    "showingSaved": "Det gick inte att söka efter en nyare plan. Det här är den som är sparad på tv:n.",
     "startPlan": "Starta plan",
     "tryAgain": "Försök igen"
   },
@@ -84,10 +100,10 @@
     "generating": "Genererar parkopplingskod...",
     "instructions": "Ange den här koden i avsnittet Plantyp i B1Admin",
     "loadingPlan": "Laddar din plan...",
-    "regenerate": "Generera Ny Kod",
+    "regenerate": "Generera ny kod",
     "secondary": "Vi ansluter automatiskt när det har accepterats",
     "tryAgain": "Försök igen",
-    "waiting": "Väntar på anslutning"
+    "waiting": "Väntar på bekräftelse"
   },
   "privacyPolicy": {
     "header": "Integritetspolicy",
@@ -109,11 +125,11 @@
     "instructionsLine2": "och ange koden nedan",
     "loadingContent": "Laddar ditt innehåll...",
     "providerNotFound": "Leverantör hittades inte.",
-    "regenerate": "Generera Ny Kod",
+    "regenerate": "Generera ny kod",
     "secondary": "Kontrollera din telefon för att bekräfta",
     "tryAgain": "Försök igen",
     "unexpectedError": "Ett oväntat fel uppstod. Försök igen.",
-    "waiting": "Väntar på auktorisering"
+    "waiting": "Väntar på bekräftelse"
   },
   "providerDiscovery": {
     "apiHint": "I FreeShow, aktivera Inställningar > Anslutning > WebSocket/REST och tillåt FreeShow genom datorns brandvägg.",
@@ -121,7 +137,7 @@
     "header": "Hitta {{name}}",
     "noneFound": "Inga FreeShow-datorer hittades.",
     "notSupported": "Den här leverantören stöder inte nätverkssökning.",
-    "rescan": "Sök Igen",
+    "rescan": "Sök igen",
     "scanFailed": "Det gick inte att skanna nätverket. Försök igen.",
     "scanning": "Letar efter FreeShow i ditt nätverk…",
     "scanningHint": "Se till att FreeShow körs på en dator i det här nätverket."
@@ -158,7 +174,7 @@
     "connected": "Ansluten!",
     "connecting": "Ansluter...",
     "exchangeFailed": "Det gick inte att byta auktoriseringskod mot tokens.",
-    "expiresIn": "Sessionen går ut om {{minutes}} minuter",
+    "expiresIn": "Koden går ut om {{minutes}} min",
     "fallbackProvider": "Leverantör",
     "initializing": "Initierar autentisering...",
     "instructionsLine1": "Skanna QR-koden med din telefon för att auktorisera åtkomst.",
@@ -175,32 +191,32 @@
     "tryAgain": "Försök igen",
     "unexpectedError": "Ett oväntat fel uppstod. Försök igen.",
     "unsupportedProvider": "Den här leverantören kan inte anslutas på det här sättet.",
-    "waiting": "Väntar på auktorisering"
+    "waiting": "Väntar på bekräftelse"
   },
   "providerSettings": {
     "announcements": {
       "description": "Välj en mapp från den här leverantören som ska spelas i loop från menyn Meddelanden",
-      "label": "Använd för Meddelanden",
+      "label": "Använd för meddelanden",
       "selected": "Spelar \"{{folder}}\" i loop — {{count}} bilder nedladdade"
     },
     "announcementsUpdate": {
       "checking": "Kontrollerar…",
       "description": "Laddar ned nya bilder och tar bort raderade. Körs även varje gång appen startar.",
       "failed": "Det gick inte att uppdatera. Kontrollera anslutningen och att mappen fortfarande innehåller bilder.",
-      "label": "Sök efter Uppdateringar av Meddelanden",
+      "label": "Sök efter uppdateringar av meddelanden",
       "updated": "Uppdaterad — {{count}} bilder"
     },
     "autoDownload": {
       "description": "Använd denna leverantör som källa för dagens lektion och förhandsladda filer",
-      "label": "Ladda Ner Dagens Lektion Automatiskt"
+      "label": "Ladda ner dagens lektion automatiskt"
     },
-    "disconnect": "Koppla Från",
+    "disconnect": "Koppla från",
     "disconnectConfirmMessage": "Den här tv:n slutar visa innehållet därifrån, inklusive meddelanden, tills du ansluter igen.",
     "disconnectConfirmTitle": "Koppla från {{name}}?",
     "header": "Leverantörsinställningar",
     "library": {
       "description": "Visa denna leverantörs innehållsbibliotek i menyn",
-      "label": "Bläddra i Biblioteket"
+      "label": "Bläddra i biblioteket"
     },
     "removeCustom": "Ta bort anpassad leverantör",
     "updateCustom": {
@@ -219,48 +235,49 @@
     },
     "custom": "Anpassad",
     "errorAlert": {
-      "providerNotFound": "Leverantör {{name}} hittades inte.",
+      "providerNotFound": "{{name}} hittades inte. Försök igen eller starta om appen.",
       "title": "Fel"
     },
-    "header": "Innehållsleverantörer",
+    "header": "Leverantörer",
     "notSupported": {
-      "message": "{{name}}-autentisering stöds inte ännu.",
+      "message": "{{name}} kan inte anslutas på den här tv:n än.",
       "title": "Stöds inte"
     }
   },
   "schedule": {
     "browse": "Bläddra i innehåll",
     "cancel": "Avbryt",
+    "cantConnect": "Kan inte ansluta för att läsa in det som är schemalagt just nu. Tv:n fortsätter att försöka.",
     "defaultLoop": "Standardslinga",
     "filesDownloaded": "{{count}} av {{total}} filer nedladdade",
     "instructions": "Skanna med din telefon, eller gå till",
     "instructionsEnd": "och ange den här koden",
     "itemOf": "objekt {{current}} av {{total}}",
-    "lastChecked": "Manifest #{{rev}} · senast kontrollerad för {{minutes}} min sedan",
+    "lastChecked": "Schemat kontrollerades för {{minutes}} min sedan",
     "loading": "Laddar schema...",
     "loadingSchedule": "Laddar ditt schema...",
     "nextAt": "nästa: {{title}} kl. {{time}}",
     "notReady": "Laddar ner",
-    "nothingScheduled": "Inget är schemalagt just nu",
-    "pin": "Fäst spellistan",
+    "nothingScheduled": "Inget är schemalagt just nu. Lägg till en händelse eller en standardslinga i kalendern på freeplay.church.",
+    "pin": "Fortsätt spela detta",
     "readyThrough": "Klar till och med {{date}}",
     "scheduled": "Schemalagd",
-    "secondary": "Vi ansluter automatiskt när det har accepterats · går ut om {{time}}",
+    "secondary": "Ansluter så snart koden har angetts · går ut om {{time}}",
     "settings": "Inställningar",
-    "title": "Parkoppla den här skärmen",
-    "unpin": "Lossa spellistan",
+    "title": "Parkoppla skärmen med en kalender",
+    "unpin": "Återuppta schemat",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Laddar ner {{count}} av {{total}} filer"
   },
   "selectMessage": {
-    "header": "Välj ett meddelande",
+    "header": "Gå till ett objekt",
     "nowPlaying": "SPELAS NU"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Tillbaka till schemat",
       "changeMessage": "Parkoppla den här skärmen med en annan kalender, eller sluta följa ett schema. Nedladdade filer för den här kalendern tas bort.",
-      "changeTitle": "Parkopplad med {{group}}",
+      "changeTitle": "Den här skärmen följer {{group}}",
       "description": "Spela upp det som är schemalagt för den här skärmen på freeplay.church, utan att någon behöver trycka på Start",
       "label": "Parkoppla med en kalender",
       "notPaired": "Inte parkopplad",
@@ -273,16 +290,16 @@
       "label": "Nedladdningar"
     },
     "providers": {
-      "description": "Anslut innehållsleverantörer och välj mappen för meddelanden",
+      "description": "Anslut leverantörer och välj mappen för meddelanden",
       "label": "Leverantörer"
     },
     "slideTitles": {
       "description": "Visa titeln en kort stund när en ny bild eller video läses in",
-      "label": "Visa Bildtitlar"
+      "label": "Visa bildtitlar"
     },
     "tutorials": {
       "description": "Visa tips för fjärrkontrollen igen när du öppnar varje avsnitt",
-      "label": "Återställ Guider",
+      "label": "Återställ guider",
       "resetDone": "Återställt"
     }
   },
@@ -290,18 +307,18 @@
     "connecting": "Ansluter..."
   },
   "tutorial": {
-    "badge": "Första tips",
+    "badge": "Nybörjartips",
     "contentBrowser": {
       "back": "Tillbaka eller öppna menyn",
       "navigate": "Bläddra i mappar",
       "open": "Öppna eller spela upp",
-      "title": "Bläddra i Innehåll"
+      "title": "Bläddra i innehåll"
     },
     "downloads": {
       "back": "Tillbaka till inställningar",
       "delete": "Ta bort objekt",
       "play": "Spela upp offline",
-      "title": "Sparade Nedladdningar"
+      "title": "Sparade nedladdningar"
     },
     "keys": {
       "arrows": "Pilar",
@@ -326,14 +343,14 @@
       "connect": "Anslut eller inställningar",
       "navigate": "Välj en leverantör",
       "sidebar": "Öppna sidofältet",
-      "title": "Kom Igång"
+      "title": "Kom igång"
     },
     "scheduledPlayer": {
       "allItems": "Alla objekt",
       "menu": "Schemameny",
       "playPause": "Spela / Pausa",
       "prevNext": "Föregående / Nästa",
-      "title": "Schemalagd Uppspelning"
+      "title": "Schemalagd uppspelning"
     }
   }
 }

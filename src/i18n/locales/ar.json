@@ -10,9 +10,17 @@
     "removeConfirmTitle": "إزالة {{name}}؟",
     "savedHeading": "المزودون المخصصون المضافون",
     "submit": "إضافة مزود",
-    "title": "إضافة مزود محتوى مخصص",
+    "title": "إضافة مزود مخصص",
+    "urlInvalid": "أدخل عنوان URL صالحًا يبدأ بـ https://",
     "urlLabel": "عنوان URL لملف إعدادات المزود بصيغة JSON",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "أدخل عنوان URL لملف JSON الخاص بالمزود."
+  },
+  "cantConnect": {
+    "help": "تحقق من اتصال هذا التلفاز بالإنترنت. إذا كانت التطبيقات الأخرى تعمل، فقد يكون {{name}} متوقفًا. حاول مرة أخرى بعد بضع دقائق.",
+    "openDownloads": "فتح التنزيلات",
+    "title": "تعذر الاتصال بـ {{name}}",
+    "tryAgain": "حاول مرة أخرى"
   },
   "common": {
     "cancel": "إلغاء",
@@ -20,7 +28,7 @@
     "connected": "متصل",
     "off": "إيقاف",
     "on": "تشغيل",
-    "version": "الإصدار"
+    "version": "الإصدار {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "انتهت صلاحية اتصالك بـ {{name}}",
@@ -34,7 +42,7 @@
     "noContent": "لا يوجد محتوى متاح",
     "pairAgain": "إعادة الإقران",
     "pickAnnouncements": "اختر مجلد الإعلانات",
-    "tryDifferentFolder": "جرب مجلد مختلف"
+    "tryDifferentFolder": "هذا المجلد فارغ. اضغط على زر الرجوع لاختيار مجلد آخر."
   },
   "downloads": {
     "delete": "حذف",
@@ -43,6 +51,12 @@
     "header": "التنزيلات",
     "holdToDelete": "اضغط مطولاً على OK للحذف",
     "noDownloads": "لا توجد تنزيلات بعد"
+  },
+  "incompleteDownload": {
+    "playAnyway": "تشغيل على أي حال",
+    "retry": "إعادة التنزيل",
+    "summary_one": "لم يتم تنزيل {{count}} من {{total}} من الملفات. لن يعمل إلا عندما يكون هذا التلفاز متصلًا بالإنترنت.",
+    "summary_other": "الملفات التي لم يتم تنزيلها: {{count}} من {{total}}. لن تعمل إلا عندما يكون هذا التلفاز متصلًا بالإنترنت."
   },
   "menu": {
     "back": "رجوع"
@@ -53,6 +67,7 @@
     "loadingVideo": "جاري تحميل الفيديو...",
     "playbackFailed": "فشل التشغيل",
     "playbackFailedSub": "اضغط رجوع للعودة",
+    "reconnecting": "جارٍ إعادة الاتصال...",
     "skippingNext": "جاري التخطي إلى العنصر التالي...",
     "videoFailed": "فشل تحميل الفيديو"
   },
@@ -64,17 +79,18 @@
     "settings": "الإعدادات"
   },
   "offline": {
-    "canPlayDownloaded": "لا يزال بإمكانك تشغيل الدرس الذي تم تنزيله مسبقاً.",
-    "notDownloaded": "لسوء الحظ لم يتم تنزيل الدرس للتشغيل دون اتصال بعد. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
-    "start": "ابدأ",
+    "canPlayDownloaded": "لا يزال بإمكانك تشغيل ما تم تنزيله مسبقًا.",
+    "notDownloaded": "لم يتم تنزيل أي شيء للتشغيل دون اتصال بعد. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+    "start": "تشغيل المحتوى المنزّل",
     "subtitle": "الوصول إلى الإنترنت غير متاح حالياً",
-    "title": "غير متصل:"
+    "title": "أنت غير متصل بالإنترنت"
   },
   "planDownload": {
     "downloadingItem": "جاري تنزيل العنصر {{current}} من {{total}}",
-    "fallbackName": "خطة الخدمة",
+    "fallbackName": "خطة العبادة",
     "loadFailed": "تعذر تحميل الخطة.",
     "loadFailedSub": "تأكد من جدولة خطة لنوع الخطة هذا.",
+    "showingSaved": "تعذر التحقق من وجود خطة أحدث. هذه هي الخطة المحفوظة على هذا التلفاز.",
     "startPlan": "ابدأ الخطة",
     "tryAgain": "حاول مرة أخرى"
   },
@@ -87,7 +103,7 @@
     "regenerate": "إنشاء رمز جديد",
     "secondary": "سنتصل تلقائيًا بمجرد القبول",
     "tryAgain": "حاول مرة أخرى",
-    "waiting": "في انتظار الاتصال"
+    "waiting": "في انتظار التأكيد"
   },
   "privacyPolicy": {
     "header": "سياسة الخصوصية",
@@ -101,19 +117,19 @@
     "connectTo": "الاتصال بـ {{name}}",
     "connected": "متصل!",
     "enterCode": "أدخل هذا الرمز:",
-    "expiresIn": "تنتهي صلاحية الرمز خلال {{minutes}} دقيقة",
-    "fallbackProvider": "الموفر",
+    "expiresIn": "تنتهي صلاحية الرمز خلال {{minutes}} د",
+    "fallbackProvider": "المزود",
     "initFailed": "فشل في تهيئة المصادقة. يرجى المحاولة مرة أخرى.",
     "initializing": "جاري تهيئة المصادقة...",
     "instructions": "امسح رمز QR بهاتفك، أو قم بزيارة",
     "instructionsLine2": "وأدخل الرمز أدناه",
     "loadingContent": "جاري تحميل المحتوى الخاص بك...",
-    "providerNotFound": "الموفر غير موجود.",
+    "providerNotFound": "المزود غير موجود.",
     "regenerate": "إنشاء رمز جديد",
     "secondary": "تحقق من هاتفك للتأكيد",
     "tryAgain": "حاول مرة أخرى",
     "unexpectedError": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
-    "waiting": "في انتظار التفويض"
+    "waiting": "في انتظار التأكيد"
   },
   "providerDiscovery": {
     "apiHint": "في FreeShow، فعّل الإعدادات > الاتصال > WebSocket/REST، واسمح لـ FreeShow عبر جدار الحماية في الكمبيوتر.",
@@ -139,16 +155,16 @@
     "email": "البريد الإلكتروني",
     "emailPlaceholder": "email@example.com",
     "enterCredentials": "أدخل بيانات الاعتماد الخاصة بك للاتصال",
-    "fallbackProvider": "الموفر",
+    "fallbackProvider": "المزود",
     "loadingContent": "جاري تحميل المحتوى الخاص بك...",
     "loggingIn": "جاري تسجيل الدخول...",
     "loginFailed": "فشل تسجيل الدخول. تحقق من بيانات الاعتماد الخاصة بك.",
     "loginTo": "تسجيل الدخول إلى {{name}}",
     "missingCredentials": "يرجى إدخال البريد الإلكتروني وكلمة المرور",
-    "notSupported": "هذا الموفر لا يدعم تسجيل الدخول عبر النموذج",
+    "notSupported": "هذا المزود لا يدعم تسجيل الدخول عبر النموذج",
     "password": "كلمة المرور",
     "passwordPlaceholder": "كلمة المرور",
-    "providerNotFound": "الموفر غير موجود",
+    "providerNotFound": "المزود غير موجود",
     "signIn": "تسجيل الدخول",
     "unexpectedError": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى."
   },
@@ -158,15 +174,15 @@
     "connected": "متصل!",
     "connecting": "جاري الاتصال...",
     "exchangeFailed": "فشل في تبادل رمز التفويض بالرموز المميزة.",
-    "expiresIn": "تنتهي الجلسة خلال {{minutes}} دقيقة",
-    "fallbackProvider": "الموفر",
+    "expiresIn": "تنتهي صلاحية الرمز خلال {{minutes}} د",
+    "fallbackProvider": "المزود",
     "initializing": "جاري تهيئة المصادقة...",
     "instructionsLine1": "امسح رمز QR بهاتفك للسماح بالوصول.",
     "instructionsLine2": "سيتصل تلفازك تلقائياً بمجرد موافقتك.",
     "invalidGrant": "تعذر إكمال التفويض. يرجى المحاولة مرة أخرى.",
     "invalidRequest": "تم رفض طلب تسجيل الدخول. يرجى المحاولة مرة أخرى.",
     "loadingContent": "جاري تحميل المحتوى الخاص بك...",
-    "providerNotFound": "الموفر غير موجود.",
+    "providerNotFound": "المزود غير موجود.",
     "secondary": "تحقق من هاتفك للتأكيد",
     "serverError": "تسجيل الدخول غير متاح مؤقتًا. يرجى المحاولة مرة أخرى لاحقًا.",
     "sessionExpired": "انتهت جلسة التفويض. يرجى المحاولة مرة أخرى.",
@@ -174,21 +190,21 @@
     "tokenExchangeFailed": "فشل تبادل الرموز المميزة. يرجى المحاولة مرة أخرى.",
     "tryAgain": "حاول مرة أخرى",
     "unexpectedError": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
-    "unsupportedProvider": "لا يمكن ربط هذا الموفر بهذه الطريقة.",
-    "waiting": "في انتظار التفويض"
+    "unsupportedProvider": "لا يمكن ربط هذا المزود بهذه الطريقة.",
+    "waiting": "في انتظار التأكيد"
   },
   "providerSettings": {
     "announcements": {
       "description": "اختر مجلدًا من هذا المزود لعرضه بشكل متكرر من قائمة الإعلانات",
       "label": "استخدام للإعلانات",
-      "selected": "يتم عرض \"{{folder}}\" بشكل متكرر — تم تنزيل {{count}} شريحة"
+      "selected": "يتم عرض \"{{folder}}\" بشكل متكرر — الشرائح المنزّلة: {{count}}"
     },
     "announcementsUpdate": {
       "checking": "جارٍ التحقق…",
       "description": "تنزيل الشرائح الجديدة وإزالة الشرائح المحذوفة. يتم ذلك أيضًا في كل مرة يبدأ فيها التطبيق.",
       "failed": "تعذر التحديث. تحقق من الاتصال ومن أن المجلد لا يزال يحتوي على شرائح.",
       "label": "التحقق من تحديثات الإعلانات",
-      "updated": "محدّث — {{count}} شريحة"
+      "updated": "محدّث — الشرائح: {{count}}"
     },
     "autoDownload": {
       "description": "استخدم هذا المزود كمصدر لدرس اليوم وقم بتنزيل الملفات مسبقًا",
@@ -219,48 +235,49 @@
     },
     "custom": "مخصص",
     "errorAlert": {
-      "providerNotFound": "الموفر {{name}} غير موجود.",
+      "providerNotFound": "تعذر العثور على {{name}}. حاول مرة أخرى أو أعد تشغيل التطبيق.",
       "title": "خطأ"
     },
-    "header": "موفرو المحتوى",
+    "header": "المزودون",
     "notSupported": {
-      "message": "مصادقة {{name}} غير مدعومة بعد.",
+      "message": "لا يمكن ربط {{name}} على هذا التلفاز بعد.",
       "title": "غير مدعوم"
     }
   },
   "schedule": {
     "browse": "تصفح المحتوى",
     "cancel": "إلغاء",
+    "cantConnect": "تعذر الاتصال لتحميل ما هو مجدول الآن. سيواصل هذا التلفاز المحاولة.",
     "defaultLoop": "التكرار الافتراضي",
-    "filesDownloaded": "تم تنزيل {{count}} من {{total}} ملفات",
+    "filesDownloaded": "الملفات المنزّلة: {{count}} من {{total}}",
     "instructions": "امسح بهاتفك، أو انتقل إلى",
     "instructionsEnd": "وأدخل هذا الرمز",
     "itemOf": "العنصر {{current}} من {{total}}",
-    "lastChecked": "البيان #{{rev}} · آخر تحقق قبل {{minutes}} دقيقة",
+    "lastChecked": "آخر تحقق من الجدول قبل {{minutes}} د",
     "loading": "جارٍ تحميل الجدول...",
     "loadingSchedule": "جارٍ تحميل جدولك...",
     "nextAt": "التالي: {{title}} في {{time}}",
     "notReady": "جارٍ التنزيل",
-    "nothingScheduled": "لا يوجد شيء مجدول الآن",
-    "pin": "تثبيت قائمة التشغيل",
+    "nothingScheduled": "لا يوجد شيء مجدول الآن. أضف حدثًا أو تكرارًا افتراضيًا إلى هذا التقويم على freeplay.church.",
+    "pin": "مواصلة تشغيل هذا",
     "readyThrough": "جاهز حتى {{date}}",
     "scheduled": "مجدول",
-    "secondary": "سنتصل تلقائيًا بمجرد القبول · تنتهي الصلاحية خلال {{time}}",
+    "secondary": "يتم الاتصال بمجرد إدخال الرمز · تنتهي الصلاحية خلال {{time}}",
     "settings": "الإعدادات",
-    "title": "إقران هذه الشاشة",
-    "unpin": "إلغاء تثبيت قائمة التشغيل",
+    "title": "إقران هذه الشاشة بتقويم",
+    "unpin": "استئناف الجدول",
     "url": "freeplay.church/pair",
-    "waitingForFiles": "جارٍ تنزيل {{count}} من {{total}} ملفات"
+    "waitingForFiles": "جارٍ تنزيل الملفات: {{count}} من {{total}}"
   },
   "selectMessage": {
-    "header": "اختر رسالة",
+    "header": "الانتقال إلى عنصر",
     "nowPlaying": "قيد التشغيل الآن"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "العودة إلى الجدول",
       "changeMessage": "أقرن هذه الشاشة بتقويم آخر، أو توقف عن متابعة الجدول. ستتم إزالة الملفات التي تم تنزيلها لهذا التقويم.",
-      "changeTitle": "مقترن بـ {{group}}",
+      "changeTitle": "هذه الشاشة تتبع {{group}}",
       "description": "شغّل ما هو مجدول لهذه الشاشة على freeplay.church، دون أن يضغط أحد على بدء",
       "label": "الإقران بتقويم",
       "notPaired": "غير مقترن",
@@ -273,8 +290,8 @@
       "label": "التنزيلات"
     },
     "providers": {
-      "description": "ربط مزودي المحتوى واختيار مجلد الإعلانات",
-      "label": "الموفرون"
+      "description": "اربط المزودين واختر مجلد الإعلانات",
+      "label": "المزودون"
     },
     "slideTitles": {
       "description": "عرض العنوان لفترة وجيزة عند تحميل شريحة أو فيديو جديد",
@@ -307,7 +324,7 @@
       "arrows": "الأسهم",
       "back": "رجوع",
       "holdOk": "اضغط مطولاً على OK",
-      "left": "يسار",
+      "left": "يمين",
       "leftRight": "يسار / يمين",
       "ok": "OK",
       "playPauseOk": "OK / تشغيل-إيقاف مؤقت",

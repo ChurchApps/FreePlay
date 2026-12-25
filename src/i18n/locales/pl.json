@@ -10,9 +10,17 @@
     "removeConfirmTitle": "Usunąć {{name}}?",
     "savedHeading": "Dodani dostawcy niestandardowi",
     "submit": "Dodaj dostawcę",
-    "title": "Dodaj niestandardowego dostawcę treści",
+    "title": "Dodaj niestandardowego dostawcę",
+    "urlInvalid": "Wprowadź prawidłowy adres URL zaczynający się od https://",
     "urlLabel": "Adres URL pliku JSON z konfiguracją dostawcy",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Wprowadź adres URL pliku JSON dostawcy."
+  },
+  "cantConnect": {
+    "help": "Sprawdź połączenie telewizora z internetem. Jeśli inne aplikacje działają, {{name}} może mieć awarię. Spróbuj ponownie za kilka minut.",
+    "openDownloads": "Otwórz pobrane",
+    "title": "Nie można połączyć się z {{name}}",
+    "tryAgain": "Spróbuj ponownie"
   },
   "common": {
     "cancel": "Anuluj",
@@ -20,7 +28,7 @@
     "connected": "Połączono",
     "off": "Wył.",
     "on": "Wł.",
-    "version": "Wersja: {{version}}"
+    "version": "Wersja {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Połączenie z {{name}} wygasło",
@@ -34,7 +42,7 @@
     "noContent": "Brak dostępnych treści",
     "pairAgain": "Sparuj ponownie",
     "pickAnnouncements": "Wybierz Folder Ogłoszeń",
-    "tryDifferentFolder": "Spróbuj innego folderu"
+    "tryDifferentFolder": "Ten folder jest pusty. Naciśnij Wstecz, aby wybrać inny."
   },
   "downloads": {
     "delete": "Usuń",
@@ -43,6 +51,12 @@
     "header": "Pobrane",
     "holdToDelete": "Przytrzymaj OK, aby usunąć",
     "noDownloads": "Jeszcze brak pobranych"
+  },
+  "incompleteDownload": {
+    "playAnyway": "Odtwórz mimo to",
+    "retry": "Pobierz ponownie",
+    "summary_one": "Nie pobrano {{count}} z {{total}} plików. Zostanie odtworzony tylko wtedy, gdy telewizor będzie online.",
+    "summary_other": "Niepobrane pliki: {{count}} z {{total}}. Zostaną odtworzone tylko wtedy, gdy telewizor będzie online."
   },
   "menu": {
     "back": "Wstecz"
@@ -53,6 +67,7 @@
     "loadingVideo": "Ładowanie wideo...",
     "playbackFailed": "Odtwarzanie nie powiodło się",
     "playbackFailedSub": "Naciśnij wstecz, aby powrócić",
+    "reconnecting": "Ponowne łączenie...",
     "skippingNext": "Przechodzenie do następnego elementu...",
     "videoFailed": "Nie udało się załadować wideo"
   },
@@ -64,17 +79,18 @@
     "settings": "Ustawienia"
   },
   "offline": {
-    "canPlayDownloaded": "Nadal możesz odtworzyć lekcję, która została wcześniej pobrana.",
-    "notDownloaded": "Niestety lekcja nie została jeszcze pobrana do odtwarzania offline. Sprawdź połączenie i spróbuj ponownie.",
-    "start": "Rozpocznij",
+    "canPlayDownloaded": "Nadal możesz odtworzyć to, co zostało wcześniej pobrane.",
+    "notDownloaded": "Nic jeszcze nie pobrano do odtwarzania offline. Sprawdź połączenie i spróbuj ponownie.",
+    "start": "Odtwórz pobrane treści",
     "subtitle": "Dostęp do Internetu jest obecnie niedostępny",
-    "title": "Offline:"
+    "title": "Jesteś offline"
   },
   "planDownload": {
     "downloadingItem": "Pobieranie elementu {{current}} z {{total}}",
     "fallbackName": "Plan nabożeństwa",
     "loadFailed": "Nie można załadować planu.",
     "loadFailedSub": "Upewnij się, że dla tego typu planu zaplanowano plan.",
+    "showingSaved": "Nie udało się sprawdzić, czy jest nowszy plan. To plan zapisany na tym telewizorze.",
     "startPlan": "Rozpocznij plan",
     "tryAgain": "Spróbuj ponownie"
   },
@@ -87,7 +103,7 @@
     "regenerate": "Generuj Nowy Kod",
     "secondary": "Połączymy się automatycznie po zaakceptowaniu",
     "tryAgain": "Spróbuj ponownie",
-    "waiting": "Oczekiwanie na połączenie"
+    "waiting": "Oczekiwanie na potwierdzenie"
   },
   "privacyPolicy": {
     "header": "Polityka prywatności",
@@ -113,7 +129,7 @@
     "secondary": "Sprawdź telefon, aby potwierdzić",
     "tryAgain": "Spróbuj ponownie",
     "unexpectedError": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie.",
-    "waiting": "Oczekiwanie na autoryzację"
+    "waiting": "Oczekiwanie na potwierdzenie"
   },
   "providerDiscovery": {
     "apiHint": "W FreeShow włącz Ustawienia > Połączenie > WebSocket/REST i zezwól FreeShow na dostęp przez zaporę komputera.",
@@ -158,7 +174,7 @@
     "connected": "Połączono!",
     "connecting": "Łączenie...",
     "exchangeFailed": "Nie udało się wymienić kodu autoryzacji na tokeny.",
-    "expiresIn": "Sesja wygaśnie za {{minutes}} min.",
+    "expiresIn": "Kod wygaśnie za {{minutes}} min.",
     "fallbackProvider": "Dostawca",
     "initializing": "Inicjowanie uwierzytelniania...",
     "instructionsLine1": "Zeskanuj kod QR telefonem, aby autoryzować dostęp.",
@@ -175,7 +191,7 @@
     "tryAgain": "Spróbuj ponownie",
     "unexpectedError": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie.",
     "unsupportedProvider": "Tego dostawcy nie można połączyć w ten sposób.",
-    "waiting": "Oczekiwanie na autoryzację"
+    "waiting": "Oczekiwanie na potwierdzenie"
   },
   "providerSettings": {
     "announcements": {
@@ -219,48 +235,49 @@
     },
     "custom": "Niestandardowy",
     "errorAlert": {
-      "providerNotFound": "Dostawca {{name}} nie znaleziony.",
+      "providerNotFound": "Nie znaleziono dostawcy {{name}}. Spróbuj ponownie lub uruchom aplikację jeszcze raz.",
       "title": "Błąd"
     },
-    "header": "Dostawcy treści",
+    "header": "Dostawcy",
     "notSupported": {
-      "message": "Uwierzytelnianie {{name}} nie jest jeszcze obsługiwane.",
+      "message": "{{name}}: na tym telewizorze nie można się jeszcze połączyć.",
       "title": "Nieobsługiwane"
     }
   },
   "schedule": {
     "browse": "Przeglądaj treści",
     "cancel": "Anuluj",
+    "cantConnect": "Brak połączenia, nie można wczytać tego, co jest teraz zaplanowane. Telewizor będzie ponawiać próby.",
     "defaultLoop": "Domyślna pętla",
     "filesDownloaded": "Pobrano {{count}} z {{total}} plików",
     "instructions": "Zeskanuj telefonem lub przejdź do",
     "instructionsEnd": "i wprowadź ten kod",
     "itemOf": "element {{current}} z {{total}}",
-    "lastChecked": "Manifest #{{rev}} · ostatnio sprawdzono {{minutes}} min temu",
+    "lastChecked": "Harmonogram sprawdzono {{minutes}} min temu",
     "loading": "Ładowanie harmonogramu...",
     "loadingSchedule": "Ładowanie twojego harmonogramu...",
     "nextAt": "następnie: {{title}} o {{time}}",
     "notReady": "Pobieranie",
-    "nothingScheduled": "W tej chwili nic nie jest zaplanowane",
-    "pin": "Przypnij tę playlistę",
+    "nothingScheduled": "W tej chwili nic nie jest zaplanowane. Dodaj wydarzenie lub domyślną pętlę do tego kalendarza na freeplay.church.",
+    "pin": "Odtwarzaj to dalej",
     "readyThrough": "Gotowe do {{date}}",
     "scheduled": "Zaplanowane",
-    "secondary": "Połączymy się automatycznie po zaakceptowaniu · wygasa za {{time}}",
+    "secondary": "Połączy się od razu po wpisaniu kodu · wygasa za {{time}}",
     "settings": "Ustawienia",
-    "title": "Sparuj ten ekran",
-    "unpin": "Odepnij playlistę",
+    "title": "Sparuj ten ekran z kalendarzem",
+    "unpin": "Wznów harmonogram",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Pobieranie {{count}} z {{total}} plików"
   },
   "selectMessage": {
-    "header": "Wybierz wiadomość",
+    "header": "Przejdź do elementu",
     "nowPlaying": "TERAZ ODTWARZANE"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Wróć do harmonogramu",
       "changeMessage": "Sparuj ten ekran z innym kalendarzem lub przestań śledzić harmonogram. Pobrane pliki dla tego kalendarza zostaną usunięte.",
-      "changeTitle": "Sparowano z {{group}}",
+      "changeTitle": "Ten ekran odtwarza: {{group}}",
       "description": "Odtwarzaj to, co zaplanowano dla tego ekranu na freeplay.church, bez potrzeby naciskania Start",
       "label": "Sparuj z kalendarzem",
       "notPaired": "Niesparowany",
@@ -273,7 +290,7 @@
       "label": "Pobrane"
     },
     "providers": {
-      "description": "Połącz dostawców treści i wybierz folder ogłoszeń",
+      "description": "Połącz dostawców i wybierz folder ogłoszeń",
       "label": "Dostawcy"
     },
     "slideTitles": {

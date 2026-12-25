@@ -10,9 +10,17 @@
     "removeConfirmTitle": "Fjern {{name}}?",
     "savedHeading": "Tilføjede brugerdefinerede udbydere",
     "submit": "Tilføj udbyder",
-    "title": "Tilføj en brugerdefineret indholdsudbyder",
+    "title": "Tilføj en brugerdefineret udbyder",
+    "urlInvalid": "Indtast en gyldig URL, der starter med https://",
     "urlLabel": "URL til udbyderens JSON-konfiguration",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Indtast udbyderens JSON-URL."
+  },
+  "cantConnect": {
+    "help": "Tjek tv'ets internetforbindelse. Hvis andre apps virker, kan {{name}} være nede. Prøv igen om et par minutter.",
+    "openDownloads": "Åbn downloads",
+    "title": "Kan ikke oprette forbindelse til {{name}}",
+    "tryAgain": "Prøv igen"
   },
   "common": {
     "cancel": "Annuller",
@@ -20,7 +28,7 @@
     "connected": "Forbundet",
     "off": "Fra",
     "on": "Til",
-    "version": "Version: {{version}}"
+    "version": "Version {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Din forbindelse til {{name}} er udløbet",
@@ -34,7 +42,7 @@
     "noContent": "Intet indhold tilgængeligt",
     "pairAgain": "Par igen",
     "pickAnnouncements": "Vælg mappen til meddelelser",
-    "tryDifferentFolder": "Prøv en anden mappe"
+    "tryDifferentFolder": "Mappen er tom. Tryk på Tilbage for at vælge en anden."
   },
   "downloads": {
     "delete": "Slet",
@@ -44,6 +52,12 @@
     "holdToDelete": "Hold OK nede for at slette",
     "noDownloads": "Ingen downloads endnu"
   },
+  "incompleteDownload": {
+    "playAnyway": "Afspil alligevel",
+    "retry": "Download igen",
+    "summary_one": "{{count}} af {{total}} filer blev ikke downloadet. Den afspilles kun, når dette tv er online.",
+    "summary_other": "{{count}} af {{total}} filer blev ikke downloadet. De afspilles kun, når dette tv er online."
+  },
   "menu": {
     "back": "Tilbage"
   },
@@ -52,29 +66,31 @@
     "loadingImage": "Indlæser billede...",
     "loadingVideo": "Indlæser video...",
     "playbackFailed": "Afspilning mislykkedes",
-    "playbackFailedSub": "Tryk tilbage for at vende tilbage",
+    "playbackFailedSub": "Tryk på Tilbage for at vende tilbage",
+    "reconnecting": "Genopretter forbindelse...",
     "skippingNext": "Springer til næste element...",
     "videoFailed": "Videoen kunne ikke indlæses"
   },
   "nav": {
     "announcements": "Meddelelser",
     "browse": "Gennemse",
-    "nowPlaying": "Afspilles Nu",
-    "plan": "Dagens Plan",
+    "nowPlaying": "Afspilles nu",
+    "plan": "Dagens plan",
     "settings": "Indstillinger"
   },
   "offline": {
-    "canPlayDownloaded": "Du kan stadig afspille lektionen, der blev downloadet på forhånd.",
-    "notDownloaded": "Desværre er lektionen endnu ikke blevet downloadet til offline afspilning. Tjek din forbindelse, og prøv igen.",
-    "start": "Start",
+    "canPlayDownloaded": "Du kan stadig afspille det, der blev downloadet på forhånd.",
+    "notDownloaded": "Der er endnu ikke downloadet noget til offline afspilning. Tjek din forbindelse, og prøv igen.",
+    "start": "Afspil downloadet indhold",
     "subtitle": "Internetadgang er i øjeblikket ikke tilgængelig",
-    "title": "Offline:"
+    "title": "Du er offline"
   },
   "planDownload": {
     "downloadingItem": "Downloader element {{current}} af {{total}}",
     "fallbackName": "Gudstjenesteplan",
     "loadFailed": "Planen kunne ikke indlæses.",
     "loadFailedSub": "Sørg for, at en plan er planlagt for denne plantype.",
+    "showingSaved": "Kunne ikke søge efter en nyere plan. Dette er den, der er gemt på dette tv.",
     "startPlan": "Start plan",
     "tryAgain": "Prøv igen"
   },
@@ -84,10 +100,10 @@
     "generating": "Genererer parringskode...",
     "instructions": "Indtast denne kode i Plantype-sektionen i B1Admin",
     "loadingPlan": "Indlæser din plan...",
-    "regenerate": "Generer Ny Kode",
+    "regenerate": "Generer ny kode",
     "secondary": "Vi opretter automatisk forbindelse, når det er accepteret",
     "tryAgain": "Prøv igen",
-    "waiting": "Venter på forbindelse"
+    "waiting": "Venter på bekræftelse"
   },
   "privacyPolicy": {
     "header": "Privatlivspolitik",
@@ -109,11 +125,11 @@
     "instructionsLine2": "og indtast koden nedenfor",
     "loadingContent": "Indlæser dit indhold...",
     "providerNotFound": "Udbyder blev ikke fundet.",
-    "regenerate": "Generer Ny Kode",
+    "regenerate": "Generer ny kode",
     "secondary": "Tjek din telefon for at bekræfte",
     "tryAgain": "Prøv igen",
     "unexpectedError": "Der opstod en uventet fejl. Prøv igen.",
-    "waiting": "Venter på godkendelse"
+    "waiting": "Venter på bekræftelse"
   },
   "providerDiscovery": {
     "apiHint": "I FreeShow skal du slå Indstillinger > Forbindelse > WebSocket/REST til og tillade FreeShow gennem computerens firewall.",
@@ -158,11 +174,11 @@
     "connected": "Forbundet!",
     "connecting": "Forbinder...",
     "exchangeFailed": "Kunne ikke udveksle godkendelseskode for tokens.",
-    "expiresIn": "Sessionen udløber om {{minutes}} minutter",
+    "expiresIn": "Koden udløber om {{minutes}} min.",
     "fallbackProvider": "Udbyder",
     "initializing": "Initialiserer godkendelse...",
     "instructionsLine1": "Scan QR-koden med din telefon for at godkende adgang.",
-    "instructionsLine2": "Dit TV vil automatisk forbinde, når du godkender.",
+    "instructionsLine2": "Dit tv opretter automatisk forbindelse, når du godkender.",
     "invalidGrant": "Godkendelsen kunne ikke fuldføres. Prøv igen.",
     "invalidRequest": "Login-anmodningen blev afvist. Prøv igen.",
     "loadingContent": "Indlæser dit indhold...",
@@ -175,13 +191,13 @@
     "tryAgain": "Prøv igen",
     "unexpectedError": "Der opstod en uventet fejl. Prøv igen.",
     "unsupportedProvider": "Denne udbyder kan ikke tilsluttes på denne måde.",
-    "waiting": "Venter på godkendelse"
+    "waiting": "Venter på bekræftelse"
   },
   "providerSettings": {
     "announcements": {
-      "description": "Vælg en mappe fra denne udbyder, der skal afspilles i løkke fra menuen Meddelelser",
+      "description": "Vælg en mappe fra denne udbyder, der skal afspilles i loop fra menuen Meddelelser",
       "label": "Brug til meddelelser",
-      "selected": "Afspiller \"{{folder}}\" i løkke — {{count}} dias downloadet"
+      "selected": "Afspiller \"{{folder}}\" i loop — {{count}} dias downloadet"
     },
     "announcementsUpdate": {
       "checking": "Kontrollerer…",
@@ -192,7 +208,7 @@
     },
     "autoDownload": {
       "description": "Brug denne udbyder som kilde til dagens lektion og forhåndsdownload filer",
-      "label": "Download Automatisk Dagens Lektion"
+      "label": "Download dagens lektion automatisk"
     },
     "disconnect": "Afbryd",
     "disconnectConfirmMessage": "Dette tv holder op med at vise indholdet derfra, herunder meddelelser, indtil du forbinder igen.",
@@ -200,7 +216,7 @@
     "header": "Udbyderindstillinger",
     "library": {
       "description": "Vis denne udbyders indholdsbibliotek i menuen",
-      "label": "Gennemse Bibliotek"
+      "label": "Gennemse bibliotek"
     },
     "removeCustom": "Fjern brugerdefineret udbyder",
     "updateCustom": {
@@ -219,48 +235,49 @@
     },
     "custom": "Brugerdefineret",
     "errorAlert": {
-      "providerNotFound": "Udbyder {{name}} blev ikke fundet.",
+      "providerNotFound": "{{name}} blev ikke fundet. Prøv igen, eller genstart appen.",
       "title": "Fejl"
     },
-    "header": "Indholdsudbydere",
+    "header": "Udbydere",
     "notSupported": {
-      "message": "{{name}} godkendelse understøttes endnu ikke.",
+      "message": "{{name}} kan endnu ikke forbindes på dette tv.",
       "title": "Ikke understøttet"
     }
   },
   "schedule": {
     "browse": "Gennemse indhold",
     "cancel": "Annuller",
+    "cantConnect": "Ingen forbindelse til at indlæse det, der er planlagt lige nu. Dette tv bliver ved med at prøve.",
     "defaultLoop": "Standardloop",
     "filesDownloaded": "{{count}} af {{total}} filer downloadet",
     "instructions": "Scan med din telefon, eller gå til",
     "instructionsEnd": "og indtast denne kode",
     "itemOf": "element {{current}} af {{total}}",
-    "lastChecked": "Manifest #{{rev}} · sidst kontrolleret for {{minutes}} min. siden",
+    "lastChecked": "Tidsplan kontrolleret for {{minutes}} min. siden",
     "loading": "Indlæser tidsplan...",
     "loadingSchedule": "Indlæser din tidsplan...",
     "nextAt": "næste: {{title}} kl. {{time}}",
     "notReady": "Downloader",
-    "nothingScheduled": "Intet er planlagt lige nu",
-    "pin": "Fastgør denne playliste",
+    "nothingScheduled": "Intet er planlagt lige nu. Tilføj en begivenhed eller et standardloop til denne kalender på freeplay.church.",
+    "pin": "Fortsæt med at afspille dette",
     "readyThrough": "Klar til og med {{date}}",
     "scheduled": "Planlagt",
-    "secondary": "Vi opretter automatisk forbindelse, når det er accepteret · udløber om {{time}}",
+    "secondary": "Forbinder, så snart koden er indtastet · udløber om {{time}}",
     "settings": "Indstillinger",
-    "title": "Par denne skærm",
-    "unpin": "Frigør playliste",
+    "title": "Par denne skærm med en kalender",
+    "unpin": "Genoptag tidsplan",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Downloader {{count}} af {{total}} filer"
   },
   "selectMessage": {
-    "header": "Vælg en besked",
+    "header": "Gå til et element",
     "nowPlaying": "AFSPILLES NU"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Tilbage til tidsplanen",
       "changeMessage": "Par denne skærm med en anden kalender, eller stop med at følge en tidsplan. Downloadede filer for denne kalender fjernes.",
-      "changeTitle": "Parret med {{group}}",
+      "changeTitle": "Denne skærm følger {{group}}",
       "description": "Afspil det, der er planlagt for denne skærm på freeplay.church, uden at nogen skal trykke på Start",
       "label": "Par med en kalender",
       "notPaired": "Ikke parret",
@@ -273,16 +290,16 @@
       "label": "Downloads"
     },
     "providers": {
-      "description": "Forbind indholdsudbydere, og vælg mappen til meddelelser",
+      "description": "Forbind udbydere, og vælg mappen til meddelelser",
       "label": "Udbydere"
     },
     "slideTitles": {
       "description": "Vis kortvarigt titlen, når et nyt dias eller en ny video indlæses",
-      "label": "Vis Diastitler"
+      "label": "Vis diastitler"
     },
     "tutorials": {
       "description": "Vis tips til fjernbetjeningen igen, når du åbner hver sektion",
-      "label": "Nulstil Vejledninger",
+      "label": "Nulstil vejledninger",
       "resetDone": "Nulstillet"
     }
   },
@@ -290,18 +307,18 @@
     "connecting": "Opretter forbindelse..."
   },
   "tutorial": {
-    "badge": "Første tip",
+    "badge": "Begyndertip",
     "contentBrowser": {
       "back": "Tilbage eller åbn menu",
       "navigate": "Gennemse mapper",
       "open": "Åbn eller afspil",
-      "title": "Gennemse Indhold"
+      "title": "Gennemse indhold"
     },
     "downloads": {
       "back": "Tilbage til indstillinger",
       "delete": "Slet element",
       "play": "Afspil offline",
-      "title": "Gemte Downloads"
+      "title": "Gemte downloads"
     },
     "keys": {
       "arrows": "Pile",
@@ -326,14 +343,14 @@
       "connect": "Forbind eller indstillinger",
       "navigate": "Vælg en udbyder",
       "sidebar": "Åbn sidepanelet",
-      "title": "Kom i Gang"
+      "title": "Kom i gang"
     },
     "scheduledPlayer": {
       "allItems": "Alle elementer",
-      "menu": "Programmenu",
+      "menu": "Tidsplanmenu",
       "playPause": "Afspil / Pause",
       "prevNext": "Forrige / Næste",
-      "title": "Planlagt Afspilning"
+      "title": "Planlagt afspilning"
     }
   }
 }
