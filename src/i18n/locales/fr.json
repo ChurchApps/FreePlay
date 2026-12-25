@@ -10,13 +10,15 @@
     "removeConfirmTitle": "Supprimer {{name}} ?",
     "savedHeading": "Fournisseurs personnalisés ajoutés",
     "submit": "Ajouter un fournisseur",
-    "title": "Ajouter un fournisseur de contenu personnalisé",
+    "title": "Ajouter un fournisseur personnalisé",
+    "urlInvalid": "Saisissez une URL valide commençant par https://",
     "urlLabel": "URL du JSON de configuration du fournisseur",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Saisissez l'URL du JSON du fournisseur."
   },
   "cantConnect": {
-    "help": "Vérifiez la connexion Internet de ce téléviseur. Si d'autres applications fonctionnent, {{name}} est peut-être indisponible. Réessayez dans quelques minutes.",
-    "openDownloads": "Ouvrir les téléchargements",
+    "help": "Vérifiez la connexion Internet de ce téléviseur. Si les autres applications fonctionnent, {{name}} est peut-être en panne. Réessayez dans quelques minutes.",
+    "openDownloads": "Ouvrir Téléchargements",
     "title": "Impossible de se connecter à {{name}}",
     "tryAgain": "Réessayer"
   },
@@ -26,7 +28,7 @@
     "connected": "Connecté",
     "off": "Désactivé",
     "on": "Activé",
-    "version": "Version"
+    "version": "Version {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Votre connexion à {{name}} a expiré",
@@ -40,7 +42,7 @@
     "noContent": "Aucun contenu disponible",
     "pairAgain": "Associer à nouveau",
     "pickAnnouncements": "Choisir le dossier des annonces",
-    "tryDifferentFolder": "Essayez un dossier différent"
+    "tryDifferentFolder": "Ce dossier est vide. Appuyez sur Retour pour en choisir un autre."
   },
   "downloads": {
     "delete": "Supprimer",
@@ -77,15 +79,15 @@
     "settings": "Paramètres"
   },
   "offline": {
-    "canPlayDownloaded": "Vous pouvez toujours lire la leçon qui a été téléchargée à l'avance.",
-    "notDownloaded": "Malheureusement, la leçon n'a pas encore été téléchargée pour une lecture hors ligne.  Vérifiez votre connexion et réessayez.",
-    "start": "Démarrer",
+    "canPlayDownloaded": "Vous pouvez toujours lire ce qui a été téléchargé à l'avance.",
+    "notDownloaded": "Rien n'a encore été téléchargé pour la lecture hors ligne. Vérifiez votre connexion et réessayez.",
+    "start": "Lire le contenu téléchargé",
     "subtitle": "L'accès à Internet n'est actuellement pas disponible",
-    "title": "Hors ligne :"
+    "title": "Vous êtes hors ligne"
   },
   "planDownload": {
     "downloadingItem": "Téléchargement de l'élément {{current}} sur {{total}}",
-    "fallbackName": "Plan de service",
+    "fallbackName": "Plan du culte",
     "loadFailed": "Le plan n'a pas pu être chargé.",
     "loadFailedSub": "Assurez-vous qu'un plan est programmé pour ce type de plan.",
     "showingSaved": "Impossible de vérifier s'il existe un plan plus récent. Voici celui enregistré sur ce téléviseur.",
@@ -99,9 +101,9 @@
     "instructions": "Entrez ce code dans la section Type de plan de B1Admin",
     "loadingPlan": "Chargement de votre plan...",
     "regenerate": "Générer un Nouveau Code",
-    "secondary": "Nous nous connecterons automatiquement une fois accepté",
+    "secondary": "La connexion se fera automatiquement une fois le code accepté",
     "tryAgain": "Réessayer",
-    "waiting": "En attente de connexion"
+    "waiting": "En attente de confirmation"
   },
   "privacyPolicy": {
     "header": "Politique de confidentialité",
@@ -127,7 +129,7 @@
     "secondary": "Vérifiez votre téléphone pour confirmer",
     "tryAgain": "Réessayer",
     "unexpectedError": "Une erreur inattendue s'est produite. Veuillez réessayer.",
-    "waiting": "En attente d'autorisation"
+    "waiting": "En attente de confirmation"
   },
   "providerDiscovery": {
     "apiHint": "Dans FreeShow, activez Paramètres > Connexion > WebSocket/REST et autorisez FreeShow dans le pare-feu de l'ordinateur.",
@@ -145,7 +147,7 @@
     "downloadingItem": "Téléchargement de l'élément {{current}} sur {{total}}",
     "fallbackTitle": "Contenu",
     "start": "Démarrer",
-    "stream": "Diffuser"
+    "stream": "Lire en streaming"
   },
   "providerFormLogin": {
     "cancel": "Annuler",
@@ -172,7 +174,7 @@
     "connected": "Connecté !",
     "connecting": "Connexion en cours...",
     "exchangeFailed": "Échec de l'échange du code d'autorisation contre des jetons.",
-    "expiresIn": "La session expire dans {{minutes}} minutes",
+    "expiresIn": "Le code expire dans {{minutes}} min",
     "fallbackProvider": "Fournisseur",
     "initializing": "Initialisation de l'authentification...",
     "instructionsLine1": "Scannez le code QR avec votre téléphone pour autoriser l'accès.",
@@ -189,7 +191,7 @@
     "tryAgain": "Réessayer",
     "unexpectedError": "Une erreur inattendue s'est produite. Veuillez réessayer.",
     "unsupportedProvider": "Ce fournisseur ne peut pas être connecté de cette manière.",
-    "waiting": "En attente d'autorisation"
+    "waiting": "En attente de confirmation"
   },
   "providerSettings": {
     "announcements": {
@@ -233,49 +235,49 @@
     },
     "custom": "Personnalisé",
     "errorAlert": {
-      "providerNotFound": "Fournisseur {{name}} introuvable.",
+      "providerNotFound": "{{name}} est introuvable. Réessayez ou redémarrez l'application.",
       "title": "Erreur"
     },
-    "header": "Fournisseurs de contenu",
+    "header": "Fournisseurs",
     "notSupported": {
-      "message": "L'authentification {{name}} n'est pas encore prise en charge.",
+      "message": "{{name}} ne peut pas encore être connecté sur ce téléviseur.",
       "title": "Non pris en charge"
     }
   },
   "schedule": {
     "browse": "Parcourir le contenu",
     "cancel": "Annuler",
-    "cantConnect": "Impossible de se connecter pour charger ce qui est programmé en ce moment. Ce téléviseur continuera d'essayer.",
+    "cantConnect": "Connexion impossible pour charger ce qui est programmé en ce moment. Ce téléviseur continuera d'essayer.",
     "defaultLoop": "Boucle par défaut",
     "filesDownloaded": "{{count}} fichiers sur {{total}} téléchargés",
     "instructions": "Scannez avec votre téléphone ou rendez-vous sur",
     "instructionsEnd": "et saisissez ce code",
     "itemOf": "élément {{current}} sur {{total}}",
-    "lastChecked": "Manifeste #{{rev}} · dernière vérification il y a {{minutes}} min",
+    "lastChecked": "Programme vérifié il y a {{minutes}} min",
     "loading": "Chargement du programme...",
     "loadingSchedule": "Chargement de votre programme...",
     "nextAt": "ensuite : {{title}} à {{time}}",
     "notReady": "Téléchargement",
-    "nothingScheduled": "Rien n'est programmé pour le moment",
-    "pin": "Épingler cette playlist",
+    "nothingScheduled": "Rien n'est programmé pour le moment. Ajoutez un événement ou une boucle par défaut à ce calendrier sur freeplay.church.",
+    "pin": "Continuer cette lecture",
     "readyThrough": "Prêt jusqu'au {{date}}",
     "scheduled": "Programmé",
-    "secondary": "Nous nous connecterons automatiquement une fois accepté · expire dans {{time}}",
+    "secondary": "Connexion dès que le code est saisi · expire dans {{time}}",
     "settings": "Paramètres",
-    "title": "Appairer cet écran",
-    "unpin": "Désépingler la playlist",
+    "title": "Appairez cet écran à un calendrier",
+    "unpin": "Reprendre le programme",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Téléchargement de {{count}} fichiers sur {{total}}"
   },
   "selectMessage": {
-    "header": "Sélectionner un message",
+    "header": "Aller à un élément",
     "nowPlaying": "EN COURS DE LECTURE"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Retour au programme",
       "changeMessage": "Appairez cet écran à un autre calendrier ou cessez de suivre un programme. Les fichiers téléchargés pour ce calendrier seront supprimés.",
-      "changeTitle": "Appairé à {{group}}",
+      "changeTitle": "Cet écran suit {{group}}",
       "description": "Diffuser ce qui est programmé pour cet écran sur freeplay.church, sans que personne n'ait à appuyer sur Démarrer",
       "label": "Appairer à un calendrier",
       "notPaired": "Non appairé",
@@ -288,7 +290,7 @@
       "label": "Téléchargements"
     },
     "providers": {
-      "description": "Connectez des fournisseurs de contenu et choisissez le dossier des annonces",
+      "description": "Connectez des fournisseurs et choisissez le dossier des annonces",
       "label": "Fournisseurs"
     },
     "slideTitles": {

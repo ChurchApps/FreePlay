@@ -10,12 +10,14 @@
     "removeConfirmTitle": "Poistetaanko {{name}}?",
     "savedHeading": "Lisätyt mukautetut palveluntarjoajat",
     "submit": "Lisää palveluntarjoaja",
-    "title": "Lisää mukautettu sisällöntarjoaja",
+    "title": "Lisää mukautettu palveluntarjoaja",
+    "urlInvalid": "Anna kelvollinen URL, jonka alussa on https://",
     "urlLabel": "Palveluntarjoajan JSON-määrityksen URL",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Anna palveluntarjoajan JSON-URL."
   },
   "cantConnect": {
-    "help": "Tarkista tämän television internetyhteys. Jos muut sovellukset toimivat, {{name}} saattaa olla poissa käytöstä. Yritä uudelleen muutaman minuutin kuluttua.",
+    "help": "Tarkista tämän television internetyhteys. Jos muut sovellukset toimivat, palvelussa {{name}} voi olla häiriö. Yritä uudelleen muutaman minuutin kuluttua.",
     "openDownloads": "Avaa lataukset",
     "title": "Ei yhteyttä palveluun {{name}}",
     "tryAgain": "Yritä uudelleen"
@@ -26,7 +28,7 @@
     "connected": "Yhdistetty",
     "off": "Pois",
     "on": "Päällä",
-    "version": "Versio: {{version}}"
+    "version": "Versio {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Yhteytesi palveluun {{name}} on vanhentunut",
@@ -40,7 +42,7 @@
     "noContent": "Sisältöä ei ole saatavilla",
     "pairAgain": "Muodosta pariliitos uudelleen",
     "pickAnnouncements": "Valitse tiedotteiden kansio",
-    "tryDifferentFolder": "Kokeile eri kansiota"
+    "tryDifferentFolder": "Tämä kansio on tyhjä. Valitse toinen painamalla Takaisin."
   },
   "downloads": {
     "delete": "Poista",
@@ -52,7 +54,7 @@
   },
   "incompleteDownload": {
     "playAnyway": "Toista silti",
-    "retry": "Yritä latausta uudelleen",
+    "retry": "Lataa uudelleen",
     "summary_one": "{{count}}/{{total}} tiedostosta jäi lataamatta. Se toistetaan vain, kun tämä televisio on verkossa.",
     "summary_other": "{{count}}/{{total}} tiedostosta jäi lataamatta. Ne toistetaan vain, kun tämä televisio on verkossa."
   },
@@ -77,18 +79,18 @@
     "settings": "Asetukset"
   },
   "offline": {
-    "canPlayDownloaded": "Voit silti toistaa oppitunnin, joka on ladattu etukäteen.",
-    "notDownloaded": "Valitettavasti oppituntia ei ole vielä ladattu offline-toistoa varten. Tarkista yhteytesi ja yritä uudelleen.",
-    "start": "Aloita",
+    "canPlayDownloaded": "Voit silti toistaa etukäteen ladatun sisällön.",
+    "notDownloaded": "Offline-toistoa varten ei ole vielä ladattu mitään. Tarkista yhteytesi ja yritä uudelleen.",
+    "start": "Toista ladattu sisältö",
     "subtitle": "Internet-yhteys ei ole tällä hetkellä käytettävissä",
-    "title": "Offline-tila:"
+    "title": "Olet offline-tilassa"
   },
   "planDownload": {
     "downloadingItem": "Ladataan kohdetta {{current}}/{{total}}",
     "fallbackName": "Jumalanpalvelussuunnitelma",
     "loadFailed": "Suunnitelmaa ei voitu ladata.",
     "loadFailedSub": "Varmista, että tälle suunnitelmatyypille on ajastettu suunnitelma.",
-    "showingSaved": "Uudempaa suunnitelmaa ei voitu tarkistaa. Tämä on tähän televisioon tallennettu suunnitelma.",
+    "showingSaved": "Uudempaa suunnitelmaa ei voitu tarkistaa. Tämä on televisioon tallennettu suunnitelma.",
     "startPlan": "Aloita suunnitelma",
     "tryAgain": "Yritä uudelleen"
   },
@@ -101,7 +103,7 @@
     "regenerate": "Luo Uusi Koodi",
     "secondary": "Yhdistämme automaattisesti hyväksymisen jälkeen",
     "tryAgain": "Yritä uudelleen",
-    "waiting": "Odotetaan yhteyttä"
+    "waiting": "Odotetaan vahvistusta"
   },
   "privacyPolicy": {
     "header": "Tietosuojakäytäntö",
@@ -127,7 +129,7 @@
     "secondary": "Tarkista puhelimesi vahvistaaksesi",
     "tryAgain": "Yritä uudelleen",
     "unexpectedError": "Tapahtui odottamaton virhe. Yritä uudelleen.",
-    "waiting": "Odotetaan valtuutusta"
+    "waiting": "Odotetaan vahvistusta"
   },
   "providerDiscovery": {
     "apiHint": "Ota FreeShow'ssa käyttöön Asetukset > Yhteys > WebSocket/REST ja salli FreeShow tietokoneen palomuurissa.",
@@ -172,7 +174,7 @@
     "connected": "Yhdistetty!",
     "connecting": "Yhdistetään...",
     "exchangeFailed": "Valtuutuskoodin vaihto tunnuksiin epäonnistui.",
-    "expiresIn": "Istunto vanhenee {{minutes}} minuutin kuluttua",
+    "expiresIn": "Koodi vanhenee {{minutes}} minuutin kuluttua",
     "fallbackProvider": "Tarjoaja",
     "initializing": "Alustetaan todennusta...",
     "instructionsLine1": "Skannaa QR-koodi puhelimellasi käytön valtuuttamiseksi.",
@@ -182,14 +184,14 @@
     "loadingContent": "Ladataan sisältöäsi...",
     "providerNotFound": "Tarjoajaa ei löytynyt.",
     "secondary": "Tarkista puhelimesi vahvistaaksesi",
-    "serverError": "Kirjautuminen ei ole tilapäisesti käytettävissä. Yritä myöhemmin uudelleen.",
+    "serverError": "Kirjautuminen on tilapäisesti pois käytöstä. Yritä myöhemmin uudelleen.",
     "sessionExpired": "Valtuutusistunto vanhentunut. Yritä uudelleen.",
     "sessionFailed": "Valtuutusistunnon luominen epäonnistui. Yritä uudelleen.",
     "tokenExchangeFailed": "Tunnuksen vaihto epäonnistui. Yritä uudelleen.",
     "tryAgain": "Yritä uudelleen",
     "unexpectedError": "Tapahtui odottamaton virhe. Yritä uudelleen.",
     "unsupportedProvider": "Tätä tarjoajaa ei voi yhdistää tällä tavalla.",
-    "waiting": "Odotetaan valtuutusta"
+    "waiting": "Odotetaan vahvistusta"
   },
   "providerSettings": {
     "announcements": {
@@ -233,49 +235,49 @@
     },
     "custom": "Mukautettu",
     "errorAlert": {
-      "providerNotFound": "Tarjoajaa {{name}} ei löytynyt.",
+      "providerNotFound": "{{name}} ei löytynyt. Yritä uudelleen tai käynnistä sovellus uudelleen.",
       "title": "Virhe"
     },
-    "header": "Sisältötarjoajat",
+    "header": "Palveluntarjoajat",
     "notSupported": {
-      "message": "{{name}}-todennusta ei vielä tueta.",
+      "message": "{{name}} ei ole vielä yhdistettävissä tässä televisiossa.",
       "title": "Ei tuettu"
     }
   },
   "schedule": {
     "browse": "Selaa sisältöä",
     "cancel": "Peruuta",
-    "cantConnect": "Yhteyttä ei saada, joten juuri nyt ajoitettua sisältöä ei voida ladata. Tämä televisio jatkaa yrittämistä.",
+    "cantConnect": "Yhteyttä ei saada, joten nyt ajoitettua sisältöä ei voida ladata. Televisio yrittää jatkuvasti uudelleen.",
     "defaultLoop": "Oletussilmukka",
     "filesDownloaded": "{{count}}/{{total}} tiedostoa ladattu",
     "instructions": "Skannaa puhelimellasi tai siirry osoitteeseen",
     "instructionsEnd": "ja syötä tämä koodi",
     "itemOf": "kohde {{current}}/{{total}}",
-    "lastChecked": "Manifesti #{{rev}} · tarkistettu viimeksi {{minutes}} min sitten",
+    "lastChecked": "Aikataulu tarkistettu {{minutes}} min sitten",
     "loading": "Ladataan aikataulua...",
     "loadingSchedule": "Ladataan aikatauluasi...",
     "nextAt": "seuraavaksi: {{title}} klo {{time}}",
     "notReady": "Ladataan",
-    "nothingScheduled": "Mitään ei ole ajoitettu juuri nyt",
-    "pin": "Kiinnitä soittolista",
+    "nothingScheduled": "Mitään ei ole ajoitettu juuri nyt. Lisää tähän kalenteriin tapahtuma tai oletussilmukka osoitteessa freeplay.church.",
+    "pin": "Jatka tämän toistoa",
     "readyThrough": "Valmis {{date}} asti",
     "scheduled": "Ajoitettu",
-    "secondary": "Yhdistämme automaattisesti hyväksymisen jälkeen · vanhenee {{time}} kuluttua",
+    "secondary": "Yhdistyy heti, kun koodi on syötetty · vanhenee {{time}} kuluttua",
     "settings": "Asetukset",
-    "title": "Pariuta tämä näyttö",
-    "unpin": "Irrota soittolista",
+    "title": "Pariuta tämä näyttö kalenteriin",
+    "unpin": "Palaa aikatauluun",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Ladataan {{count}}/{{total}} tiedostoa"
   },
   "selectMessage": {
-    "header": "Valitse viesti",
+    "header": "Siirry kohteeseen",
     "nowPlaying": "SOI NYT"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Takaisin aikatauluun",
       "changeMessage": "Pariuta tämä näyttö toiseen kalenteriin tai lopeta aikataulun seuraaminen. Tämän kalenterin ladatut tiedostot poistetaan.",
-      "changeTitle": "Pariutettu: {{group}}",
+      "changeTitle": "Tämä näyttö seuraa: {{group}}",
       "description": "Toista tälle näytölle freeplay.churchissa ajoitettu sisältö ilman, että kenenkään tarvitsee painaa Aloita",
       "label": "Pariuta kalenteriin",
       "notPaired": "Ei pariutettu",
@@ -288,7 +290,7 @@
       "label": "Lataukset"
     },
     "providers": {
-      "description": "Yhdistä sisällöntarjoajat ja valitse tiedotteiden kansio",
+      "description": "Yhdistä palveluntarjoajia ja valitse tiedotteiden kansio",
       "label": "Tarjoajat"
     },
     "slideTitles": {

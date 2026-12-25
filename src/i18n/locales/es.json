@@ -10,13 +10,15 @@
     "removeConfirmTitle": "¿Eliminar {{name}}?",
     "savedHeading": "Proveedores personalizados agregados",
     "submit": "Agregar proveedor",
-    "title": "Agregar un proveedor de contenido personalizado",
+    "title": "Agregar un proveedor personalizado",
+    "urlInvalid": "Ingresa una URL válida que comience con https://",
     "urlLabel": "URL del JSON de configuración del proveedor",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Ingresa la URL del JSON del proveedor."
   },
   "cantConnect": {
-    "help": "Comprueba la conexión a internet de este televisor. Si otras aplicaciones funcionan, es posible que {{name}} no esté disponible. Inténtalo de nuevo en unos minutos.",
-    "openDownloads": "Abrir descargas",
+    "help": "Revisa la conexión a internet de este televisor. Si otras apps funcionan, es posible que {{name}} no esté disponible. Inténtalo de nuevo en unos minutos.",
+    "openDownloads": "Abrir Descargas",
     "title": "No se puede conectar con {{name}}",
     "tryAgain": "Intentar de nuevo"
   },
@@ -26,7 +28,7 @@
     "connected": "Conectado",
     "off": "Desactivado",
     "on": "Activado",
-    "version": "Versión"
+    "version": "Versión {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Tu conexión con {{name}} ha caducado",
@@ -40,7 +42,7 @@
     "noContent": "No hay contenido disponible",
     "pairAgain": "Vincular de nuevo",
     "pickAnnouncements": "Elegir la carpeta de anuncios",
-    "tryDifferentFolder": "Intenta una carpeta diferente"
+    "tryDifferentFolder": "Esta carpeta está vacía. Presiona Atrás para elegir otra."
   },
   "downloads": {
     "delete": "Eliminar",
@@ -51,10 +53,10 @@
     "noDownloads": "Aún no hay descargas"
   },
   "incompleteDownload": {
-    "playAnyway": "Reproducir de todos modos",
+    "playAnyway": "Reproducir igualmente",
     "retry": "Reintentar descarga",
-    "summary_one": "{{count}} de {{total}} archivos no se descargó. Solo se reproducirá mientras este televisor esté en línea.",
-    "summary_other": "{{count}} de {{total}} archivos no se descargaron. Solo se reproducirán mientras este televisor esté en línea."
+    "summary_one": "{{count}} de {{total}} archivos no se descargó. Solo se reproducirá mientras este televisor tenga conexión.",
+    "summary_other": "{{count}} de {{total}} archivos no se descargaron. Solo se reproducirán mientras este televisor tenga conexión."
   },
   "menu": {
     "back": "Atrás"
@@ -77,60 +79,60 @@
     "settings": "Configuración"
   },
   "offline": {
-    "canPlayDownloaded": "Aún puede reproducir la lección que se descargó previamente.",
-    "notDownloaded": "Lamentablemente, la lección aún no se ha descargado para reproducción sin conexión.  Verifique su conexión e inténtelo de nuevo.",
-    "start": "Iniciar",
+    "canPlayDownloaded": "Aún puedes reproducir lo que se descargó previamente.",
+    "notDownloaded": "Aún no se ha descargado nada para reproducir sin conexión. Revisa tu conexión e inténtalo de nuevo.",
+    "start": "Reproducir lo descargado",
     "subtitle": "El acceso a Internet no está disponible actualmente",
-    "title": "Sin conexión:"
+    "title": "Estás sin conexión"
   },
   "planDownload": {
     "downloadingItem": "Descargando elemento {{current}} de {{total}}",
-    "fallbackName": "Plan de servicio",
+    "fallbackName": "Plan del culto",
     "loadFailed": "No se pudo cargar el plan.",
-    "loadFailedSub": "Asegúrese de que haya un plan programado para este tipo de plan.",
+    "loadFailedSub": "Asegúrate de que haya un plan programado para este tipo de plan.",
     "showingSaved": "No se pudo comprobar si hay un plan más reciente. Este es el que está guardado en este televisor.",
     "startPlan": "Iniciar plan",
     "tryAgain": "Intentar de nuevo"
   },
   "planPairing": {
     "connected": "¡Conectado!",
-    "generateFailed": "Error al generar el código de emparejamiento. Inténtelo de nuevo.",
+    "generateFailed": "Error al generar el código de emparejamiento. Inténtalo de nuevo.",
     "generating": "Generando código de emparejamiento...",
-    "instructions": "Ingrese este código en la sección Tipo de plan de B1Admin",
+    "instructions": "Ingresa este código en la sección Tipo de plan de B1Admin",
     "loadingPlan": "Cargando tu plan...",
     "regenerate": "Generar Nuevo Código",
     "secondary": "Nos conectaremos automáticamente una vez aceptado",
     "tryAgain": "Intentar de nuevo",
-    "waiting": "Esperando conexión"
+    "waiting": "Esperando confirmación"
   },
   "privacyPolicy": {
     "header": "Política de privacidad",
     "url": "churchapps.org/privacy",
-    "viewFullPolicy": "Para ver nuestra política de privacidad completa, visite:"
+    "viewFullPolicy": "Para ver nuestra política de privacidad completa, visita:"
   },
   "providerDeviceAuth": {
     "authFailed": "La autenticación falló o fue denegada.",
     "cancel": "Cancelar",
-    "codeExpired": "Código de autenticación caducado. Inténtelo de nuevo.",
+    "codeExpired": "Código de autenticación caducado. Inténtalo de nuevo.",
     "connectTo": "Conectar a {{name}}",
     "connected": "¡Conectado!",
-    "enterCode": "Ingrese este código:",
+    "enterCode": "Ingresa este código:",
     "expiresIn": "El código caduca en {{minutes}} minutos",
     "fallbackProvider": "Proveedor",
-    "initFailed": "Error al inicializar la autenticación. Inténtelo de nuevo.",
+    "initFailed": "Error al inicializar la autenticación. Inténtalo de nuevo.",
     "initializing": "Inicializando autenticación...",
-    "instructions": "Escanee el código QR con su teléfono o visite",
-    "instructionsLine2": "e ingrese el código a continuación",
-    "loadingContent": "Cargando su contenido...",
+    "instructions": "Escanea el código QR con tu teléfono o visita",
+    "instructionsLine2": "e ingresa el código a continuación",
+    "loadingContent": "Cargando tu contenido...",
     "providerNotFound": "Proveedor no encontrado.",
     "regenerate": "Generar Nuevo Código",
     "secondary": "Revisa tu teléfono para confirmar",
     "tryAgain": "Intentar de nuevo",
-    "unexpectedError": "Se produjo un error inesperado. Inténtelo de nuevo.",
-    "waiting": "Esperando autorización"
+    "unexpectedError": "Se produjo un error inesperado. Inténtalo de nuevo.",
+    "waiting": "Esperando confirmación"
   },
   "providerDiscovery": {
-    "apiHint": "En FreeShow, active Configuración > Conexión > WebSocket/REST y permita FreeShow en el firewall del equipo.",
+    "apiHint": "En FreeShow, activa Configuración > Conexión > WebSocket/REST y permite FreeShow en el firewall del equipo.",
     "connectFailed": "No se pudo conectar con ese equipo de FreeShow.",
     "header": "Buscar {{name}}",
     "noneFound": "No se encontraron equipos de FreeShow.",
@@ -145,26 +147,26 @@
     "downloadingItem": "Descargando elemento {{current}} de {{total}}",
     "fallbackTitle": "Contenido",
     "start": "Iniciar",
-    "stream": "Transmitir"
+    "stream": "Ver en línea"
   },
   "providerFormLogin": {
     "cancel": "Cancelar",
     "connected": "¡Conectado!",
     "email": "Correo electrónico",
     "emailPlaceholder": "email@example.com",
-    "enterCredentials": "Ingrese sus credenciales para conectarse",
+    "enterCredentials": "Ingresa tus credenciales para conectarte",
     "fallbackProvider": "Proveedor",
-    "loadingContent": "Cargando su contenido...",
+    "loadingContent": "Cargando tu contenido...",
     "loggingIn": "Iniciando sesión...",
-    "loginFailed": "Error al iniciar sesión. Verifique sus credenciales.",
+    "loginFailed": "Error al iniciar sesión. Verifica tus credenciales.",
     "loginTo": "Iniciar sesión en {{name}}",
-    "missingCredentials": "Por favor ingrese correo electrónico y contraseña",
+    "missingCredentials": "Por favor ingresa correo electrónico y contraseña",
     "notSupported": "Este proveedor no admite el inicio de sesión por formulario",
     "password": "Contraseña",
     "passwordPlaceholder": "Contraseña",
     "providerNotFound": "Proveedor no encontrado",
     "signIn": "Iniciar sesión",
-    "unexpectedError": "Se produjo un error inesperado. Inténtelo de nuevo."
+    "unexpectedError": "Se produjo un error inesperado. Inténtalo de nuevo."
   },
   "providerOAuth": {
     "cancel": "Cancelar",
@@ -172,24 +174,24 @@
     "connected": "¡Conectado!",
     "connecting": "Conectando...",
     "exchangeFailed": "Error al intercambiar el código de autorización por tokens.",
-    "expiresIn": "La sesión caduca en {{minutes}} minutos",
+    "expiresIn": "El código caduca en {{minutes}} min",
     "fallbackProvider": "Proveedor",
     "initializing": "Inicializando autenticación...",
-    "instructionsLine1": "Escanee el código QR con su teléfono para autorizar el acceso.",
-    "instructionsLine2": "Su TV se conectará automáticamente una vez que apruebe.",
-    "invalidGrant": "No se pudo completar la autorización. Inténtelo de nuevo.",
-    "invalidRequest": "La solicitud de inicio de sesión fue rechazada. Inténtelo de nuevo.",
-    "loadingContent": "Cargando su contenido...",
+    "instructionsLine1": "Escanea el código QR con tu teléfono para autorizar el acceso.",
+    "instructionsLine2": "Tu TV se conectará automáticamente una vez que apruebes.",
+    "invalidGrant": "No se pudo completar la autorización. Inténtalo de nuevo.",
+    "invalidRequest": "La solicitud de inicio de sesión fue rechazada. Inténtalo de nuevo.",
+    "loadingContent": "Cargando tu contenido...",
     "providerNotFound": "Proveedor no encontrado.",
     "secondary": "Revisa tu teléfono para confirmar",
-    "serverError": "El inicio de sesión no está disponible temporalmente. Inténtelo de nuevo más tarde.",
-    "sessionExpired": "Sesión de autorización caducada. Inténtelo de nuevo.",
-    "sessionFailed": "Error al crear la sesión de autorización. Inténtelo de nuevo.",
-    "tokenExchangeFailed": "Error en el intercambio de tokens. Inténtelo de nuevo.",
+    "serverError": "El inicio de sesión no está disponible temporalmente. Inténtalo de nuevo más tarde.",
+    "sessionExpired": "Sesión de autorización caducada. Inténtalo de nuevo.",
+    "sessionFailed": "Error al crear la sesión de autorización. Inténtalo de nuevo.",
+    "tokenExchangeFailed": "Error en el intercambio de tokens. Inténtalo de nuevo.",
     "tryAgain": "Intentar de nuevo",
-    "unexpectedError": "Se produjo un error inesperado. Inténtelo de nuevo.",
+    "unexpectedError": "Se produjo un error inesperado. Inténtalo de nuevo.",
     "unsupportedProvider": "Este proveedor no se puede conectar de esta manera.",
-    "waiting": "Esperando autorización"
+    "waiting": "Esperando confirmación"
   },
   "providerSettings": {
     "announcements": {
@@ -233,49 +235,49 @@
     },
     "custom": "Personalizado",
     "errorAlert": {
-      "providerNotFound": "Proveedor {{name}} no encontrado.",
+      "providerNotFound": "No se pudo encontrar {{name}}. Inténtalo de nuevo o reinicia la app.",
       "title": "Error"
     },
-    "header": "Proveedores de contenido",
+    "header": "Proveedores",
     "notSupported": {
-      "message": "La autenticación de {{name}} aún no es compatible.",
+      "message": "{{name}} aún no se puede conectar en este televisor.",
       "title": "No compatible"
     }
   },
   "schedule": {
     "browse": "Explorar contenido",
     "cancel": "Cancelar",
-    "cantConnect": "No se puede conectar para cargar lo que está programado en este momento. Este televisor seguirá intentándolo.",
+    "cantConnect": "No hay conexión para cargar lo programado en este momento. Este televisor lo seguirá intentando.",
     "defaultLoop": "Bucle predeterminado",
     "filesDownloaded": "{{count}} de {{total}} archivos descargados",
-    "instructions": "Escanee con su teléfono o visite",
-    "instructionsEnd": "e ingrese este código",
+    "instructions": "Escanea con tu teléfono o visita",
+    "instructionsEnd": "e ingresa este código",
     "itemOf": "elemento {{current}} de {{total}}",
-    "lastChecked": "Manifiesto #{{rev}} · última comprobación hace {{minutes}} min",
+    "lastChecked": "Programación comprobada hace {{minutes}} min",
     "loading": "Cargando programación...",
-    "loadingSchedule": "Cargando su programación...",
+    "loadingSchedule": "Cargando tu programación...",
     "nextAt": "siguiente: {{title}} a las {{time}}",
     "notReady": "Descargando",
-    "nothingScheduled": "No hay nada programado en este momento",
-    "pin": "Fijar esta lista",
+    "nothingScheduled": "No hay nada programado en este momento. Agrega un evento o un bucle predeterminado a este calendario en freeplay.church.",
+    "pin": "Seguir con esto",
     "readyThrough": "Listo hasta el {{date}}",
     "scheduled": "Programado",
-    "secondary": "Nos conectaremos automáticamente una vez aceptado · caduca en {{time}}",
+    "secondary": "Se conecta en cuanto se ingrese el código · caduca en {{time}}",
     "settings": "Configuración",
-    "title": "Emparejar esta pantalla",
-    "unpin": "Desfijar lista",
+    "title": "Empareja esta pantalla con un calendario",
+    "unpin": "Volver a la programación",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Descargando {{count}} de {{total}} archivos"
   },
   "selectMessage": {
-    "header": "Seleccione un mensaje",
+    "header": "Ir a un elemento",
     "nowPlaying": "REPRODUCIENDO AHORA"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Volver a la programación",
-      "changeMessage": "Empareje esta pantalla con otro calendario o deje de seguir una programación. Se eliminarán los archivos descargados de este calendario.",
-      "changeTitle": "Emparejado con {{group}}",
+      "changeMessage": "Empareja esta pantalla con otro calendario o deja de seguir una programación. Se eliminarán los archivos descargados de este calendario.",
+      "changeTitle": "Esta pantalla sigue {{group}}",
       "description": "Reproduce lo programado para esta pantalla en freeplay.church, sin que nadie tenga que pulsar Iniciar",
       "label": "Emparejar con un calendario",
       "notPaired": "No emparejado",
@@ -288,7 +290,7 @@
       "label": "Descargas"
     },
     "providers": {
-      "description": "Conecta proveedores de contenido y elige la carpeta de anuncios",
+      "description": "Conecta proveedores y elige la carpeta de anuncios",
       "label": "Proveedores"
     },
     "slideTitles": {

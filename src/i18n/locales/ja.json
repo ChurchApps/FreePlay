@@ -10,12 +10,14 @@
     "removeConfirmTitle": "{{name}} を削除しますか？",
     "savedHeading": "追加済みのカスタムプロバイダー",
     "submit": "プロバイダーを追加",
-    "title": "カスタムコンテンツプロバイダーを追加",
+    "title": "カスタムプロバイダーを追加",
+    "urlInvalid": "https:// で始まる有効な URL を入力してください",
     "urlLabel": "プロバイダー設定 JSON の URL",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "プロバイダーの JSON URL を入力してください。"
   },
   "cantConnect": {
-    "help": "このテレビのインターネット接続を確認してください。他のアプリが動作する場合は、{{name}} が停止している可能性があります。数分後にもう一度お試しください。",
+    "help": "このテレビのインターネット接続を確認してください。ほかのアプリが使える場合は、{{name}} に障害が発生している可能性があります。数分後にもう一度お試しください。",
     "openDownloads": "ダウンロードを開く",
     "title": "{{name}} に接続できません",
     "tryAgain": "再試行"
@@ -26,7 +28,7 @@
     "connected": "接続済み",
     "off": "オフ",
     "on": "オン",
-    "version": "バージョン"
+    "version": "バージョン {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "{{name}} への接続の有効期限が切れました",
@@ -40,7 +42,7 @@
     "noContent": "利用可能なコンテンツがありません",
     "pairAgain": "再ペアリング",
     "pickAnnouncements": "お知らせフォルダーを選択",
-    "tryDifferentFolder": "別のフォルダを試す"
+    "tryDifferentFolder": "このフォルダーは空です。「戻る」を押して別のフォルダーを選んでください。"
   },
   "downloads": {
     "delete": "削除",
@@ -52,9 +54,9 @@
   },
   "incompleteDownload": {
     "playAnyway": "このまま再生",
-    "retry": "ダウンロードを再試行",
-    "summary_one": "{{total}} 件中 {{count}} 件のファイルをダウンロードできませんでした。このテレビがオンラインのときのみ再生されます。",
-    "summary_other": "{{total}} 件中 {{count}} 件のファイルをダウンロードできませんでした。これらはこのテレビがオンラインのときのみ再生されます。"
+    "retry": "再ダウンロード",
+    "summary_one": "{{total}}個中{{count}}個のファイルをダウンロードできませんでした。このファイルは、テレビがオンラインのときだけ再生されます。",
+    "summary_other": "{{total}}個中{{count}}個のファイルをダウンロードできませんでした。これらのファイルは、テレビがオンラインのときだけ再生されます。"
   },
   "menu": {
     "back": "戻る"
@@ -77,31 +79,31 @@
     "settings": "設定"
   },
   "offline": {
-    "canPlayDownloaded": "事前にダウンロードしたレッスンは引き続き再生できます。",
-    "notDownloaded": "残念ながら、レッスンはまだオフライン再生用にダウンロードされていません。接続を確認して再度お試しください。",
-    "start": "開始",
+    "canPlayDownloaded": "事前にダウンロードしたコンテンツは引き続き再生できます。",
+    "notDownloaded": "オフライン再生用のコンテンツはまだダウンロードされていません。接続を確認して再度お試しください。",
+    "start": "ダウンロード済みを再生",
     "subtitle": "現在インターネットアクセスが利用できません",
-    "title": "オフライン:"
+    "title": "オフラインです"
   },
   "planDownload": {
     "downloadingItem": "{{total}}個中{{current}}個目をダウンロード中",
-    "fallbackName": "礼拝計画",
-    "loadFailed": "計画を読み込めませんでした。",
-    "loadFailedSub": "この計画タイプの計画が予定されていることを確認してください。",
-    "showingSaved": "新しい計画を確認できませんでした。これはこのテレビに保存されている計画です。",
-    "startPlan": "計画を開始",
+    "fallbackName": "礼拝プラン",
+    "loadFailed": "プランを読み込めませんでした。",
+    "loadFailedSub": "このプランタイプのプランが予定されていることを確認してください。",
+    "showingSaved": "新しいプランを確認できませんでした。これはこのテレビに保存されているプランです。",
+    "startPlan": "プランを開始",
     "tryAgain": "再試行"
   },
   "planPairing": {
     "connected": "接続しました！",
     "generateFailed": "ペアリングコードの生成に失敗しました。再度お試しください。",
     "generating": "ペアリングコードを生成中...",
-    "instructions": "B1Adminの計画タイプセクションにこのコードを入力してください",
+    "instructions": "B1Adminの「プランタイプ」セクションでこのコードを入力してください",
     "loadingPlan": "プランを読み込み中...",
     "regenerate": "新しいコードを生成",
     "secondary": "承認されると自動的に接続します",
     "tryAgain": "再試行",
-    "waiting": "接続を待機中"
+    "waiting": "確認を待っています"
   },
   "privacyPolicy": {
     "header": "プライバシーポリシー",
@@ -124,10 +126,10 @@
     "loadingContent": "コンテンツを読み込み中...",
     "providerNotFound": "プロバイダーが見つかりません。",
     "regenerate": "新しいコードを生成",
-    "secondary": "確認のため電話をご確認ください",
+    "secondary": "スマートフォンを見て確認してください",
     "tryAgain": "再試行",
     "unexpectedError": "予期しないエラーが発生しました。再度お試しください。",
-    "waiting": "認証を待機中"
+    "waiting": "確認を待っています"
   },
   "providerDiscovery": {
     "apiHint": "FreeShow で 設定 > 接続 > WebSocket/REST をオンにし、コンピューターのファイアウォールで FreeShow を許可してください。",
@@ -172,7 +174,7 @@
     "connected": "接続しました!",
     "connecting": "接続中...",
     "exchangeFailed": "認証コードとトークンの交換に失敗しました。",
-    "expiresIn": "セッションは{{minutes}}分後に期限切れになります",
+    "expiresIn": "コードは{{minutes}}分後に期限切れになります",
     "fallbackProvider": "プロバイダー",
     "initializing": "認証を初期化中...",
     "instructionsLine1": "アクセスを承認するために携帯電話でQRコードをスキャンしてください。",
@@ -181,7 +183,7 @@
     "invalidRequest": "サインインのリクエストが拒否されました。再度お試しください。",
     "loadingContent": "コンテンツを読み込み中...",
     "providerNotFound": "プロバイダーが見つかりません。",
-    "secondary": "確認のため電話をご確認ください",
+    "secondary": "スマートフォンを見て確認してください",
     "serverError": "サインインは一時的に利用できません。しばらくしてから再度お試しください。",
     "sessionExpired": "認証セッションの有効期限が切れました。再度お試しください。",
     "sessionFailed": "認証セッションの作成に失敗しました。再度お試しください。",
@@ -189,7 +191,7 @@
     "tryAgain": "再試行",
     "unexpectedError": "予期しないエラーが発生しました。再度お試しください。",
     "unsupportedProvider": "このプロバイダーはこの方法では接続できません。",
-    "waiting": "認証を待機中"
+    "waiting": "確認を待っています"
   },
   "providerSettings": {
     "announcements": {
@@ -233,49 +235,49 @@
     },
     "custom": "カスタム",
     "errorAlert": {
-      "providerNotFound": "プロバイダー{{name}}が見つかりません。",
+      "providerNotFound": "{{name}} が見つかりませんでした。もう一度試すか、アプリを再起動してください。",
       "title": "エラー"
     },
-    "header": "コンテンツプロバイダー",
+    "header": "プロバイダー",
     "notSupported": {
-      "message": "{{name}}認証はまだサポートされていません。",
+      "message": "{{name}} はまだこのテレビでは接続できません。",
       "title": "サポートされていません"
     }
   },
   "schedule": {
     "browse": "コンテンツを閲覧",
     "cancel": "キャンセル",
-    "cantConnect": "接続できないため、現在予定されている内容を読み込めません。このテレビは引き続き接続を試みます。",
+    "cantConnect": "接続できないため、現在の予定を読み込めません。このテレビは接続を試み続けます。",
     "defaultLoop": "デフォルトのループ",
     "filesDownloaded": "{{total}}個中{{count}}個のファイルをダウンロード済み",
     "instructions": "スマートフォンでスキャンするか、",
     "instructionsEnd": "にアクセスしてこのコードを入力してください",
     "itemOf": "{{total}}件中{{current}}件目",
-    "lastChecked": "マニフェスト #{{rev}} · {{minutes}}分前に確認",
+    "lastChecked": "{{minutes}}分前にスケジュールを確認",
     "loading": "スケジュールを読み込み中...",
     "loadingSchedule": "スケジュールを読み込み中...",
     "nextAt": "次: {{time}} に {{title}}",
     "notReady": "ダウンロード中",
-    "nothingScheduled": "現在予定されているものはありません",
-    "pin": "このプレイリストを固定",
+    "nothingScheduled": "現在予定されているものはありません。freeplay.church でこのカレンダーにイベントまたはデフォルトのループを追加してください。",
+    "pin": "これを再生し続ける",
     "readyThrough": "{{date}}まで準備完了",
     "scheduled": "予定済み",
-    "secondary": "承認されると自動的に接続します · 有効期限: あと{{time}}",
+    "secondary": "コードが入力されるとすぐに接続します · 有効期限: あと{{time}}",
     "settings": "設定",
-    "title": "この画面をペアリング",
-    "unpin": "プレイリストの固定を解除",
+    "title": "この画面をカレンダーとペアリング",
+    "unpin": "スケジュールに戻る",
     "url": "freeplay.church/pair",
     "waitingForFiles": "{{total}}個中{{count}}個のファイルをダウンロード中"
   },
   "selectMessage": {
-    "header": "メッセージを選択",
+    "header": "項目に移動",
     "nowPlaying": "再生中"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "スケジュールに戻る",
       "changeMessage": "この画面を別のカレンダーとペアリングするか、スケジュールの追従を停止します。このカレンダー用にダウンロードされたファイルは削除されます。",
-      "changeTitle": "{{group}} とペアリング済み",
+      "changeTitle": "この画面は {{group}} に従っています",
       "description": "freeplay.church でこの画面に予定されている内容を、誰も開始を押さずに再生します",
       "label": "カレンダーとペアリング",
       "notPaired": "ペアリングされていません",
@@ -288,11 +290,11 @@
       "label": "ダウンロード"
     },
     "providers": {
-      "description": "コンテンツプロバイダーを接続し、お知らせフォルダーを選択します",
+      "description": "プロバイダーを接続し、お知らせフォルダーを選択します",
       "label": "プロバイダー"
     },
     "slideTitles": {
-      "description": "新しいスライドや動画の読み込み時にタイトルを短く表示します",
+      "description": "新しいスライドや動画の読み込み時にタイトルを少しの間表示します",
       "label": "スライドのタイトルを表示"
     },
     "tutorials": {

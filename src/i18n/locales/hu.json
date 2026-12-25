@@ -10,14 +10,16 @@
     "removeConfirmTitle": "Eltávolítja: {{name}}?",
     "savedHeading": "Hozzáadott egyéni szolgáltatók",
     "submit": "Szolgáltató hozzáadása",
-    "title": "Egyéni tartalomszolgáltató hozzáadása",
+    "title": "Egyéni szolgáltató hozzáadása",
+    "urlInvalid": "Adjon meg egy érvényes URL-címet, amely így kezdődik: https://",
     "urlLabel": "Szolgáltatói konfiguráció JSON URL-címe",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Adja meg a szolgáltató JSON URL-címét."
   },
   "cantConnect": {
-    "help": "Ellenőrizze ennek a tévének az internetkapcsolatát. Ha más alkalmazások működnek, lehet, hogy a(z) {{name}} nem érhető el. Próbálja újra néhány perc múlva.",
+    "help": "Ellenőrizze a tévé internetkapcsolatát. Ha más alkalmazások működnek, lehet, hogy a(z) {{name}} nem üzemel. Próbálja újra néhány perc múlva.",
     "openDownloads": "Letöltések megnyitása",
-    "title": "Nem lehet csatlakozni ehhez: {{name}}",
+    "title": "Nem lehet csatlakozni: {{name}}",
     "tryAgain": "Próbálja újra"
   },
   "common": {
@@ -40,7 +42,7 @@
     "noContent": "Nincs elérhető tartalom",
     "pairAgain": "Párosítás újra",
     "pickAnnouncements": "Hirdetések Mappájának Kiválasztása",
-    "tryDifferentFolder": "Próbálja meg egy másik mappát"
+    "tryDifferentFolder": "Ez a mappa üres. Másik választásához nyomja meg a Vissza gombot."
   },
   "downloads": {
     "delete": "Törlés",
@@ -51,10 +53,10 @@
     "noDownloads": "Még nincsenek letöltések"
   },
   "incompleteDownload": {
-    "playAnyway": "Lejátszás mindenképp",
-    "retry": "Letöltés újrapróbálása",
-    "summary_one": "{{total}} fájlból {{count}} nem töltődött le. Csak akkor játszható le, ha ez a tévé online van.",
-    "summary_other": "{{total}} fájlból {{count}} nem töltődött le. Ezek csak akkor játszhatók le, ha ez a tévé online van."
+    "playAnyway": "Lejátszás így is",
+    "retry": "Letöltés újra",
+    "summary_one": "{{total}} fájlból {{count}} nem töltődött le. Ez csak akkor játszható le, ha a tévé online van.",
+    "summary_other": "{{total}} fájlból {{count}} nem töltődött le. Ezek csak akkor játszhatók le, ha a tévé online van."
   },
   "menu": {
     "back": "Vissza"
@@ -72,23 +74,23 @@
   "nav": {
     "announcements": "Hirdetések",
     "browse": "Böngészés",
-    "nowPlaying": "Most Játszott",
+    "nowPlaying": "Lejátszás Alatt",
     "plan": "Mai Terv",
     "settings": "Beállítások"
   },
   "offline": {
-    "canPlayDownloaded": "Még mindig lejátszhatja az előre letöltött leckét.",
-    "notDownloaded": "Sajnos a leckét még nem töltötték le offline lejátszáshoz. Ellenőrizze a kapcsolatát, és próbálja újra.",
-    "start": "Indítás",
+    "canPlayDownloaded": "Az előre letöltött tartalmat továbbra is lejátszhatja.",
+    "notDownloaded": "Még semmi sincs letöltve offline lejátszáshoz. Ellenőrizze a kapcsolatát, és próbálja újra.",
+    "start": "Letöltött tartalom lejátszása",
     "subtitle": "Az internet-hozzáférés jelenleg nem érhető el",
-    "title": "Offline:"
+    "title": "Nincs internetkapcsolat"
   },
   "planDownload": {
-    "downloadingItem": "{{current}}. elem letöltése a következőből: {{total}}",
+    "downloadingItem": "Elem letöltése: {{current}} / {{total}}",
     "fallbackName": "Istentisztelet terve",
     "loadFailed": "A terv nem tölthető be.",
-    "loadFailedSub": "Győződjön meg róla, hogy ehhez a terv típushoz van ütemezett terv.",
-    "showingSaved": "Nem sikerült ellenőrizni, van-e újabb terv. Ez az ezen a tévén mentett terv.",
+    "loadFailedSub": "Győződjön meg róla, hogy ehhez a tervtípushoz van ütemezett terv.",
+    "showingSaved": "Nem sikerült újabb tervet keresni. Ez a tévén mentett terv.",
     "startPlan": "Terv indítása",
     "tryAgain": "Próbálja újra"
   },
@@ -96,12 +98,12 @@
     "connected": "Csatlakozva!",
     "generateFailed": "Nem sikerült létrehozni a párosítási kódot. Próbálja újra.",
     "generating": "Párosítási kód létrehozása...",
-    "instructions": "Adja meg ezt a kódot a B1Admin Terv típus szakaszában",
+    "instructions": "Adja meg ezt a kódot a B1Admin Tervtípus szakaszában",
     "loadingPlan": "A terve betöltése...",
     "regenerate": "Új Kód Generálása",
     "secondary": "Elfogadás után automatikusan csatlakozunk",
     "tryAgain": "Próbálja újra",
-    "waiting": "Várakozás kapcsolódásra"
+    "waiting": "Várakozás megerősítésre"
   },
   "privacyPolicy": {
     "header": "Adatvédelmi szabályzat",
@@ -109,7 +111,7 @@
     "viewFullPolicy": "Teljes adatvédelmi szabályzatunk megtekintéséhez látogasson el a következő oldalra:"
   },
   "providerDeviceAuth": {
-    "authFailed": "A hitelesítés sikertelen volt vagy elutasítva.",
+    "authFailed": "A hitelesítés sikertelen volt, vagy elutasították.",
     "cancel": "Mégse",
     "codeExpired": "A hitelesítési kód lejárt. Próbálja újra.",
     "connectTo": "Kapcsolódás a következőhöz: {{name}}",
@@ -127,7 +129,7 @@
     "secondary": "Ellenőrizze telefonját a megerősítéshez",
     "tryAgain": "Próbálja újra",
     "unexpectedError": "Váratlan hiba történt. Próbálja újra.",
-    "waiting": "Várakozás engedélyezésre"
+    "waiting": "Várakozás megerősítésre"
   },
   "providerDiscovery": {
     "apiHint": "A FreeShow-ban kapcsolja be a Beállítások > Kapcsolat > WebSocket/REST opciót, és engedélyezze a FreeShow-t a számítógép tűzfalán.",
@@ -142,7 +144,7 @@
   },
   "providerDownload": {
     "download": "Letöltés",
-    "downloadingItem": "{{current}}. elem letöltése a következőből: {{total}}",
+    "downloadingItem": "Elem letöltése: {{current}} / {{total}}",
     "fallbackTitle": "Tartalom",
     "start": "Indítás",
     "stream": "Streamelés"
@@ -172,7 +174,7 @@
     "connected": "Kapcsolódva!",
     "connecting": "Kapcsolódás...",
     "exchangeFailed": "Nem sikerült az engedélyezési kód cseréje tokenekre.",
-    "expiresIn": "A munkamenet {{minutes}} perc múlva lejár",
+    "expiresIn": "A kód {{minutes}} perc múlva lejár",
     "fallbackProvider": "Szolgáltató",
     "initializing": "Hitelesítés inicializálása...",
     "instructionsLine1": "Olvassa be a QR-kódot a telefonjával a hozzáférés engedélyezéséhez.",
@@ -185,11 +187,11 @@
     "serverError": "A bejelentkezés átmenetileg nem érhető el. Próbálja újra később.",
     "sessionExpired": "Az engedélyezési munkamenet lejárt. Próbálja újra.",
     "sessionFailed": "Nem sikerült létrehozni az engedélyezési munkamenetet. Próbálja újra.",
-    "tokenExchangeFailed": "A token csere sikertelen. Próbálja újra.",
+    "tokenExchangeFailed": "A tokencsere sikertelen. Próbálja újra.",
     "tryAgain": "Próbálja újra",
     "unexpectedError": "Váratlan hiba történt. Próbálja újra.",
     "unsupportedProvider": "Ez a szolgáltató nem csatlakoztatható ezen a módon.",
-    "waiting": "Várakozás engedélyezésre"
+    "waiting": "Várakozás megerősítésre"
   },
   "providerSettings": {
     "announcements": {
@@ -233,50 +235,50 @@
     },
     "custom": "Egyéni",
     "errorAlert": {
-      "providerNotFound": "{{name}} szolgáltató nem található.",
+      "providerNotFound": "{{name}} nem található. Próbálja újra, vagy indítsa újra az alkalmazást.",
       "title": "Hiba"
     },
-    "header": "Tartalomszolgáltatók",
+    "header": "Szolgáltatók",
     "notSupported": {
-      "message": "A {{name}} hitelesítés még nem támogatott.",
+      "message": "{{name}} ezen a tévén még nem csatlakoztatható.",
       "title": "Nem támogatott"
     }
   },
   "schedule": {
     "browse": "Tartalom böngészése",
     "cancel": "Mégse",
-    "cantConnect": "Nem lehet csatlakozni a most ütemezett tartalom betöltéséhez. Ez a tévé tovább próbálkozik.",
-    "defaultLoop": "Alapértelmezett ismétlés",
+    "cantConnect": "Nincs kapcsolat a most ütemezett tartalom betöltéséhez. A tévé tovább próbálkozik.",
+    "defaultLoop": "Alapértelmezett műsor",
     "filesDownloaded": "{{total}} fájlból {{count}} letöltve",
     "instructions": "Olvassa be a telefonjával, vagy nyissa meg ezt az oldalt:",
     "instructionsEnd": "és adja meg ezt a kódot",
     "itemOf": "{{current}}. elem / {{total}}",
-    "lastChecked": "Manifest #{{rev}} · utoljára ellenőrizve {{minutes}} perce",
+    "lastChecked": "Ütemezés ellenőrizve {{minutes}} perce",
     "loading": "Ütemezés betöltése...",
     "loadingSchedule": "Az ütemezése betöltése...",
     "nextAt": "következő: {{title}}, {{time}}",
     "notReady": "Letöltés",
-    "nothingScheduled": "Jelenleg nincs semmi ütemezve",
-    "pin": "Lejátszási lista rögzítése",
+    "nothingScheduled": "Jelenleg nincs semmi ütemezve. Adjon hozzá eseményt vagy alapértelmezett műsort ehhez a naptárhoz a freeplay.church oldalon.",
+    "pin": "Ez menjen tovább",
     "readyThrough": "Kész eddig: {{date}}",
     "scheduled": "Ütemezve",
-    "secondary": "Elfogadás után automatikusan csatlakozunk · lejár: {{time}}",
+    "secondary": "A kód megadása után azonnal csatlakozik · lejár: {{time}}",
     "settings": "Beállítások",
-    "title": "Képernyő párosítása",
-    "unpin": "Rögzítés feloldása",
+    "title": "Képernyő párosítása naptárral",
+    "unpin": "Vissza az ütemezéshez",
     "url": "freeplay.church/pair",
     "waitingForFiles": "{{total}} fájlból {{count}} letöltése"
   },
   "selectMessage": {
-    "header": "Válasszon üzenetet",
-    "nowPlaying": "MOST JÁTSSZIK"
+    "header": "Ugrás egy elemre",
+    "nowPlaying": "LEJÁTSZÁS ALATT"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Vissza az ütemezéshez",
       "changeMessage": "Párosítsa ezt a képernyőt egy másik naptárral, vagy hagyja abba az ütemezés követését. A naptárhoz letöltött fájlok törlődnek.",
-      "changeTitle": "Párosítva: {{group}}",
-      "description": "A freeplay.church oldalon erre a képernyőre ütemezett tartalom lejátszása anélkül, hogy bárkinek meg kellene nyomnia a Start gombot",
+      "changeTitle": "A képernyő ezt követi: {{group}}",
+      "description": "A freeplay.church oldalon erre a képernyőre ütemezett tartalom lejátszása anélkül, hogy bárkinek meg kellene nyomnia az Indítás gombot",
       "label": "Párosítás naptárral",
       "notPaired": "Nincs párosítva",
       "repair": "Párosítás másik naptárral",
@@ -288,7 +290,7 @@
       "label": "Letöltések"
     },
     "providers": {
-      "description": "Tartalomszolgáltatók csatlakoztatása és a hirdetések mappájának kiválasztása",
+      "description": "Szolgáltatók csatlakoztatása és a hirdetések mappájának kiválasztása",
       "label": "Szolgáltatók"
     },
     "slideTitles": {

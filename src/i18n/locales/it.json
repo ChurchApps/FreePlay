@@ -10,9 +10,11 @@
     "removeConfirmTitle": "Rimuovere {{name}}?",
     "savedHeading": "Provider personalizzati aggiunti",
     "submit": "Aggiungi provider",
-    "title": "Aggiungi un provider di contenuti personalizzato",
+    "title": "Aggiungi un provider personalizzato",
+    "urlInvalid": "Inserisci un URL valido che inizi con https://",
     "urlLabel": "URL JSON di configurazione del provider",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Inserisci l'URL JSON del provider."
   },
   "cantConnect": {
     "help": "Controlla la connessione a Internet di questa TV. Se le altre app funzionano, {{name}} potrebbe non essere disponibile. Riprova tra qualche minuto.",
@@ -26,7 +28,7 @@
     "connected": "Connesso",
     "off": "Disattivato",
     "on": "Attivato",
-    "version": "Versione"
+    "version": "Versione {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "La connessione a {{name}} è scaduta",
@@ -40,7 +42,7 @@
     "noContent": "Nessun contenuto disponibile",
     "pairAgain": "Associa di nuovo",
     "pickAnnouncements": "Scegli la Cartella degli Annunci",
-    "tryDifferentFolder": "Prova una cartella diversa"
+    "tryDifferentFolder": "Questa cartella è vuota. Premi Indietro per sceglierne un'altra."
   },
   "downloads": {
     "delete": "Elimina",
@@ -52,7 +54,7 @@
   },
   "incompleteDownload": {
     "playAnyway": "Riproduci comunque",
-    "retry": "Riprova download",
+    "retry": "Riprova il download",
     "summary_one": "{{count}} file su {{total}} non è stato scaricato. Verrà riprodotto solo quando questa TV è online.",
     "summary_other": "{{count}} file su {{total}} non sono stati scaricati. Verranno riprodotti solo quando questa TV è online."
   },
@@ -77,18 +79,18 @@
     "settings": "Impostazioni"
   },
   "offline": {
-    "canPlayDownloaded": "Puoi comunque riprodurre la lezione che è stata scaricata in anticipo.",
-    "notDownloaded": "Sfortunatamente la lezione non è ancora stata scaricata per la riproduzione offline.  Controlla la connessione e riprova.",
-    "start": "Avvia",
+    "canPlayDownloaded": "Puoi comunque riprodurre ciò che è stato scaricato in anticipo.",
+    "notDownloaded": "Non è ancora stato scaricato nulla per la riproduzione offline. Controlla la connessione e riprova.",
+    "start": "Riproduci contenuti scaricati",
     "subtitle": "L'accesso a Internet non è attualmente disponibile",
-    "title": "Offline:"
+    "title": "Sei offline"
   },
   "planDownload": {
     "downloadingItem": "Download elemento {{current}} di {{total}}",
-    "fallbackName": "Piano del servizio",
+    "fallbackName": "Piano del culto",
     "loadFailed": "Impossibile caricare il piano.",
     "loadFailedSub": "Assicurati che sia programmato un piano per questo tipo di piano.",
-    "showingSaved": "Impossibile verificare se esiste un piano più recente. Questo è quello salvato su questa TV.",
+    "showingSaved": "Impossibile verificare se c'è un piano più recente. Questo è quello salvato su questa TV.",
     "startPlan": "Avvia piano",
     "tryAgain": "Riprova"
   },
@@ -101,7 +103,7 @@
     "regenerate": "Genera Nuovo Codice",
     "secondary": "Ci connetteremo automaticamente una volta accettato",
     "tryAgain": "Riprova",
-    "waiting": "In attesa di connessione"
+    "waiting": "In attesa di conferma"
   },
   "privacyPolicy": {
     "header": "Informativa sulla privacy",
@@ -116,18 +118,18 @@
     "connected": "Connesso!",
     "enterCode": "Inserisci questo codice:",
     "expiresIn": "Il codice scade tra {{minutes}} minuti",
-    "fallbackProvider": "Fornitore",
+    "fallbackProvider": "Provider",
     "initFailed": "Inizializzazione dell'autenticazione non riuscita. Riprova.",
     "initializing": "Inizializzazione dell'autenticazione...",
     "instructions": "Scansiona il codice QR con il telefono o visita",
     "instructionsLine2": "e inserisci il codice qui sotto",
     "loadingContent": "Caricamento dei tuoi contenuti...",
-    "providerNotFound": "Fornitore non trovato.",
+    "providerNotFound": "Provider non trovato.",
     "regenerate": "Genera Nuovo Codice",
     "secondary": "Controlla il tuo telefono per confermare",
     "tryAgain": "Riprova",
     "unexpectedError": "Si è verificato un errore imprevisto. Riprova.",
-    "waiting": "In attesa di autorizzazione"
+    "waiting": "In attesa di conferma"
   },
   "providerDiscovery": {
     "apiHint": "In FreeShow, attiva Impostazioni > Connessione > WebSocket/REST e consenti FreeShow nel firewall del computer.",
@@ -145,7 +147,7 @@
     "downloadingItem": "Download elemento {{current}} di {{total}}",
     "fallbackTitle": "Contenuto",
     "start": "Avvia",
-    "stream": "Trasmetti"
+    "stream": "Riproduci in streaming"
   },
   "providerFormLogin": {
     "cancel": "Annulla",
@@ -153,16 +155,16 @@
     "email": "Email",
     "emailPlaceholder": "email@example.com",
     "enterCredentials": "Inserisci le tue credenziali per connetterti",
-    "fallbackProvider": "Fornitore",
+    "fallbackProvider": "Provider",
     "loadingContent": "Caricamento dei tuoi contenuti...",
     "loggingIn": "Accesso in corso...",
     "loginFailed": "Accesso non riuscito. Controlla le tue credenziali.",
     "loginTo": "Accedi a {{name}}",
     "missingCredentials": "Inserisci email e password",
-    "notSupported": "Questo fornitore non supporta l'accesso tramite modulo",
+    "notSupported": "Questo provider non supporta l'accesso tramite modulo",
     "password": "Password",
     "passwordPlaceholder": "Password",
-    "providerNotFound": "Fornitore non trovato",
+    "providerNotFound": "Provider non trovato",
     "signIn": "Accedi",
     "unexpectedError": "Si è verificato un errore imprevisto. Riprova."
   },
@@ -172,15 +174,15 @@
     "connected": "Connesso!",
     "connecting": "Connessione in corso...",
     "exchangeFailed": "Scambio del codice di autorizzazione con i token non riuscito.",
-    "expiresIn": "La sessione scade tra {{minutes}} minuti",
-    "fallbackProvider": "Fornitore",
+    "expiresIn": "Il codice scade tra {{minutes}} min",
+    "fallbackProvider": "Provider",
     "initializing": "Inizializzazione dell'autenticazione...",
     "instructionsLine1": "Scansiona il codice QR con il telefono per autorizzare l'accesso.",
     "instructionsLine2": "La tua TV si connetterà automaticamente una volta approvato.",
     "invalidGrant": "Impossibile completare l'autorizzazione. Riprova.",
     "invalidRequest": "La richiesta di accesso è stata rifiutata. Riprova.",
     "loadingContent": "Caricamento dei tuoi contenuti...",
-    "providerNotFound": "Fornitore non trovato.",
+    "providerNotFound": "Provider non trovato.",
     "secondary": "Controlla il tuo telefono per confermare",
     "serverError": "L'accesso è temporaneamente non disponibile. Riprova più tardi.",
     "sessionExpired": "Sessione di autorizzazione scaduta. Riprova.",
@@ -189,7 +191,7 @@
     "tryAgain": "Riprova",
     "unexpectedError": "Si è verificato un errore imprevisto. Riprova.",
     "unsupportedProvider": "Questo provider non può essere collegato in questo modo.",
-    "waiting": "In attesa di autorizzazione"
+    "waiting": "In attesa di conferma"
   },
   "providerSettings": {
     "announcements": {
@@ -233,49 +235,49 @@
     },
     "custom": "Personalizzato",
     "errorAlert": {
-      "providerNotFound": "Fornitore {{name}} non trovato.",
+      "providerNotFound": "Impossibile trovare {{name}}. Riprova o riavvia l'app.",
       "title": "Errore"
     },
-    "header": "Fornitori di contenuti",
+    "header": "Provider",
     "notSupported": {
-      "message": "L'autenticazione di {{name}} non è ancora supportata.",
+      "message": "{{name}} non può ancora essere connesso su questa TV.",
       "title": "Non supportato"
     }
   },
   "schedule": {
     "browse": "Sfoglia contenuti",
     "cancel": "Annulla",
-    "cantConnect": "Impossibile connettersi per caricare ciò che è programmato in questo momento. Questa TV continuerà a riprovare.",
+    "cantConnect": "Impossibile connettersi per caricare ciò che è in programma ora. Questa TV continuerà a riprovare.",
     "defaultLoop": "Loop predefinito",
     "filesDownloaded": "{{count}} di {{total}} file scaricati",
     "instructions": "Scansiona con il telefono oppure vai su",
     "instructionsEnd": "e inserisci questo codice",
     "itemOf": "elemento {{current}} di {{total}}",
-    "lastChecked": "Manifest #{{rev}} · ultimo controllo {{minutes}} min fa",
+    "lastChecked": "Programmazione controllata {{minutes}} min fa",
     "loading": "Caricamento programmazione...",
     "loadingSchedule": "Caricamento della tua programmazione...",
     "nextAt": "prossimo: {{title}} alle {{time}}",
     "notReady": "Download in corso",
-    "nothingScheduled": "Al momento non c'è nulla in programma",
-    "pin": "Fissa questa playlist",
+    "nothingScheduled": "Al momento non c'è nulla in programma. Aggiungi un evento o un loop predefinito a questo calendario su freeplay.church.",
+    "pin": "Continua con questo",
     "readyThrough": "Pronto fino al {{date}}",
     "scheduled": "In programma",
-    "secondary": "Ci connetteremo automaticamente una volta accettato · scade tra {{time}}",
+    "secondary": "Si connette appena viene inserito il codice · scade tra {{time}}",
     "settings": "Impostazioni",
-    "title": "Abbina questo schermo",
-    "unpin": "Sblocca playlist",
+    "title": "Abbina questo schermo a un calendario",
+    "unpin": "Riprendi la programmazione",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Download di {{count}} di {{total}} file"
   },
   "selectMessage": {
-    "header": "Seleziona un messaggio",
+    "header": "Vai a un elemento",
     "nowPlaying": "IN RIPRODUZIONE ORA"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Torna alla programmazione",
       "changeMessage": "Abbina questo schermo a un altro calendario o smetti di seguire una programmazione. I file scaricati per questo calendario verranno rimossi.",
-      "changeTitle": "Abbinato a {{group}}",
+      "changeTitle": "Questo schermo segue {{group}}",
       "description": "Riproduci ciò che è programmato per questo schermo su freeplay.church, senza che nessuno debba premere Avvia",
       "label": "Abbina a un calendario",
       "notPaired": "Non abbinato",
@@ -288,8 +290,8 @@
       "label": "Download"
     },
     "providers": {
-      "description": "Collega i provider di contenuti e scegli la cartella degli annunci",
-      "label": "Fornitori"
+      "description": "Connetti i provider e scegli la cartella degli annunci",
+      "label": "Provider"
     },
     "slideTitles": {
       "description": "Mostra brevemente il titolo quando viene caricata una nuova diapositiva o un nuovo video",

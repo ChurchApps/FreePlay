@@ -10,12 +10,14 @@
     "removeConfirmTitle": "Odstrániť {{name}}?",
     "savedHeading": "Pridaní vlastní poskytovatelia",
     "submit": "Pridať poskytovateľa",
-    "title": "Pridať vlastného poskytovateľa obsahu",
+    "title": "Pridať vlastného poskytovateľa",
+    "urlInvalid": "Zadajte platnú adresu URL, ktorá sa začína https://",
     "urlLabel": "URL konfiguračného súboru JSON poskytovateľa",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Zadajte adresu URL súboru JSON poskytovateľa."
   },
   "cantConnect": {
-    "help": "Skontrolujte pripojenie tohto televízora na internet. Ak ostatné aplikácie fungujú, {{name}} môže mať výpadok. Skúste to znova o niekoľko minút.",
+    "help": "Skontrolujte pripojenie tohto televízora k internetu. Ak iné aplikácie fungujú, {{name}} môže mať výpadok. Skúste to znova o pár minút.",
     "openDownloads": "Otvoriť stiahnuté súbory",
     "title": "Nedá sa pripojiť k {{name}}",
     "tryAgain": "Skúsiť znova"
@@ -26,7 +28,7 @@
     "connected": "Pripojené",
     "off": "Vypnuté",
     "on": "Zapnuté",
-    "version": "Verzia: {{version}}"
+    "version": "Verzia {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Vaše pripojenie k {{name}} vypršalo",
@@ -40,7 +42,7 @@
     "noContent": "Nie je k dispozícii žiadny obsah",
     "pairAgain": "Spárovať znova",
     "pickAnnouncements": "Vyberte Priečinok Oznámení",
-    "tryDifferentFolder": "Skúste inú zložku"
+    "tryDifferentFolder": "Tento priečinok je prázdny. Stlačte Späť a vyberte iný."
   },
   "downloads": {
     "delete": "Odstrániť",
@@ -51,10 +53,10 @@
     "noDownloads": "Zatiaľ žiadne stiahnuté súbory"
   },
   "incompleteDownload": {
-    "playAnyway": "Aj tak prehrať",
-    "retry": "Skúsiť stiahnuť znova",
-    "summary_one": "Nestiahol sa {{count}} z {{total}} súborov. Prehrá sa, iba keď je tento televízor online.",
-    "summary_other": "Počet súborov, ktoré sa nestiahli: {{count}} z {{total}}. Prehrajú sa, iba keď je tento televízor online."
+    "playAnyway": "Napriek tomu prehrať",
+    "retry": "Stiahnuť znova",
+    "summary_one": "{{count}} z {{total}} súborov sa nestiahol. Prehrá sa, len keď bude tento televízor online.",
+    "summary_other": "Nestiahnuté súbory: {{count}} z {{total}}. Prehrajú sa, len keď bude tento televízor online."
   },
   "menu": {
     "back": "Späť"
@@ -65,7 +67,7 @@
     "loadingVideo": "Načítava sa video...",
     "playbackFailed": "Prehrávanie zlyhalo",
     "playbackFailedSub": "Stlačte späť pre návrat",
-    "reconnecting": "Obnovuje sa pripojenie...",
+    "reconnecting": "Opätovné pripájanie...",
     "skippingNext": "Preskakovanie na ďalšiu položku...",
     "videoFailed": "Video sa nepodarilo načítať"
   },
@@ -77,18 +79,18 @@
     "settings": "Nastavenia"
   },
   "offline": {
-    "canPlayDownloaded": "Stále môžete prehrať lekciu, ktorá bola stiahnutá vopred.",
-    "notDownloaded": "Bohužiaľ, lekcia ešte nebola stiahnutá na offline prehrávanie. Skontrolujte pripojenie a skúste to znova.",
-    "start": "Spustiť",
+    "canPlayDownloaded": "Stále môžete prehrať to, čo bolo stiahnuté vopred.",
+    "notDownloaded": "Na offline prehrávanie zatiaľ nie je nič stiahnuté. Skontrolujte pripojenie a skúste to znova.",
+    "start": "Prehrať stiahnutý obsah",
     "subtitle": "Prístup na internet nie je momentálne k dispozícii",
-    "title": "Offline:"
+    "title": "Ste offline"
   },
   "planDownload": {
     "downloadingItem": "Sťahovanie položky {{current}} z {{total}}",
     "fallbackName": "Plán bohoslužby",
     "loadFailed": "Plán sa nepodarilo načítať.",
     "loadFailedSub": "Uistite sa, že pre tento typ plánu je naplánovaný plán.",
-    "showingSaved": "Nepodarilo sa zistiť, či existuje novší plán. Toto je plán uložený v tomto televízore.",
+    "showingSaved": "Nepodarilo sa overiť, či existuje novší plán. Toto je plán uložený v tomto televízore.",
     "startPlan": "Spustiť plán",
     "tryAgain": "Skúsiť znova"
   },
@@ -101,7 +103,7 @@
     "regenerate": "Vygenerovať Nový Kód",
     "secondary": "Po prijatí sa automaticky pripojíme",
     "tryAgain": "Skúsiť znova",
-    "waiting": "Čaká sa na pripojenie"
+    "waiting": "Čaká sa na potvrdenie"
   },
   "privacyPolicy": {
     "header": "Zásady ochrany osobných údajov",
@@ -127,7 +129,7 @@
     "secondary": "Skontrolujte telefón na potvrdenie",
     "tryAgain": "Skúsiť znova",
     "unexpectedError": "Vyskytla sa neočakávaná chyba. Skúste to znova.",
-    "waiting": "Čaká sa na autorizáciu"
+    "waiting": "Čaká sa na potvrdenie"
   },
   "providerDiscovery": {
     "apiHint": "Vo FreeShow zapnite Nastavenia > Pripojenie > WebSocket/REST a povoľte FreeShow vo firewalle počítača.",
@@ -172,7 +174,7 @@
     "connected": "Pripojené!",
     "connecting": "Pripájanie...",
     "exchangeFailed": "Nepodarilo sa vymeniť autorizačný kód za tokeny.",
-    "expiresIn": "Relácia vyprší o {{minutes}} min.",
+    "expiresIn": "Kód vyprší o {{minutes}} min.",
     "fallbackProvider": "Poskytovateľ",
     "initializing": "Inicializuje sa overovanie...",
     "instructionsLine1": "Naskenujte QR kód telefónom na autorizáciu prístupu.",
@@ -189,7 +191,7 @@
     "tryAgain": "Skúsiť znova",
     "unexpectedError": "Vyskytla sa neočakávaná chyba. Skúste to znova.",
     "unsupportedProvider": "Tohto poskytovateľa nie je možné pripojiť týmto spôsobom.",
-    "waiting": "Čaká sa na autorizáciu"
+    "waiting": "Čaká sa na potvrdenie"
   },
   "providerSettings": {
     "announcements": {
@@ -214,7 +216,7 @@
     "header": "Nastavenia Poskytovateľa",
     "library": {
       "description": "Zobraziť knižnicu obsahu tohto poskytovateľa v ponuke",
-      "label": "Prehľadávať Knižnicu"
+      "label": "Prehliadať Knižnicu"
     },
     "removeCustom": "Odstrániť vlastného poskytovateľa",
     "updateCustom": {
@@ -233,49 +235,49 @@
     },
     "custom": "Vlastný",
     "errorAlert": {
-      "providerNotFound": "Poskytovateľ {{name}} nebol nájdený.",
+      "providerNotFound": "Poskytovateľ {{name}} sa nenašiel. Skúste to znova alebo reštartujte aplikáciu.",
       "title": "Chyba"
     },
-    "header": "Poskytovatelia obsahu",
+    "header": "Poskytovatelia",
     "notSupported": {
-      "message": "Overenie {{name}} ešte nie je podporované.",
+      "message": "{{name}} sa na tomto televízore zatiaľ nedá pripojiť.",
       "title": "Nepodporované"
     }
   },
   "schedule": {
     "browse": "Prehliadať obsah",
     "cancel": "Zrušiť",
-    "cantConnect": "Nedá sa pripojiť a načítať, čo je práve naplánované. Tento televízor to bude skúšať ďalej.",
+    "cantConnect": "Nedá sa pripojiť a načítať, čo je teraz naplánované. Televízor to bude skúšať ďalej.",
     "defaultLoop": "Predvolená slučka",
     "filesDownloaded": "Stiahnuté {{count}} z {{total}} súborov",
     "instructions": "Naskenujte telefónom alebo prejdite na",
     "instructionsEnd": "a zadajte tento kód",
     "itemOf": "položka {{current}} z {{total}}",
-    "lastChecked": "Manifest #{{rev}} · naposledy skontrolované pred {{minutes}} min",
+    "lastChecked": "Rozvrh skontrolovaný pred {{minutes}} min",
     "loading": "Načítava sa rozvrh...",
     "loadingSchedule": "Načítava sa váš rozvrh...",
     "nextAt": "ďalej: {{title}} o {{time}}",
     "notReady": "Sťahuje sa",
-    "nothingScheduled": "Momentálne nie je nič naplánované",
-    "pin": "Pripnúť tento playlist",
+    "nothingScheduled": "Momentálne nie je nič naplánované. Pridajte do tohto kalendára udalosť alebo predvolenú slučku na freeplay.church.",
+    "pin": "Prehrávať ďalej toto",
     "readyThrough": "Pripravené do {{date}}",
     "scheduled": "Naplánované",
-    "secondary": "Po prijatí sa automaticky pripojíme · vyprší o {{time}}",
+    "secondary": "Pripojí sa hneď po zadaní kódu · vyprší o {{time}}",
     "settings": "Nastavenia",
-    "title": "Spárujte túto obrazovku",
-    "unpin": "Odopnúť playlist",
+    "title": "Spárujte túto obrazovku s kalendárom",
+    "unpin": "Späť k rozvrhu",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Sťahuje sa {{count}} z {{total}} súborov"
   },
   "selectMessage": {
-    "header": "Vyberte správu",
+    "header": "Prejsť na položku",
     "nowPlaying": "PRÁVE SA PREHRÁVA"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Späť na rozvrh",
       "changeMessage": "Spárujte túto obrazovku s iným kalendárom alebo prestaňte sledovať rozvrh. Stiahnuté súbory pre tento kalendár sa odstránia.",
-      "changeTitle": "Spárované s {{group}}",
+      "changeTitle": "Táto obrazovka prehráva: {{group}}",
       "description": "Prehrávajte to, čo je pre túto obrazovku naplánované na freeplay.church, bez toho, aby niekto stláčal Štart",
       "label": "Spárovať s kalendárom",
       "notPaired": "Nespárované",
@@ -288,7 +290,7 @@
       "label": "Stiahnuté súbory"
     },
     "providers": {
-      "description": "Pripojte poskytovateľov obsahu a vyberte priečinok oznámení",
+      "description": "Pripojte poskytovateľov a vyberte priečinok oznámení",
       "label": "Poskytovatelia"
     },
     "slideTitles": {

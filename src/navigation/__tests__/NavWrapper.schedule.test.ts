@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 
 // Render NavWrapper as a plain function call with hooks stubbed; NavItem is a host string so its props stay in the tree.
 let mockScheduled = false;
+let pressKey: (evt: any) => void = () => {};
+const mockI18nManager = { isRTL: false };
 const actualReact = (await import("react")).default;
 const reactMock = {
   ...actualReact,
@@ -20,7 +22,8 @@ mock.module("react-native", {
     Animated: { View: "Animated.View", Value: function () { return { interpolate: () => "8%" }; }, timing: () => ({ start: () => {} }) },
     Easing: { out: () => {}, cubic: () => {} },
     findNodeHandle: () => null,
-    useTVEventHandler: () => {}
+    I18nManager: mockI18nManager,
+    useTVEventHandler: (handler: any) => { pressKey = handler; }
   }
 });
 mock.module("react-i18next", { exports: { useTranslation: () => ({ t: (key: string) => key }) } });
@@ -67,4 +70,19 @@ describe("NavWrapper Now Playing item", () => {
     assert.equal(find(render(), "nav-item-schedule"), null);
     assert.notEqual(find(render(), "nav-item-settings"), null);
   });
+});
+
+describe("NavWrapper sidebar keys", () => {
+  for (const [isRTL, closes, ignored] of [[false, "right", "left"], [true, "left", "right"]] as const) {
+    it(`${closes} closes the sidebar when the layout is ${isRTL ? "right-to-left" : "left-to-right"}`, () => {
+      mockI18nManager.isRTL = isRTL;
+      const sidebarState = mock.fn();
+      NavWrapper({ screen: null as any, navigateTo: () => {}, sidebarState, sidebarExpanded: true });
+      pressKey({ eventType: ignored });
+      assert.equal(sidebarState.mock.callCount(), 0);
+      pressKey({ eventType: closes });
+      assert.deepEqual(sidebarState.mock.calls.map((c) => c.arguments), [[false]]);
+      mockI18nManager.isRTL = false;
+    });
+  }
 });

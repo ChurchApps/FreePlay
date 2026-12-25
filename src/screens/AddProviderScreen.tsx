@@ -90,6 +90,9 @@ export const AddProviderScreen = (props: Props) => {
   const handleAdd = async () => {
     if (loading) return;
     setError(null);
+    const address = url.trim();
+    if (!address) { setError(t("addProvider.urlRequired")); return; }
+    if (!/^https:\/\/[^\s/]+\.\S+$/i.test(address)) { setError(t("addProvider.urlInvalid")); return; }
     setLoading(true);
     try {
       const saved = await ProviderSyncHelper.addCustomProvider(url);

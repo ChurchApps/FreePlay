@@ -10,12 +10,14 @@
     "removeConfirmTitle": "Xóa {{name}}?",
     "savedHeading": "Nhà cung cấp tùy chỉnh đã thêm",
     "submit": "Thêm nhà cung cấp",
-    "title": "Thêm nhà cung cấp nội dung tùy chỉnh",
+    "title": "Thêm nhà cung cấp tùy chỉnh",
+    "urlInvalid": "Nhập URL hợp lệ bắt đầu bằng https://",
     "urlLabel": "URL JSON cấu hình nhà cung cấp",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Nhập URL JSON của nhà cung cấp."
   },
   "cantConnect": {
-    "help": "Hãy kiểm tra kết nối internet của TV này. Nếu các ứng dụng khác vẫn hoạt động, có thể {{name}} đang gặp sự cố. Hãy thử lại sau vài phút.",
+    "help": "Hãy kiểm tra kết nối Internet của TV này. Nếu các ứng dụng khác vẫn hoạt động, có thể {{name}} đang gặp sự cố. Hãy thử lại sau vài phút.",
     "openDownloads": "Mở mục Tải xuống",
     "title": "Không thể kết nối với {{name}}",
     "tryAgain": "Thử lại"
@@ -26,7 +28,7 @@
     "connected": "Đã kết nối",
     "off": "Tắt",
     "on": "Bật",
-    "version": "Phiên bản: {{version}}"
+    "version": "Phiên bản {{version}}"
   },
   "contentBrowser": {
     "connectionExpired": "Kết nối {{name}} của bạn đã hết hạn",
@@ -40,7 +42,7 @@
     "noContent": "Không có nội dung khả dụng",
     "pairAgain": "Ghép nối lại",
     "pickAnnouncements": "Chọn Thư Mục Thông Báo",
-    "tryDifferentFolder": "Hãy thử một thư mục khác"
+    "tryDifferentFolder": "Thư mục này trống. Nhấn Quay lại để chọn thư mục khác."
   },
   "downloads": {
     "delete": "Xóa",
@@ -52,9 +54,9 @@
   },
   "incompleteDownload": {
     "playAnyway": "Vẫn phát",
-    "retry": "Thử tải xuống lại",
-    "summary_one": "{{count}} trong số {{total}} tệp chưa được tải xuống. Tệp này sẽ chỉ phát khi TV này trực tuyến.",
-    "summary_other": "{{count}} trong số {{total}} tệp chưa được tải xuống. Các tệp này sẽ chỉ phát khi TV này trực tuyến."
+    "retry": "Tải lại",
+    "summary_one": "{{count}}/{{total}} tệp chưa tải xuống được. Tệp này chỉ phát khi TV có kết nối mạng.",
+    "summary_other": "{{count}}/{{total}} tệp chưa tải xuống được. Các tệp này chỉ phát khi TV có kết nối mạng."
   },
   "menu": {
     "back": "Quay lại"
@@ -63,7 +65,7 @@
     "imageFailed": "Không tải được hình ảnh",
     "loadingImage": "Đang tải hình ảnh...",
     "loadingVideo": "Đang tải video...",
-    "playbackFailed": "Phát lại thất bại",
+    "playbackFailed": "Không phát được",
     "playbackFailedSub": "Nhấn quay lại để trở về",
     "reconnecting": "Đang kết nối lại...",
     "skippingNext": "Đang chuyển sang mục tiếp theo...",
@@ -77,11 +79,11 @@
     "settings": "Cài đặt"
   },
   "offline": {
-    "canPlayDownloaded": "Bạn vẫn có thể phát bài học đã được tải xuống trước.",
-    "notDownloaded": "Tiếc là bài học chưa được tải xuống để phát ngoại tuyến. Vui lòng kiểm tra kết nối và thử lại.",
-    "start": "Bắt Đầu",
+    "canPlayDownloaded": "Bạn vẫn có thể phát nội dung đã tải xuống trước.",
+    "notDownloaded": "Chưa có nội dung nào được tải xuống để phát ngoại tuyến. Vui lòng kiểm tra kết nối và thử lại.",
+    "start": "Phát nội dung đã tải",
     "subtitle": "Hiện không có truy cập Internet",
-    "title": "Ngoại tuyến:"
+    "title": "Bạn đang ngoại tuyến"
   },
   "planDownload": {
     "downloadingItem": "Đang tải xuống mục {{current}} trong số {{total}}",
@@ -101,7 +103,7 @@
     "regenerate": "Tạo Mã Mới",
     "secondary": "Chúng tôi sẽ tự động kết nối sau khi được chấp nhận",
     "tryAgain": "Thử lại",
-    "waiting": "Đang chờ kết nối"
+    "waiting": "Đang chờ xác nhận"
   },
   "privacyPolicy": {
     "header": "Chính sách bảo mật",
@@ -127,7 +129,7 @@
     "secondary": "Kiểm tra điện thoại của bạn để xác nhận",
     "tryAgain": "Thử lại",
     "unexpectedError": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại.",
-    "waiting": "Đang chờ ủy quyền"
+    "waiting": "Đang chờ xác nhận"
   },
   "providerDiscovery": {
     "apiHint": "Trong FreeShow, bật Cài đặt > Kết nối > WebSocket/REST và cho phép FreeShow qua tường lửa của máy tính.",
@@ -172,7 +174,7 @@
     "connected": "Đã kết nối!",
     "connecting": "Đang kết nối...",
     "exchangeFailed": "Không thể đổi mã ủy quyền lấy token.",
-    "expiresIn": "Phiên sẽ hết hạn sau {{minutes}} phút",
+    "expiresIn": "Mã sẽ hết hạn sau {{minutes}} phút",
     "fallbackProvider": "Nhà cung cấp",
     "initializing": "Đang khởi tạo xác thực...",
     "instructionsLine1": "Quét mã QR bằng điện thoại của bạn để ủy quyền truy cập.",
@@ -189,7 +191,7 @@
     "tryAgain": "Thử lại",
     "unexpectedError": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại.",
     "unsupportedProvider": "Không thể kết nối nhà cung cấp này theo cách này.",
-    "waiting": "Đang chờ ủy quyền"
+    "waiting": "Đang chờ xác nhận"
   },
   "providerSettings": {
     "announcements": {
@@ -200,7 +202,7 @@
     "announcementsUpdate": {
       "checking": "Đang kiểm tra…",
       "description": "Tải xuống trang chiếu mới và xóa các trang đã bị xóa. Cũng chạy mỗi khi ứng dụng khởi động.",
-      "failed": "Không thể cập nhật. Hãy kiểm tra kết nối và thư mục vẫn còn trang chiếu.",
+      "failed": "Không thể cập nhật. Hãy kiểm tra kết nối và xem thư mục có còn trang chiếu không.",
       "label": "Kiểm Tra Cập Nhật Thông Báo",
       "updated": "Đã cập nhật — {{count}} trang chiếu"
     },
@@ -233,49 +235,49 @@
     },
     "custom": "Tùy chỉnh",
     "errorAlert": {
-      "providerNotFound": "Không tìm thấy nhà cung cấp {{name}}.",
+      "providerNotFound": "Không tìm thấy {{name}}. Hãy thử lại hoặc khởi động lại ứng dụng.",
       "title": "Lỗi"
     },
-    "header": "Nhà cung cấp nội dung",
+    "header": "Nhà cung cấp",
     "notSupported": {
-      "message": "Xác thực {{name}} chưa được hỗ trợ.",
+      "message": "Chưa thể kết nối {{name}} trên TV này.",
       "title": "Không được hỗ trợ"
     }
   },
   "schedule": {
     "browse": "Duyệt nội dung",
     "cancel": "Hủy",
-    "cantConnect": "Không thể kết nối để tải nội dung được lên lịch lúc này. TV này sẽ tiếp tục thử.",
+    "cantConnect": "Không thể kết nối để tải nội dung đang được lên lịch. TV này sẽ tiếp tục thử.",
     "defaultLoop": "Vòng lặp mặc định",
     "filesDownloaded": "Đã tải xuống {{count}}/{{total}} tệp",
     "instructions": "Quét bằng điện thoại của bạn hoặc truy cập",
     "instructionsEnd": "và nhập mã này",
     "itemOf": "mục {{current}}/{{total}}",
-    "lastChecked": "Manifest #{{rev}} · kiểm tra lần cuối {{minutes}} phút trước",
+    "lastChecked": "Đã kiểm tra lịch {{minutes}} phút trước",
     "loading": "Đang tải lịch...",
     "loadingSchedule": "Đang tải lịch của bạn...",
     "nextAt": "tiếp theo: {{title}} lúc {{time}}",
     "notReady": "Đang tải xuống",
-    "nothingScheduled": "Hiện không có gì được lên lịch",
-    "pin": "Ghim danh sách phát",
+    "nothingScheduled": "Hiện không có gì được lên lịch. Hãy thêm sự kiện hoặc vòng lặp mặc định vào lịch này tại freeplay.church.",
+    "pin": "Tiếp tục phát mục này",
     "readyThrough": "Sẵn sàng đến {{date}}",
     "scheduled": "Đã lên lịch",
-    "secondary": "Chúng tôi sẽ tự động kết nối sau khi được chấp nhận · hết hạn sau {{time}}",
+    "secondary": "Kết nối ngay khi mã được nhập · hết hạn sau {{time}}",
     "settings": "Cài đặt",
-    "title": "Ghép nối màn hình này",
-    "unpin": "Bỏ ghim danh sách phát",
+    "title": "Ghép nối màn hình này với lịch",
+    "unpin": "Trở lại theo lịch",
     "url": "freeplay.church/pair",
     "waitingForFiles": "Đang tải xuống {{count}}/{{total}} tệp"
   },
   "selectMessage": {
-    "header": "Chọn một tin nhắn",
+    "header": "Chuyển đến một mục",
     "nowPlaying": "ĐANG PHÁT"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Quay lại lịch",
-      "changeMessage": "Ghép nối màn hình này với một lịch khác hoặc ngừng theo dõi lịch. Các tệp đã tải xuống cho lịch này sẽ bị xóa.",
-      "changeTitle": "Đã ghép nối với {{group}}",
+      "changeMessage": "Ghép nối màn hình này với một lịch khác hoặc ngừng chạy theo lịch. Các tệp đã tải xuống cho lịch này sẽ bị xóa.",
+      "changeTitle": "Màn hình này chạy theo {{group}}",
       "description": "Phát nội dung đã lên lịch cho màn hình này trên freeplay.church mà không cần ai nhấn Bắt đầu",
       "label": "Ghép nối với lịch",
       "notPaired": "Chưa ghép nối",
@@ -288,7 +290,7 @@
       "label": "Tải xuống"
     },
     "providers": {
-      "description": "Kết nối nhà cung cấp nội dung và chọn thư mục thông báo",
+      "description": "Kết nối nhà cung cấp và chọn thư mục thông báo",
       "label": "Nhà cung cấp"
     },
     "slideTitles": {

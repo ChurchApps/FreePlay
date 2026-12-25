@@ -2,7 +2,7 @@
   "addProvider": {
     "adding": "Wird hinzugefügt…",
     "cancel": "Abbrechen",
-    "description": "Gib die HTTPS-URL einer .json-Konfigurationsdatei für einen benutzerdefinierten Anbieter ein. FreePlay speichert sie, damit sie auch offline verfügbar bleibt.",
+    "description": "Geben Sie die HTTPS-URL einer .json-Konfigurationsdatei für einen benutzerdefinierten Anbieter ein. FreePlay speichert sie, damit sie auch offline verfügbar bleibt.",
     "header": "Anbieter hinzufügen",
     "loadFailed": "Die Anbieterkonfiguration konnte nicht von dieser URL geladen werden.",
     "remove": "Entfernen",
@@ -10,14 +10,16 @@
     "removeConfirmTitle": "{{name}} entfernen?",
     "savedHeading": "Hinzugefügte benutzerdefinierte Anbieter",
     "submit": "Anbieter hinzufügen",
-    "title": "Benutzerdefinierten Inhaltsanbieter hinzufügen",
+    "title": "Benutzerdefinierten Anbieter hinzufügen",
+    "urlInvalid": "Geben Sie eine gültige URL ein, die mit https:// beginnt",
     "urlLabel": "URL der Anbieterkonfiguration (JSON)",
-    "urlPlaceholder": "https://example.com/my-provider.json"
+    "urlPlaceholder": "https://example.com/my-provider.json",
+    "urlRequired": "Geben Sie die JSON-URL des Anbieters ein."
   },
   "cantConnect": {
-    "help": "Überprüfe die Internetverbindung dieses Fernsehers. Wenn andere Apps funktionieren, ist {{name}} möglicherweise nicht erreichbar. Versuche es in ein paar Minuten erneut.",
+    "help": "Prüfen Sie die Internetverbindung dieses Fernsehers. Wenn andere Apps funktionieren, ist {{name}} möglicherweise nicht erreichbar. Versuchen Sie es in ein paar Minuten erneut.",
     "openDownloads": "Downloads öffnen",
-    "title": "Verbindung zu {{name}} nicht möglich",
+    "title": "Keine Verbindung zu {{name}}",
     "tryAgain": "Erneut versuchen"
   },
   "common": {
@@ -26,11 +28,11 @@
     "connected": "Verbunden",
     "off": "Aus",
     "on": "An",
-    "version": "Version"
+    "version": "Version {{version}}"
   },
   "contentBrowser": {
-    "connectionExpired": "Deine Verbindung zu {{name}} ist abgelaufen",
-    "connectionExpiredHelp": "Kopple diesen Fernseher erneut, um die Inhalte weiterhin anzuzeigen.",
+    "connectionExpired": "Ihre Verbindung zu {{name}} ist abgelaufen",
+    "connectionExpiredHelp": "Koppeln Sie diesen Fernseher erneut, um die Inhalte weiterhin anzuzeigen.",
     "fileType": {
       "image": "Bild",
       "video": "Video"
@@ -39,8 +41,8 @@
     "loadingContent": "Inhalt wird geladen...",
     "noContent": "Keine Inhalte verfügbar",
     "pairAgain": "Erneut koppeln",
-    "pickAnnouncements": "Ankündigungsordner Auswählen",
-    "tryDifferentFolder": "Versuchen Sie einen anderen Ordner"
+    "pickAnnouncements": "Ankündigungsordner auswählen",
+    "tryDifferentFolder": "Dieser Ordner ist leer. Drücken Sie Zurück, um einen anderen auszuwählen."
   },
   "downloads": {
     "delete": "Löschen",
@@ -52,7 +54,7 @@
   },
   "incompleteDownload": {
     "playAnyway": "Trotzdem abspielen",
-    "retry": "Download erneut versuchen",
+    "retry": "Erneut herunterladen",
     "summary_one": "{{count}} von {{total}} Dateien wurde nicht heruntergeladen. Sie wird nur abgespielt, solange dieser Fernseher online ist.",
     "summary_other": "{{count}} von {{total}} Dateien wurden nicht heruntergeladen. Sie werden nur abgespielt, solange dieser Fernseher online ist."
   },
@@ -72,23 +74,23 @@
   "nav": {
     "announcements": "Ankündigungen",
     "browse": "Durchsuchen",
-    "nowPlaying": "Wird Abgespielt",
+    "nowPlaying": "Wird abgespielt",
     "plan": "Heutiger Plan",
     "settings": "Einstellungen"
   },
   "offline": {
-    "canPlayDownloaded": "Sie können die zuvor heruntergeladene Lektion weiterhin abspielen.",
-    "notDownloaded": "Leider wurde die Lektion noch nicht für die Offline-Wiedergabe heruntergeladen.  Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-    "start": "Start",
+    "canPlayDownloaded": "Sie können weiterhin abspielen, was zuvor heruntergeladen wurde.",
+    "notDownloaded": "Für die Offline-Wiedergabe wurde noch nichts heruntergeladen. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "start": "Heruntergeladenes abspielen",
     "subtitle": "Internetzugang ist derzeit nicht verfügbar",
-    "title": "Offline:"
+    "title": "Sie sind offline"
   },
   "planDownload": {
     "downloadingItem": "Element {{current}} von {{total}} wird heruntergeladen",
     "fallbackName": "Gottesdienstplan",
     "loadFailed": "Der Plan konnte nicht geladen werden.",
     "loadFailedSub": "Stellen Sie sicher, dass ein Plan für diesen Plantyp geplant ist.",
-    "showingSaved": "Es konnte nicht nach einem neueren Plan gesucht werden. Dies ist der auf diesem Fernseher gespeicherte Plan.",
+    "showingSaved": "Es konnte nicht nach einem neueren Plan gesucht werden. Dies ist der auf diesem Fernseher gespeicherte.",
     "startPlan": "Plan starten",
     "tryAgain": "Erneut versuchen"
   },
@@ -98,10 +100,10 @@
     "generating": "Kopplungscode wird generiert...",
     "instructions": "Geben Sie diesen Code im Abschnitt Plantyp von B1Admin ein",
     "loadingPlan": "Ihr Plan wird geladen...",
-    "regenerate": "Neuen Code Generieren",
-    "secondary": "Wir verbinden uns automatisch, sobald akzeptiert",
+    "regenerate": "Neuen Code generieren",
+    "secondary": "Die Verbindung wird nach der Bestätigung automatisch hergestellt",
     "tryAgain": "Erneut versuchen",
-    "waiting": "Warte auf Verbindung"
+    "waiting": "Warten auf Bestätigung"
   },
   "privacyPolicy": {
     "header": "Datenschutzerklärung",
@@ -123,19 +125,19 @@
     "instructionsLine2": "und geben Sie den unten stehenden Code ein",
     "loadingContent": "Ihre Inhalte werden geladen...",
     "providerNotFound": "Anbieter nicht gefunden.",
-    "regenerate": "Neuen Code Generieren",
+    "regenerate": "Neuen Code generieren",
     "secondary": "Überprüfen Sie Ihr Telefon zur Bestätigung",
     "tryAgain": "Erneut versuchen",
     "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
-    "waiting": "Warte auf Autorisierung"
+    "waiting": "Warten auf Bestätigung"
   },
   "providerDiscovery": {
     "apiHint": "Aktivieren Sie in FreeShow Einstellungen > Verbindung > WebSocket/REST und lassen Sie FreeShow durch die Firewall des Computers zu.",
     "connectFailed": "Verbindung zu diesem FreeShow-Gerät nicht möglich.",
-    "header": "{{name}} Suchen",
+    "header": "{{name}} suchen",
     "noneFound": "Es wurden keine FreeShow-Geräte gefunden.",
     "notSupported": "Dieser Anbieter unterstützt keine Netzwerksuche.",
-    "rescan": "Erneut Suchen",
+    "rescan": "Erneut suchen",
     "scanFailed": "Das Netzwerk konnte nicht durchsucht werden. Bitte erneut versuchen.",
     "scanning": "Suche nach FreeShow in Ihrem Netzwerk…",
     "scanningHint": "Stellen Sie sicher, dass FreeShow auf einem Computer in diesem Netzwerk läuft."
@@ -172,7 +174,7 @@
     "connected": "Verbunden!",
     "connecting": "Verbinde...",
     "exchangeFailed": "Austausch des Autorisierungscodes gegen Token fehlgeschlagen.",
-    "expiresIn": "Sitzung läuft in {{minutes}} Minuten ab",
+    "expiresIn": "Code läuft in {{minutes}} Min. ab",
     "fallbackProvider": "Anbieter",
     "initializing": "Authentifizierung wird initialisiert...",
     "instructionsLine1": "Scannen Sie den QR-Code mit Ihrem Telefon, um den Zugriff zu autorisieren.",
@@ -189,24 +191,24 @@
     "tryAgain": "Erneut versuchen",
     "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
     "unsupportedProvider": "Dieser Anbieter kann nicht auf diese Weise verbunden werden.",
-    "waiting": "Warte auf Autorisierung"
+    "waiting": "Warten auf Bestätigung"
   },
   "providerSettings": {
     "announcements": {
       "description": "Wählen Sie einen Ordner dieses Anbieters, der im Ankündigungsmenü in Schleife abgespielt wird",
-      "label": "Für Ankündigungen Verwenden",
+      "label": "Für Ankündigungen verwenden",
       "selected": "„{{folder}}“ wird in Schleife abgespielt — {{count}} Folien heruntergeladen"
     },
     "announcementsUpdate": {
       "checking": "Wird geprüft…",
       "description": "Neue Folien herunterladen und gelöschte entfernen. Wird auch bei jedem Start der App ausgeführt.",
       "failed": "Aktualisierung fehlgeschlagen. Prüfen Sie die Verbindung und ob der Ordner noch Folien enthält.",
-      "label": "Nach Ankündigungs-Updates Suchen",
+      "label": "Nach Ankündigungs-Updates suchen",
       "updated": "Aktuell — {{count}} Folien"
     },
     "autoDownload": {
       "description": "Diesen Anbieter als Quelle für die heutige Lektion verwenden und Dateien vorab herunterladen",
-      "label": "Heutige Lektion Automatisch Herunterladen"
+      "label": "Heutige Lektion automatisch herunterladen"
     },
     "disconnect": "Trennen",
     "disconnectConfirmMessage": "Dieser Fernseher zeigt dessen Inhalte, einschließlich der Ankündigungen, nicht mehr an, bis Sie sich erneut verbinden.",
@@ -214,12 +216,12 @@
     "header": "Anbietereinstellungen",
     "library": {
       "description": "Inhaltsbibliothek dieses Anbieters im Menü anzeigen",
-      "label": "Bibliothek Durchsuchen"
+      "label": "Bibliothek durchsuchen"
     },
     "removeCustom": "Benutzerdefinierten Anbieter entfernen",
     "updateCustom": {
       "checking": "Suche nach Konfigurationsupdates…",
-      "failed": "Anbieterkonfiguration konnte nicht aktualisiert werden. Prüfe deine Verbindung und die URL.",
+      "failed": "Anbieterkonfiguration konnte nicht aktualisiert werden. Prüfen Sie Ihre Verbindung und die URL.",
       "label": "Anbieterkonfiguration aktualisieren",
       "updated": "Anbieterkonfiguration aktualisiert"
     }
@@ -233,49 +235,49 @@
     },
     "custom": "Benutzerdefiniert",
     "errorAlert": {
-      "providerNotFound": "Anbieter {{name}} nicht gefunden.",
+      "providerNotFound": "{{name}} wurde nicht gefunden. Versuchen Sie es erneut oder starten Sie die App neu.",
       "title": "Fehler"
     },
-    "header": "Inhaltsanbieter",
+    "header": "Anbieter",
     "notSupported": {
-      "message": "Die Authentifizierung von {{name}} wird noch nicht unterstützt.",
+      "message": "{{name}} kann auf diesem Fernseher noch nicht verbunden werden.",
       "title": "Nicht unterstützt"
     }
   },
   "schedule": {
     "browse": "Inhalte durchsuchen",
     "cancel": "Abbrechen",
-    "cantConnect": "Es kann keine Verbindung hergestellt werden, um das aktuell Geplante zu laden. Dieser Fernseher versucht es weiter.",
+    "cantConnect": "Keine Verbindung, um das aktuelle Programm zu laden. Dieser Fernseher versucht es weiter.",
     "defaultLoop": "Standardschleife",
     "filesDownloaded": "{{count}} von {{total}} Dateien heruntergeladen",
     "instructions": "Scannen Sie mit Ihrem Telefon oder besuchen Sie",
     "instructionsEnd": "und geben Sie diesen Code ein",
     "itemOf": "Element {{current}} von {{total}}",
-    "lastChecked": "Manifest #{{rev}} · zuletzt geprüft vor {{minutes}} Min.",
+    "lastChecked": "Zeitplan vor {{minutes}} Min. geprüft",
     "loading": "Zeitplan wird geladen...",
     "loadingSchedule": "Ihr Zeitplan wird geladen...",
     "nextAt": "als Nächstes: {{title}} um {{time}}",
     "notReady": "Wird heruntergeladen",
-    "nothingScheduled": "Derzeit ist nichts geplant",
-    "pin": "Playlist anheften",
+    "nothingScheduled": "Derzeit ist nichts geplant. Fügen Sie diesem Kalender auf freeplay.church einen Termin oder eine Standardschleife hinzu.",
+    "pin": "Dies weiter abspielen",
     "readyThrough": "Bereit bis {{date}}",
     "scheduled": "Geplant",
-    "secondary": "Wir verbinden uns automatisch, sobald akzeptiert · läuft ab in {{time}}",
+    "secondary": "Verbindet sich, sobald der Code eingegeben wurde · läuft ab in {{time}}",
     "settings": "Einstellungen",
-    "title": "Diesen Bildschirm koppeln",
-    "unpin": "Playlist lösen",
+    "title": "Diesen Bildschirm mit einem Kalender koppeln",
+    "unpin": "Zeitplan fortsetzen",
     "url": "freeplay.church/pair",
     "waitingForFiles": "{{count}} von {{total}} Dateien werden heruntergeladen"
   },
   "selectMessage": {
-    "header": "Nachricht auswählen",
+    "header": "Zu einem Element springen",
     "nowPlaying": "LÄUFT GERADE"
   },
   "settings": {
     "calendar": {
       "backToSchedule": "Zurück zum Zeitplan",
       "changeMessage": "Koppeln Sie diesen Bildschirm mit einem anderen Kalender oder folgen Sie keinem Zeitplan mehr. Heruntergeladene Dateien für diesen Kalender werden entfernt.",
-      "changeTitle": "Gekoppelt mit {{group}}",
+      "changeTitle": "Dieser Bildschirm folgt {{group}}",
       "description": "Abspielen, was für diesen Bildschirm auf freeplay.church geplant ist, ohne dass jemand auf Start drücken muss",
       "label": "Mit einem Kalender koppeln",
       "notPaired": "Nicht gekoppelt",
@@ -288,16 +290,16 @@
       "label": "Downloads"
     },
     "providers": {
-      "description": "Inhaltsanbieter verbinden und den Ankündigungsordner auswählen",
+      "description": "Anbieter verbinden und den Ankündigungsordner auswählen",
       "label": "Anbieter"
     },
     "slideTitles": {
       "description": "Den Titel kurz anzeigen, wenn eine neue Folie oder ein neues Video geladen wird",
-      "label": "Folientitel Anzeigen"
+      "label": "Folientitel anzeigen"
     },
     "tutorials": {
       "description": "Die Tipps zur Fernbedienung beim Öffnen jedes Bereichs erneut anzeigen",
-      "label": "Tutorials Zurücksetzen",
+      "label": "Tutorials zurücksetzen",
       "resetDone": "Zurückgesetzt"
     }
   },
@@ -305,12 +307,12 @@
     "connecting": "Verbindung wird hergestellt..."
   },
   "tutorial": {
-    "badge": "Erster Tipp",
+    "badge": "Tipp zum Einstieg",
     "contentBrowser": {
       "back": "Zurück oder Menü öffnen",
       "navigate": "Ordner durchsuchen",
       "open": "Öffnen oder abspielen",
-      "title": "Inhalte Durchsuchen"
+      "title": "Inhalte durchsuchen"
     },
     "downloads": {
       "back": "Zurück zu den Einstellungen",
@@ -327,7 +329,7 @@
       "ok": "OK",
       "playPauseOk": "OK / Wiedergabe-Pause",
       "rwFf": "RW / FF",
-      "up": "Oben"
+      "up": "Hoch"
     },
     "player": {
       "allSlides": "Alle Folien",

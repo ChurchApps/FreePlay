@@ -36,9 +36,11 @@ export const IncompleteDownload = (props: Props) => {
       <Text style={Styles.smallWhiteText} numberOfLines={1}>{label}</Text>
     </TouchableHighlight>
   );
+  // Picked here because Hermes has no Intl.PluralRules; every language file has just these two forms.
+  const summaryKey = props.failed === 1 ? "incompleteDownload.summary_one" : "incompleteDownload.summary_other";
   return (
     <>
-      <Text style={{ ...Styles.smallerWhiteText, color: Colors.textLight }}>{t("incompleteDownload.summary", { count: props.failed, total: props.total })}</Text>
+      <Text style={{ ...Styles.smallerWhiteText, color: Colors.textLight }}>{t(summaryKey, { count: props.failed, total: props.total })}</Text>
       <View style={{ flexDirection: "row", marginTop: DimensionHelper.hp("1%"), gap: DimensionHelper.wp("1%") }}>
         {button("retry", t("incompleteDownload.retry"), props.onRetry)}
         {button("play", t("incompleteDownload.playAnyway"), props.onPlay)}
